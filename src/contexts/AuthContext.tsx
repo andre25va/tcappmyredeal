@@ -47,6 +47,11 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | null>(null);
 
 const SESSION_KEY = 'tc_session';
+const BETA_STAFF_TOKEN = 'tc-beta-staff-preview';
+
+function isBetaStaffShell(): boolean {
+  return typeof window !== 'undefined' && window.location.pathname.startsWith('/beta/');
+}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState<TCProfile | null>(null);
@@ -56,6 +61,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [kickReason, setKickReason] = useState<string | null>(null);
 
   useEffect(() => {
+    if (isBetaStaffShell()) {
+      setLoading(false);
+      return;
+    }
     const storedToken = localStorage.getItem(SESSION_KEY);
     if (!storedToken) { setLoading(false); return; }
 
@@ -76,7 +85,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (!token) return;
+    if (!token || token === BETA_STAFF_TOKEN || isBetaStaffShell()) return;
     const interval = setInterval(async () => {
       try {
         const r = await fetch('/api/auth?action=session', {
@@ -103,7 +112,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(async () => {
     const tok = localStorage.getItem(SESSION_KEY);
-    if (tok) {
+    if (tok && tok !== BETA_STAFF_TOKEN && !isBetaStaffShell()) {
       try {
         await fetch('/api/auth?action=logout', {
           method: 'POST',

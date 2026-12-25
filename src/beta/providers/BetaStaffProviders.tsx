@@ -3,7 +3,7 @@ import { BetaCommandAi } from '../chat/BetaCommandAi';
 import { AuthProvider, useAuth } from '../../contexts/AuthContext';
 import type { TCProfile } from '../../contexts/AuthContext';
 import { sessionPhoneForStaff, useBetaAuth } from '../auth/BetaAuthContext';
-import { ADMIN_EMAIL } from '../data/sample2400';
+import { ADMIN_EMAIL } from '../data/deals';
 
 const BETA_TC_TOKEN = 'tc-beta-staff-preview';
 

@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { listDealRecord2400 } from '../data/betaDealRecordStore';
-import type { DealRecordItem } from '../data/record2400';
+import type { DealRecordItem } from '../data/deals/dealViews';
+import { useDealId } from '../hooks/useDealId';
 import { MoreToggle } from './BetaUi';
 
 export function BetaDealRecord() {
+  const dealId = useDealId();
   const [tick, setTick] = useState(0);
   useEffect(() => {
     const bump = () => setTick((n) => n + 1);
@@ -13,7 +15,7 @@ export function BetaDealRecord() {
   }, []);
   void tick;
 
-  const items = listDealRecord2400();
+  const items = listDealRecord2400(dealId);
 
   return (
     <>

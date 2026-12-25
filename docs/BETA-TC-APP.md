@@ -22,7 +22,7 @@ The beta follows the **listing-side process rebuilt from the 2400 emails** (see 
 13. Backups while listing shows backups
 14. Ahead: appraisal (due Dec 29), title commitment, loan approval (Dec 31), closing Jan 5, 2027
 
-**Not shown:** invented Dotloop folder email.
+**Filing:** SkySlope and Dotloop offer-folder emails are on the deal page and must stay visible (`deal2400.dotloopFolderEmail` in `src/beta/data/deals/deal2400.ts`).
 
 ## Chat (unchanged production pieces, beta wiring)
 
@@ -43,7 +43,7 @@ On the 2400 deal, **Record** lists every contract/document from the sample threa
 ## Open
 
 - `npm run dev` → `/beta`
-- Sign-in: phone + mock OTP `482913` (no SMS)
+- Sign-in: **phone or email** + mock OTP `482913` (no SMS)
 - Admin reference: `tc@myredeal.com`
 
 Beta banner on staff routes. Nothing auto-sends. No live DB writes on preview.

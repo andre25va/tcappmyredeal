@@ -132,6 +132,13 @@ export default function BetaApp() {
               <Route path="/beta/today" element={<BetaTodayPage />} />
               <Route path="/beta/listings" element={<BetaListingsPage />} />
               <Route path="/beta/listing" element={<BetaListingPage />} />
+              <Route path="/beta/deals/:dealId/transaction" element={<BetaTransactionPage />} />
+              <Route path="/beta/deals/:dealId/transaction/chat" element={<BetaDealChatPage />} />
+              <Route path="/beta/deals/:dealId/record" element={<BetaRecordPage />} />
+              <Route path="/beta/deals/:dealId/timeline" element={<BetaTimelinePage />} />
+              <Route path="/beta/deals/:dealId/dates" element={<BetaDatesPage />} />
+              <Route path="/beta/deals/:dealId/checklist" element={<BetaChecklistPage />} />
+              <Route path="/beta/deals/:dealId/contacts" element={<BetaContactsPage view="agent" />} />
               <Route path="/beta/transaction" element={<BetaTransactionPage />} />
               <Route path="/beta/transaction/chat" element={<BetaDealChatPage />} />
               <Route path="/beta/inbox" element={<BetaInboxPage />} />

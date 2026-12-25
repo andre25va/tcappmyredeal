@@ -1,17 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { CURRENT_LISTING_STEP, LISTING_PROCESS_STEPS } from '../data/process2400';
+import { useBetaDeal } from '../hooks/useBetaDeal';
 import { MoreToggle } from './BetaUi';
 
 export function Beta2400Now({ showFullTimelineLink = true }: { showFullTimelineLink?: boolean }) {
-  const step = LISTING_PROCESS_STEPS.find((s) => s.n === CURRENT_LISTING_STEP);
+  const deal = useBetaDeal();
+  const step = deal.listingProcessSteps.find((s) => s.n === deal.currentListingStep);
   if (!step) return null;
   return (
   <>
       <div className="beta-sec">
         2400 process{' '}
         <MoreToggle
-          detail={LISTING_PROCESS_STEPS.map((s) => `${s.n}. ${s.short} — ${s.detail}`).join(' ')}
+          detail={deal.listingProcessSteps.map((s) => `${s.n}. ${s.short} — ${s.detail}`).join(' ')}
         />
       </div>
       <div style={{ margin: '0 16px 10px', background: '#FFF7E6', borderRadius: 14, padding: '12px 14px' }}>

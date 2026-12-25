@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { formatStatusAsOf, formatTodayHeading } from '../data/betaDates';
+import { dealStaffPath, DEFAULT_DEAL_ID, getBetaDeal, legacyDealPath } from '../data/deals';
 import {
-  DEAL_ADDRESS,
-  DOTLOOP_FOLDER_EMAIL,
-  SKYSLOPE_EMAIL,
+  buildContractDatesTimeline,
+  checklistForDisplay,
   contactsForView,
-} from '../data/sample2400';
+  keyDatesForDisplay,
+} from '../data/deals/dealViews';
 import {
   BackLink,
   BetaTabBar,
@@ -15,27 +17,36 @@ import {
   MoreToggle,
   TimelineList,
 } from '../components/BetaUi';
-import { KEY_DATES, PORTAL_CHECKLIST, STAFF_CONTRACT_TIMELINE } from '../data/sample2400';
 import { KCRAR_FORM_SECTIONS } from '../data/kcrarForms';
 import { BetaClientNotesOnDeal } from '../components/BetaClientNotesOnDeal';
 import { BetaDealRecord } from '../components/BetaDealRecord';
 import { Beta2400Now } from '../components/Beta2400Process';
+import { useBetaDeal } from '../hooks/useBetaDeal';
+import { useDealId } from '../hooks/useDealId';
+
+const SAMPLE_DEAL_ADDRESS = getBetaDeal(DEFAULT_DEAL_ID).address;
+
+function staffPath(dealId: string, segment: string): string {
+  return dealId === DEFAULT_DEAL_ID ? legacyDealPath(segment) : dealStaffPath(dealId, segment);
+}
 
 function DealTitle({ children }: { children?: React.ReactNode }) {
+  const deal = useBetaDeal();
   return (
     <div style={{ padding: '2px 20px 0', fontSize: 28, fontWeight: 700, letterSpacing: '-.02em' }}>
-      {children ?? DEAL_ADDRESS}
+      {children ?? deal.address}
     </div>
   );
 }
 
 export function BetaTodayPage() {
+  const deal = useBetaDeal();
   return (
     <>
       <MockMark />
       <div className="beta-large">Today</div>
-      <MotionSub>Dec 25, 2026</MotionSub>
-      <MotionSec>{DEAL_ADDRESS}</MotionSec>
+      <MotionSub>{formatTodayHeading(deal.statusAsOfIso)}</MotionSub>
+      <MotionSec>{deal.address}</MotionSec>
       <div className="beta-group">
         <DraftRow to="/beta/seller-list" icon="📝" title="Seller review list" desc="Draft · not emailed" pill="Draft" />
         <Link className="beta-row" to="/beta/signing-email">
@@ -82,7 +93,7 @@ export function BetaListingsPage() {
         <Link className="beta-row" to="/beta/transaction">
           <MotionIcon bg="#FFF3D6">🏠</MotionIcon>
           <div style={{ flex: 1 }}>
-            <div className="beta-t">{DEAL_ADDRESS}</div>
+            <div className="beta-t">{SAMPLE_DEAL_ADDRESS}</div>
             <div className="beta-d">
               Seller: Resolute Properties LLC · Joshua Thomas
               <br />
@@ -182,22 +193,24 @@ export function BetaListingPage() {
   );
 }
 
-const DEAL_SHORTCUTS: [string, string, string, string][] = [
-  ['📋', 'Record', 'Every document on this deal', '/beta/record'],
-  ['✅', 'Checklist', 'Who owes what', '/beta/checklist'],
-  ['📅', 'All key dates', 'Summary of every date', '/beta/dates'],
-  ['📝', 'Drafts', 'Emails and texts to review', '/beta/drafts'],
-  ['✍️', 'Signing', 'DocuSeal link and status', '/beta/signing'],
-  ['🔗', 'Client portal', "Joshua's own portal", '/beta/portal/joshua'],
-  ['🤖', 'AI Chat', 'Deal assistant', '/beta/transaction/chat'],
-  ['👥', 'Contacts', 'Everyone on this deal', '/beta/contacts'],
-];
+function dealShortcuts(dealId: string): [string, string, string, string][] {
+  return [
+    ['📋', 'Record', 'Every document on this deal', staffPath(dealId, 'record')],
+    ['✅', 'Checklist', 'Who owes what', staffPath(dealId, 'checklist')],
+    ['📝', 'Drafts', 'Emails and texts to review', staffPath(dealId, 'drafts')],
+    ['✍️', 'Signing', 'DocuSeal link and status', staffPath(dealId, 'signing')],
+    ['🔗', 'Client portal', "Joshua's own portal", '/beta/portal/joshua'],
+    ['🤖', 'AI Chat', 'Deal assistant', staffPath(dealId, 'transaction/chat')],
+    ['👥', 'Contacts', 'Everyone on this deal', staffPath(dealId, 'contacts')],
+  ];
+}
 
 function BetaDealShortcuts() {
+  const dealId = useDealId();
   return (
     <nav className="beta-deal-shortcuts beta-deal-shortcuts-top" aria-label="Deal shortcuts">
-      {DEAL_SHORTCUTS.map(([emoji, title, desc, to]) => (
-        <Link key={to} className="beta-deal-shortcut-btn" to={to} aria-label={`${title}: ${desc}`}>
+      {dealShortcuts(dealId).map(([emoji, title, desc, to]) => (
+        <Link key={`${title}-${to}`} className="beta-deal-shortcut-btn" to={to} aria-label={`${title}: ${desc}`}>
           <span className="beta-deal-shortcut-icon" aria-hidden>
             {emoji}
           </span>
@@ -209,6 +222,9 @@ function BetaDealShortcuts() {
 }
 
 export function BetaTransactionPage() {
+  const dealId = useDealId();
+  const deal = useBetaDeal();
+  const timeline = buildContractDatesTimeline(dealId, 'staff');
   return (
     <div className="beta-deal-page">
       <BackLink to="/beta/listings">Listings</BackLink>
@@ -227,7 +243,7 @@ export function BetaTransactionPage() {
             <div className="beta-d" style={{ margin: 0 }}>
               SkySlope
             </div>
-            <div className="beta-t beta-filing-email beta-filing-email-oneline">{SKYSLOPE_EMAIL}</div>
+            <div className="beta-t beta-filing-email beta-filing-email-oneline">{deal.skyslopeEmail}</div>
           </div>
         </MotionRow>
         <MotionRow filing top>
@@ -239,7 +255,7 @@ export function BetaTransactionPage() {
               Dotloop · offer folder
             </div>
             <div className="beta-t beta-filing-email beta-filing-email-long">
-              <FilingEmailWrap email={DOTLOOP_FOLDER_EMAIL} />
+              <FilingEmailWrap email={deal.dotloopFolderEmail} />
             </div>
           </div>
         </MotionRow>
@@ -259,30 +275,9 @@ export function BetaTransactionPage() {
         </Link>
       </div>
       <MotionSec>Timeline</MotionSec>
-      <TimelineList items={STAFF_CONTRACT_TIMELINE} />
+      <TimelineList items={timeline} />
       <BetaClientNotesOnDeal />
       <MotionGroupLink to="/beta/forms" />
-      <MotionSec>Please confirm these dates</MotionSec>
-      <div className="beta-group">
-        <Link className="beta-row beta-confirm-date-row" to="/beta/confirm-dates">
-          <span className="beta-t" style={{ fontSize: 15 }}>
-            Effective date · Dec 16, 2026
-          </span>
-          <span className="beta-pill amber" style={{ margin: 0 }}>
-            Confirm?
-          </span>
-          <span className="beta-record-chev">›</span>
-        </Link>
-        <Link className="beta-row beta-confirm-date-row" to="/beta/confirm-dates">
-          <span className="beta-t" style={{ fontSize: 15 }}>
-            Closing · on or before Jan 5, 2027
-          </span>
-          <span className="beta-pill amber" style={{ margin: 0 }}>
-            Confirm?
-          </span>
-          <span className="beta-record-chev">›</span>
-        </Link>
-      </div>
       <BetaTabBar active="listings" />
     </div>
   );
@@ -294,12 +289,12 @@ export function BetaBuyersPage() {
       <MockMark />
       <div className="beta-large">Buyers</div>
       <MotionSub>Your buyer clients</MotionSub>
-      <MotionSec>{DEAL_ADDRESS}</MotionSec>
+      <MotionSec>{SAMPLE_DEAL_ADDRESS}</MotionSec>
       <div className="beta-group">
         <Link className="beta-row" to="/beta/buyer-transaction">
           <MotionIcon bg="#E5F0FF">🏠</MotionIcon>
           <div style={{ flex: 1 }}>
-            <div className="beta-t">{DEAL_ADDRESS}</div>
+            <div className="beta-t">{SAMPLE_DEAL_ADDRESS}</div>
             <div className="beta-d">Buyers: S. Pacheco-Erazo & D. Santos · Buyer agent Ayanna Alvarez</div>
             <span className="beta-pill blue">Under contract</span>
           </div>
@@ -370,7 +365,7 @@ export function BetaDraftsPage() {
       <MockMark />
       <div className="beta-large">Drafts</div>
       <MotionSub>Emails and texts waiting for your review</MotionSub>
-      <MotionSec>{DEAL_ADDRESS}</MotionSec>
+      <MotionSec>{SAMPLE_DEAL_ADDRESS}</MotionSec>
       <div className="beta-group">
         <DraftRow to="/beta/seller-list" icon="📝" title="Seller review list" desc="Inspection response · not emailed" pill="Draft" />
       </div>
@@ -385,7 +380,7 @@ export function BetaSigningPage() {
       <MockMark />
       <div className="beta-large">Signing</div>
       <MotionSub>DocuSeal · nothing sends in beta</MotionSub>
-      <MotionSec>{DEAL_ADDRESS}</MotionSec>
+      <MotionSec>{SAMPLE_DEAL_ADDRESS}</MotionSec>
       <div className="beta-group">
         <div className="beta-row" style={{ alignItems: 'center' }}>
           <div style={{ flex: 1 }}>
@@ -414,12 +409,12 @@ export function BetaPortalsListPage() {
       <div className="beta-group">
         <Link className="beta-row" to="/beta/portal/joshua">
           <MotionIcon bg="#FFF3D6">J</MotionIcon>
-          <MotionFlex title="Joshua Thomas · Seller" desc={DEAL_ADDRESS} />
+          <MotionFlex title="Joshua Thomas · Seller" desc={SAMPLE_DEAL_ADDRESS} />
           <MotionChev />
         </Link>
         <Link className="beta-row" to="/beta/portal/buyer">
           <MotionIcon bg="#E5F0FF">B</MotionIcon>
-          <MotionFlex title="Buyers · S. Pacheco-Erazo & D. Santos" desc={DEAL_ADDRESS} />
+          <MotionFlex title="Buyers · S. Pacheco-Erazo & D. Santos" desc={SAMPLE_DEAL_ADDRESS} />
           <MotionChev />
         </Link>
       </div>
@@ -429,23 +424,28 @@ export function BetaPortalsListPage() {
 }
 
 export function BetaTimelinePage() {
+  const dealId = useDealId();
+  const deal = useBetaDeal();
+  const timeline = buildContractDatesTimeline(dealId, 'staff');
   return (
     <>
-      <BackLink to="/beta/transaction">{DEAL_ADDRESS}</BackLink>
+      <BackLink to={staffPath(dealId, 'transaction')}>{deal.address}</BackLink>
       <MockMark />
       <DealTitle />
-      <MotionSub>From 2400 emails · listing side</MotionSub>
+      <MotionSub>Contract dates · same as deal page timeline</MotionSub>
       <MotionSec>Timeline</MotionSec>
-      <TimelineList items={STAFF_CONTRACT_TIMELINE} />
+      <TimelineList items={timeline} />
       <BetaTabBar active="listings" />
     </>
   );
 }
 
 export function BetaRecordPage() {
+  const dealId = useDealId();
+  const deal = useBetaDeal();
   return (
     <>
-      <BackLink to="/beta/transaction">{DEAL_ADDRESS}</BackLink>
+      <BackLink to={staffPath(dealId, 'transaction')}>{deal.address}</BackLink>
       <MockMark />
       <DealTitle />
       <MotionSub>Listing · every version kept</MotionSub>
@@ -456,45 +456,49 @@ export function BetaRecordPage() {
 }
 
 export function BetaChecklistPage() {
+  const dealId = useDealId();
+  const deal = useBetaDeal();
+  const checklist = checklistForDisplay(dealId);
   return (
     <>
-      <BackLink to="/beta/transaction">{DEAL_ADDRESS}</BackLink>
+      <BackLink to={staffPath(dealId, 'transaction')}>{deal.address}</BackLink>
       <MockMark />
       <div className="beta-large" style={{ fontSize: 28 }}>
         Checklist
       </div>
       <MotionSub>Who owes what · staff view</MotionSub>
-      <ChecklistList items={PORTAL_CHECKLIST} />
+      <ChecklistList items={checklist} />
       <BetaTabBar active="listings" />
     </>
   );
 }
 
 export function BetaDatesPage() {
-  const done = KEY_DATES.filter((d) => d.pills.includes('done')).length;
-  const now = KEY_DATES.filter((d) => d.pills.includes('now')).length;
+  const dealId = useDealId();
+  const deal = useBetaDeal();
+  const keyDates = keyDatesForDisplay(dealId);
+  const done = keyDates.filter((d) => d.pills.includes('done')).length;
+  const now = keyDates.filter((d) => d.pills.includes('now')).length;
   return (
     <>
-      <BackLink to="/beta/transaction">{DEAL_ADDRESS}</BackLink>
-      <div className="beta-nav">
-        <Link className="beta-back" to="/beta/transaction">
-          ‹ {DEAL_ADDRESS}
-        </Link>
-        <Link to="/beta/confirm-dates" style={{ fontSize: 15 }}>
-          Confirm dates
-        </Link>
-      </div>
+      <BackLink to={staffPath(dealId, 'transaction')}>{deal.address}</BackLink>
       <MockMark />
       <div className="beta-large" style={{ fontSize: 28, paddingTop: 4 }}>
         All key dates
       </div>
-      <MotionSub>{DEAL_ADDRESS} · summary · status as of Dec 25, 2026</MotionSub>
+      <MotionSub>
+        {deal.address} · summary · status as of {formatStatusAsOf(deal.statusAsOfIso)}
+      </MotionSub>
       <div style={{ display: 'flex', gap: 8, padding: '0 16px 10px' }}>
         {(
           [
             { n: done, label: 'Done', color: '#1B7A3A' },
             { n: now, label: 'Now', color: '#8A5A00' },
-            { n: KEY_DATES.filter((d) => !d.pills.includes('done') && !d.pills.includes('now')).length, label: 'Upcoming', color: '#555' },
+            {
+              n: keyDates.filter((d) => !d.pills.includes('done') && !d.pills.includes('now')).length,
+              label: 'Upcoming',
+              color: '#555',
+            },
           ] as const
         ).map(({ n, label, color }) => (
           <div key={label} style={{ flex: 1, background: '#fff', borderRadius: 12, padding: 8, textAlign: 'center' }}>
@@ -504,14 +508,14 @@ export function BetaDatesPage() {
         ))}
       </div>
       <div className="beta-group" style={{ padding: '2px 0' }}>
-        {KEY_DATES.map((row, i) => (
-          <div key={row.title} style={{ display: 'flex', gap: 10, padding: '0 14px' }}>
+        {keyDates.map((row, i) => (
+          <div key={`${row.title}-${row.dateIso}`} style={{ display: 'flex', gap: 10, padding: '0 14px' }}>
             <div style={{ width: 58, flex: 'none', textAlign: 'right', paddingTop: 10 }}>
               <div style={{ fontSize: 14, fontWeight: 700 }}>{row.date}</div>
               {row.dow ? <div style={{ fontSize: 11, color: '#8E8E93' }}>{row.dow}</div> : null}
             </div>
-            <MotionTimelineRail last={i === KEY_DATES.length - 1} done={!row.pills.includes('now')} />
-            <div style={{ flex: 1, padding: '9px 0', borderBottom: i === KEY_DATES.length - 1 ? undefined : '0.5px solid #E5E5EA' }}>
+            <MotionTimelineRail last={i === keyDates.length - 1} done={!row.pills.includes('now')} />
+            <div style={{ flex: 1, padding: '9px 0', borderBottom: i === keyDates.length - 1 ? undefined : '0.5px solid #E5E5EA' }}>
               <div style={{ fontSize: 15, fontWeight: 600 }}>{row.title}</div>
               <div className="beta-d">{row.detail}</div>
               {row.note ? <div style={{ fontSize: 11.5, color: '#8E8E93', marginTop: 2 }}>{row.note}</div> : null}
@@ -642,8 +646,8 @@ type ContactsView = 'agent' | 'seller' | 'buyer';
 
 export function BetaContactsPage({
   view,
-  backTo = '/beta/transaction',
-  backLabel = DEAL_ADDRESS,
+  backTo,
+  backLabel,
   showTabBar = true,
 }: {
   view: ContactsView;
@@ -651,7 +655,11 @@ export function BetaContactsPage({
   backLabel?: string;
   showTabBar?: boolean;
 }) {
-  const contacts = contactsForView(view);
+  const dealId = useDealId();
+  const deal = useBetaDeal();
+  const contacts = contactsForView(dealId, view);
+  const transactionBack = backTo ?? staffPath(dealId, 'transaction');
+  const label = backLabel ?? deal.address;
   const groups: { label: string; side: 'sell' | 'buy' | 'shared' }[] =
     view === 'agent'
       ? [
@@ -671,17 +679,17 @@ export function BetaContactsPage({
 
   const subtitle =
     view === 'agent'
-      ? `${DEAL_ADDRESS} · Agent view · sees everyone`
+      ? `${deal.address} · Agent view · sees everyone`
       : view === 'seller'
-        ? `${DEAL_ADDRESS} · Seller view · proposed split`
-        : `${DEAL_ADDRESS} · Buyer view · proposed split`;
+        ? `${deal.address} · Seller view · proposed split`
+        : `${deal.address} · Buyer view · proposed split`;
 
   return (
     <>
-      <BackLink to={backTo}>{backLabel}</BackLink>
+      <BackLink to={transactionBack}>{label}</BackLink>
       {view === 'agent' ? (
         <div className="beta-banner">
-          <b>MOCKUP</b> · Agent view. Real contacts from the {DEAL_ADDRESS} file. Nothing here sends or changes anything.
+          <b>MOCKUP</b> · Agent view. Real contacts from the {deal.address} deal file. Nothing here sends or changes anything.
         </div>
       ) : null}
       <MockMark />

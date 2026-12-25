@@ -1,0 +1,25 @@
+{
+  "recordIds": [
+    "rec-contract-original",
+    "rec-contract-revised",
+    "rec-offer-accepted",
+    "rec-em-receipt",
+    "rec-skyslope-packet",
+    "rec-fha-sign",
+    "rec-inspection-packet",
+    "rec-inspection-notice",
+    "rec-termite",
+    "rec-seller-list-draft"
+  ],
+  "contractVersionIds": ["original", "revised", "executed"],
+  "keyDateSignatures": [
+    "kd-contract:2026-12-16:Contract date",
+    "kd-em-received:2026-12-18:Earnest money received",
+    "kd-em-due:2026-12-19:Earnest money due",
+    "kd-inspection-ended:2026-12-24:Inspection period ended",
+    "kd-seller-response:2026-12-29:Seller inspection response",
+    "kd-appraisal:2026-12-29:Appraisal due",
+    "kd-loan:2026-12-31:Loan approval deadline",
+    "kd-closing:2027-01-05:Closing on or before"
+  ]
+}

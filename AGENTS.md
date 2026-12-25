@@ -20,19 +20,23 @@ More background: `docs/BETA-TC-APP.md` (process notes for 2400 N 38th St).
 
 ## Where deal data lives
 
-Sample deal data is in **`src/beta/data/`**. Edit these files (or add parallel ones for new sample deals); do not wire the beta to the live DB.
+**One file per deal** under **`src/beta/data/deals/`**. The 2400 sample is **`deal2400.ts`**. Register new deals in `deals/index.ts`. Legacy paths like `sample2400.ts` re-export for older imports; prefer `getBetaDeal(dealId)` and `dealViews.ts` helpers.
 
-| File | Purpose |
-|------|---------|
-| `sample2400.ts` | Address, emails, contacts, **`KEY_DATES`** (contract milestones), portal copy, signing URL |
-| `record2400.ts` | Seed rows for the **Record** list (append-only history) |
-| `contracts2400.ts` | Contract PDF paths, version labels, routes to `/beta/contract/…` |
-| `process2400.ts` | 2400 listing process steps, staff email facts (not the on-deal timeline source) |
-| `betaDealRecordStore.ts` | localStorage append for extra record rows in beta |
+| Location | Purpose |
+|----------|---------|
+| `deals/deal2400.ts` | **Source of truth:** address, contacts, filing emails, `statusAsOfIso`, `keyDates` (ISO), `record`, `contractVersions[]` (with `pageCount`), checklist, listing process |
+| `deals/dealViews.ts` | Build timelines, record rows, checklist display; `contactsForView(dealId, view)` |
+| `betaDates.ts` | ISO → display strings (timeline, record, status-as-of) |
 
-**Timelines** on the deal page, `/beta/timeline`, and seller/buyer portals are built from **`KEY_DATES`** via `buildContractDatesTimeline()` in `sample2400.ts`. Change contract dates there; timelines follow. UI layout is `TimelineList` in `src/beta/components/BetaUi.tsx` (option 2: dates in one column).
+**Routes:** canonical staff paths are `/beta/deals/:dealId/transaction`, `…/record`, etc. Legacy `/beta/transaction`, `/beta/record`, … alias **2400-n-38th** so existing links keep working.
 
-**Record** on `/beta/transaction` is a shortcut only; the full list is **`/beta/record`** (`BetaDealRecord` + `listDealRecord2400()`).
+**Timelines** use contract **`keyDates`** (ISO) via `buildContractDatesTimeline(dealId, view)`. UI: `TimelineList` (option 2: dates in one column).
+
+**Record** on the deal page is a shortcut only; full list at `/beta/record` or `/beta/deals/2400-n-38th/record`.
+
+**Integrity:** `tests/beta-deal-integrity.test.ts` fails if committed record rows, contract version ids, or key-date lines are removed or changed without updating `deal2400-integrity.snapshot.json`.
+
+**Preview /api/auth:** Vercel preview does not serve production API functions. Staff beta skips live session checks on `/beta/*` (see `AuthContext.tsx`); beta must not depend on the live API.
 
 ## Standing rules (Andre)
 
@@ -40,8 +44,8 @@ Sample deal data is in **`src/beta/data/`**. Edit these files (or add parallel o
 - **Append-only record:** when new contracts or documents are added, **nothing is deleted**. Every contract version and every record row stays openable.
 - **Admin account:** `tc@myredeal.com`.
 - **Sign-in (beta):** username is **phone or email**; mock OTP `482913` (no real SMS).
-- **Filing emails on the 2400 deal** must stay visible: **SkySlope** `N38thSt2400@skyslope.com` and **Dotloop folder** email in `sample2400.ts`.
-- **Contacts:** client and agent views **hide the other side's contacts** (`contactsForView` in `sample2400.ts`).
+- **Filing emails on the 2400 deal** must stay visible: edit `skyslopeEmail` and `dotloopFolderEmail` in `deal2400.ts`.
+- **Contacts:** client and agent views **hide the other side's contacts** (`contactsForView(dealId, view)`).
 - **Nothing auto-sends** in beta (mock chat, inbox, signing flows only).
 
 ## Inspection timing (contract rule + 2400 sample)
