@@ -7,6 +7,7 @@ import {
   CONTRACT_2400_VERSIONS,
 } from '../data/contracts2400';
 import { DEAL_ADDRESS } from '../data/sample2400';
+import { printContractPdf } from '../contractPdfActions';
 import { BackLink, MockMark } from '../components/BetaUi';
 
 function scrollContractPageToTop() {
@@ -45,23 +46,24 @@ function ContractPdfView({ versionId }: { versionId: string }) {
         </p>
       </div>
       <BetaContractPageStack doc={doc} />
-      <OpenPdfLink href={doc.pdf} />
-      <div className="beta-pdf-viewer-foot">
-        <Link className="beta-btn2" to="/beta/timeline" style={{ display: 'block', textAlign: 'center' }}>
-          Back to timeline
-        </Link>
-      </div>
+      <ContractPdfActions pdfUrl={doc.pdf} />
     </div>
   );
 }
 
-function OpenPdfLink({ href }: { href: string }) {
+function ContractPdfActions({ pdfUrl }: { pdfUrl: string }) {
   return (
-    <p className="beta-pdf-direct-link">
-      <a href={href} className="beta-pdf-file-link">
-        Open PDF file
+    <div className="beta-pdf-viewer-actions">
+      <a className="beta-btn2 beta-pdf-action-btn" href={pdfUrl} target="_blank" rel="noopener noreferrer">
+        Open PDF
       </a>
-    </p>
+      <button type="button" className="beta-btn2 beta-pdf-action-btn" onClick={() => printContractPdf(pdfUrl)}>
+        Print
+      </button>
+      <Link className="beta-btn2 beta-pdf-action-btn" to="/beta/timeline">
+        Back to timeline
+      </Link>
+    </div>
   );
 }
 

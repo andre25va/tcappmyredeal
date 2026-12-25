@@ -575,20 +575,24 @@ html.tc-beta-shell #root {
   margin: 0;
 }
 
-.beta-pdf-direct-link {
-  margin: 12px 16px 0;
-  text-align: center;
+.beta-pdf-viewer-actions {
+  padding: 16px 0 calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.beta-pdf-file-link {
-  font-size: 15px;
-  color: #007aff;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.beta-pdf-viewer-foot {
-  padding: 16px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+.beta-app .beta-pdf-viewer-actions .beta-pdf-action-btn {
+  display: block;
+  text-decoration: none;
+  font-family: inherit;
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  margin: 0 auto;
+  border: 0;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
 }
 
 .beta-timeline-link {
