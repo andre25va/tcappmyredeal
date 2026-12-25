@@ -34,6 +34,10 @@ The beta follows the **listing-side process rebuilt from the 2400 emails** (see 
 
 Client portal messages use **localStorage** only in beta.
 
+## Record keeping (beta)
+
+On the 2400 deal, **Record** lists every contract/document from the sample thread. New items **append** only (`betaDealRecordStore`) — no delete API. PDFs and sent-mail screens stay openable. Adding a deal would use the same append-only pattern; the listings sample does not remove 2400 when you open transaction.
+
 ## Open
 
 - `npm run dev` → `/beta`

@@ -90,6 +90,22 @@
   line-height: 1.35;
   font-weight: 500;
 }
+
+.beta-deal-record {
+  margin-right: 8px;
+}
+
+.beta-record-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 14px;
+}
+
+.beta-record-row .beta-chev {
+  align-self: center;
+  flex-shrink: 0;
+}
 .beta-app .beta-chev {
   margin-left: auto;
   color: #c7c7cc;

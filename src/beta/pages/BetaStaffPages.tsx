@@ -18,6 +18,7 @@ import {
 import { PORTAL_CHECKLIST, PORTAL_TIMELINE, KEY_DATES } from '../data/sample2400';
 import { KCRAR_FORM_SECTIONS } from '../data/kcrarForms';
 import { BetaClientNotesOnDeal } from '../components/BetaClientNotesOnDeal';
+import { BetaDealRecord } from '../components/BetaDealRecord';
 import { Beta2400Now } from '../components/Beta2400Process';
 import { STAFF_TIMELINE } from '../data/process2400';
 
@@ -160,7 +161,7 @@ export function BetaListingPage() {
       </div>
       <MotionSec>When an offer is accepted</MotionSec>
       <div style={{ margin: '0 16px', background: '#fff', borderRadius: 14, padding: 14 }}>
-        <MoreToggle detail="Tap Under contract and upload the signed contract. The transaction side starts for this listing." />
+        <MoreToggle detail="Opens the transaction side. The listing file and every document stay on record; nothing is deleted." />
         <div style={{ position: 'relative', marginTop: 12 }}>
           <Link className="beta-btn" to="/beta/transaction" style={{ margin: 0 }}>
             Under contract
@@ -223,6 +224,7 @@ export function BetaTransactionPage() {
           <MotionChev />
         </Link>
       </div>
+      <BetaDealRecord />
       <BetaClientNotesOnDeal />
       <nav className="beta-deal-shortcuts" aria-label="Deal shortcuts">
         {[
