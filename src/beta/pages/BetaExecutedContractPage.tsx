@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useLayoutEffect } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { BetaContractPageStack } from '../components/BetaContractPageStack';
 import {
@@ -9,8 +9,19 @@ import {
 import { DEAL_ADDRESS } from '../data/sample2400';
 import { BackLink, MockMark } from '../components/BetaUi';
 
+function scrollContractPageToTop() {
+  window.scrollTo(0, 0);
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+}
+
 function ContractPdfView({ versionId }: { versionId: string }) {
   const doc = contractVersionById(versionId);
+
+  useLayoutEffect(() => {
+    scrollContractPageToTop();
+  }, [versionId]);
+
   if (!doc) return <Navigate to="/beta/timeline" replace />;
 
   return (
