@@ -10,7 +10,7 @@
   margin: 0 auto;
   min-height: 100vh;
   min-height: 100dvh;
-  padding-bottom: 104px;
+  padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
   position: relative;
 }
 .beta-app.beta-notab {
@@ -71,6 +71,21 @@
   gap: 8px;
   padding: 0 16px;
   margin-top: 12px;
+  margin-bottom: 8px;
+}
+
+/* Deal screen: clear fixed tab bar + TC Command FAB when scrolling to shortcut tiles */
+.beta-deal-page {
+  padding-bottom: calc(168px + env(safe-area-inset-bottom, 0px));
+}
+
+.beta-deal-page .beta-filing-group {
+  margin-right: 56px;
+}
+
+.beta-filing-stack .beta-t {
+  word-break: break-all;
+  line-height: 1.3;
 }
 .beta-app .beta-chev {
   margin-left: auto;
@@ -539,8 +554,9 @@
   box-shadow: inset 0 -2px 0 #007aff;
 }
 
-.beta-staff-root .fixed.bottom-6 {
-  bottom: calc(88px + env(safe-area-inset-bottom));
+.beta-staff-root .fixed.bottom-6,
+.beta-staff-root .fixed.bottom-28 {
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
 }
 
 .beta-legacy-inbox-wrap {

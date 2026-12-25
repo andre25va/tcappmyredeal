@@ -173,14 +173,14 @@ export function BetaListingPage() {
 
 export function BetaTransactionPage() {
   return (
-    <>
+    <div className="beta-deal-page">
       <BackLink to="/beta/listings">Listings</BackLink>
       <MockMark />
       <DealTitle />
       <MotionSub>Listing · Under contract · inspection response</MotionSub>
       <Beta2400Now />
       <MotionSec style={{ paddingTop: 4 }}>Filing</MotionSec>
-      <div className="beta-group">
+      <div className="beta-group beta-filing-group">
         <MotionRow>
           <MotionIcon bg="#E1F6E8" small>
             SS
@@ -255,7 +255,7 @@ export function BetaTransactionPage() {
         </Link>
       </div>
       <BetaTabBar active="listings" />
-    </>
+    </div>
   );
 }
 

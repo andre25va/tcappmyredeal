@@ -29,7 +29,7 @@ export function BetaSignInPage() {
       <BetaBanner>Sample login only. No SMS is sent. Use code {BETA_OTP_CODE} on the next screen.</BetaBanner>
       <MockMark />
       <div style={{ position: 'relative', textAlign: 'center', marginTop: 26, fontSize: 13, fontWeight: 600, letterSpacing: '.08em', color: '#6C6C70' }}>
-        MYBIZ LINE
+        MyReDeal TC
       </div>
       <div
         style={{
@@ -128,7 +128,7 @@ export function BetaCodePage() {
           <div style={{ fontSize: 13, color: '#3A3A3C' }}>
             <b>Messages</b> · now
           </div>
-          <div style={{ fontSize: 13, marginTop: 4 }}>Your MyBiz Line code is {BETA_OTP_CODE}.</div>
+          <div style={{ fontSize: 13, marginTop: 4 }}>Your MyReDeal code is {BETA_OTP_CODE}.</div>
         </div>
         <div style={{ textAlign: 'center', fontSize: 28, fontWeight: 700, marginTop: 30 }}>Enter the code</div>
         <div style={{ textAlign: 'center', color: '#6C6C70', fontSize: 15, marginTop: 6 }}>Sent to {masked}</div>
