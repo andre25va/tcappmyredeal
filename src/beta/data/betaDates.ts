@@ -26,10 +26,12 @@ export function formatTimelineWhen(iso: string): string {
   return `${month} ${d}`;
 }
 
-/** All key dates list: Dec 16 */
+/** All key dates list: Dec 16, or Jan 5, 2027 when the year is not 2026 */
 export function formatKeyDateShort(iso: string): string {
-  const { m, d } = parseIsoDate(iso);
-  return `${SHORT_MONTHS[m - 1]} ${d}`;
+  const { y, m, d } = parseIsoDate(iso);
+  const base = `${SHORT_MONTHS[m - 1]} ${d}`;
+  if (y !== 2026) return `${base}, ${y}`;
+  return base;
 }
 
 /** Record row: Dec 15, 2026 */

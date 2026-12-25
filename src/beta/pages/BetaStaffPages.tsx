@@ -197,6 +197,7 @@ function dealShortcuts(dealId: string): [string, string, string, string][] {
   return [
     ['📋', 'Record', 'Every document on this deal', staffPath(dealId, 'record')],
     ['✅', 'Checklist', 'Who owes what', staffPath(dealId, 'checklist')],
+    ['📅', 'All key dates', 'Summary of every date', staffPath(dealId, 'dates')],
     ['📝', 'Drafts', 'Emails and texts to review', staffPath(dealId, 'drafts')],
     ['✍️', 'Signing', 'DocuSeal link and status', staffPath(dealId, 'signing')],
     ['🔗', 'Client portal', "Joshua's own portal", '/beta/portal/joshua'],

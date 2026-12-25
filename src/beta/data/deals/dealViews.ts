@@ -135,7 +135,7 @@ function checklistRowToItem(deal: BetaDealFile, row: DealChecklistItem): Checkli
   return {
     title: row.title,
     sub: row.sub,
-    when: formatTimelineWhen(row.dateIso),
+    when: row.status === 'now' ? 'Now' : formatTimelineWhen(row.dateIso),
     status: row.status,
     route: row.contractVersionId ? contractRouteFor(deal.id, row.contractVersionId) : undefined,
   };
