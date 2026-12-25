@@ -1,6 +1,11 @@
 import React from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { contractVersionById, CONTRACT_2400_VERSIONS } from '../data/contracts2400';
+import { BetaContractPageStack } from '../components/BetaContractPageStack';
+import {
+  CONTRACT_2400_PAGE_COUNT,
+  contractVersionById,
+  CONTRACT_2400_VERSIONS,
+} from '../data/contracts2400';
 import { DEAL_ADDRESS } from '../data/sample2400';
 import { BackLink, MockMark } from '../components/BetaUi';
 
@@ -19,7 +24,7 @@ function ContractPdfView({ versionId }: { versionId: string }) {
         <p className="beta-pdf-version-label">{doc.versionLabel}</p>
         <h1 className="beta-pdf-viewer-title">{doc.pageHeading}</h1>
         <p className="beta-sub" style={{ margin: '4px 0 0' }}>
-          {DEAL_ADDRESS} · 16 pages
+          {DEAL_ADDRESS} · {CONTRACT_2400_PAGE_COUNT} pages
         </p>
         <p className="beta-d" style={{ marginTop: 6 }}>
           {doc.metaLine}
@@ -28,7 +33,7 @@ function ContractPdfView({ versionId }: { versionId: string }) {
           Resolute Properties LLC · Sheyla Pacheco Erazo &amp; Damian Santos
         </p>
       </div>
-      <iframe title={`${doc.pageHeading} PDF`} className="beta-pdf-frame" src={doc.pdf} />
+      <BetaContractPageStack doc={doc} />
       <OpenPdfLink href={doc.pdf} />
       <div className="beta-pdf-viewer-foot">
         <Link className="beta-btn2" to="/beta/timeline" style={{ display: 'block', textAlign: 'center' }}>
@@ -42,10 +47,9 @@ function ContractPdfView({ versionId }: { versionId: string }) {
 function OpenPdfLink({ href }: { href: string }) {
   return (
     <p className="beta-pdf-direct-link">
-      <a href={href} className="beta-back" style={{ fontSize: 15 }}>
+      <a href={href} className="beta-pdf-file-link">
         Open PDF file
       </a>
-      <span className="beta-d"> · inline viewer if your browser supports it</span>
     </p>
   );
 }
