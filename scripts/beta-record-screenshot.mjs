@@ -19,9 +19,10 @@ await rec.scrollIntoViewIfNeeded();
 await page.waitForTimeout(400);
 await page.screenshot({ path: path.join(outDir, 'beta-deal-record-aligned-phone.png'), fullPage: false });
 
-await page.locator('.beta-filing-group').scrollIntoViewIfNeeded();
+const filing = page.locator('.beta-filing-group');
+await filing.scrollIntoViewIfNeeded();
 await page.waitForTimeout(300);
-await page.screenshot({ path: path.join(outDir, 'beta-deal-filing-aligned-phone.png'), fullPage: false });
+await filing.screenshot({ path: path.join(outDir, 'beta-deal-filing-aligned-phone.png') });
 
 await browser.close();
 console.log('saved', outDir);

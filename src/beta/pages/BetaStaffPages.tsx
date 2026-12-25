@@ -183,7 +183,7 @@ export function BetaTransactionPage() {
       <Beta2400Now />
       <MotionSec style={{ paddingTop: 4 }}>Filing</MotionSec>
       <div className="beta-group beta-filing-group">
-        <MotionRow grid top>
+        <MotionRow filing top>
           <MotionIcon bg="#E1F6E8" small>
             SS
           </MotionIcon>
@@ -191,13 +191,10 @@ export function BetaTransactionPage() {
             <div className="beta-d" style={{ margin: 0 }}>
               SkySlope
             </div>
-            <div className="beta-t beta-filing-email" style={{ fontSize: 15 }}>
-              {SKYSLOPE_EMAIL}
-            </div>
+            <div className="beta-t beta-filing-email beta-filing-email-oneline">{SKYSLOPE_EMAIL}</div>
           </div>
-          <FilingChevronSpacer />
         </MotionRow>
-        <MotionRow grid top>
+        <MotionRow filing top>
           <MotionIcon bg="#E5F0FF" small>
             DL
           </MotionIcon>
@@ -205,11 +202,10 @@ export function BetaTransactionPage() {
             <div className="beta-d" style={{ margin: 0 }}>
               Dotloop · offer folder
             </div>
-            <div className="beta-t beta-filing-email" style={{ fontSize: 15 }}>
-              {DOTLOOP_FOLDER_EMAIL}
+            <div className="beta-t beta-filing-email beta-filing-email-long">
+              <FilingEmailWrap email={DOTLOOP_FOLDER_EMAIL} />
             </div>
           </div>
-          <FilingChevronSpacer />
         </MotionRow>
         <Link className="beta-row beta-row-grid" to="/beta/inspection-sent">
           <MotionIcon bg="#E5F0FF" small>
@@ -811,14 +807,48 @@ function MotionIcon({ children, bg, small }: { children: React.ReactNode; bg: st
   );
 }
 
-function FilingChevronSpacer() {
-  return <span className="beta-record-chev beta-record-chev-empty" aria-hidden="true" />;
+/** Prefer breaks at hyphens and @ for long upload addresses. */
+function FilingEmailWrap({ email }: { email: string }) {
+  const at = email.indexOf('@');
+  if (at <= 0) {
+    return <>{email}</>;
+  }
+  const local = email.slice(0, at);
+  const domain = email.slice(at);
+  const localParts = local.split('-');
+  return (
+    <>
+      {localParts.map((part, i) => (
+        <React.Fragment key={i}>
+          {part}
+          {i < localParts.length - 1 ? (
+            <>
+              -<wbr />
+            </>
+          ) : null}
+        </React.Fragment>
+      ))}
+      <wbr />
+      {domain}
+    </>
+  );
 }
 
-function MotionRow({ children, grid, top }: { children: React.ReactNode; grid?: boolean; top?: boolean }) {
+function MotionRow({
+  children,
+  grid,
+  filing,
+  top,
+}: {
+  children: React.ReactNode;
+  grid?: boolean;
+  filing?: boolean;
+  top?: boolean;
+}) {
+  const rowClass = filing ? ' beta-row-grid-filing' : grid ? ' beta-row-grid' : '';
   return (
     <MotionDiv
-      className={`beta-row${grid ? ' beta-row-grid' : ''}${top ? ' beta-row-top' : ''}`}
+      className={`beta-row${rowClass}${top ? ' beta-row-top' : ''}`}
       style={{ padding: '9px 14px' }}
     >
       {children}

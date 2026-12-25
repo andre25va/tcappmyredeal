@@ -85,10 +85,23 @@
 }
 
 .beta-filing-email {
-  overflow-wrap: anywhere;
-  word-break: break-word;
+  overflow-wrap: break-word;
+  word-break: normal;
   line-height: 1.35;
   font-weight: 500;
+}
+
+/* Short filing address — full width (no chevron column); avoid mid-word orphans */
+.beta-filing-email-oneline {
+  font-size: 14px;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+
+.beta-filing-email-long {
+  font-size: 14px;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .beta-deal-record {
@@ -134,8 +147,8 @@
 
 .beta-record-detail {
   margin-top: 2px;
-  overflow-wrap: anywhere;
-  word-break: break-word;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .beta-record-chev {
@@ -164,6 +177,14 @@
 }
 
 .beta-app .beta-row-grid.beta-row-top {
+  align-items: start;
+}
+
+/* Filing email rows: icon + text only (link rows below keep chevron column) */
+.beta-app .beta-row-grid-filing {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  column-gap: 10px;
   align-items: start;
 }
 
