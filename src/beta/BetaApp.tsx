@@ -1,0 +1,150 @@
+import React from 'react';
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import './beta-mockup.css';
+import { BetaAuthProvider, useBetaAuth } from './auth/BetaAuthContext';
+import { BetaBanner } from './components/BetaUi';
+import { BetaCodePage, BetaSignInPage } from './pages/BetaAuthPages';
+import {
+  BetaBuyerPage,
+  BetaBuyerTransactionPage,
+  BetaBuyersPage,
+  BetaChecklistPage,
+  BetaConfirmDatesPage,
+  BetaContactsPage,
+  BetaDatesPage,
+  BetaDraftsPage,
+  BetaFormSendPage,
+  BetaFormsPage,
+  BetaFormViewerPage,
+  BetaListingPage,
+  BetaListingsPage,
+  BetaPortalsListPage,
+  BetaSigningPage,
+  BetaTimelinePage,
+  BetaTodayPage,
+  BetaTransactionPage,
+} from './pages/BetaStaffPages';
+import {
+  BetaPortalBuyerHome,
+  BetaPortalBuyerLayout,
+  BetaPortalBuyerMessages,
+  BetaPortalJoshuaHome,
+  BetaPortalJoshuaLayout,
+  BetaPortalJoshuaMessages,
+} from './pages/BetaPortalPages';
+import { BetaPortalRequestPage } from './chat/BetaPortalRequest';
+import { BetaStaffProviders } from './providers/BetaStaffProviders';
+import { BetaDealChatPage, BetaInboxPage, BetaTextsPage } from './pages/BetaStaffChatPages';
+import {
+  BetaClientUpdatePage,
+  BetaDocusealPage,
+  BetaDotloopSharePage,
+  BetaInspectionSentPage,
+  BetaSellerListPage,
+  BetaSignedFiledPage,
+  BetaSignerEmailPage,
+  BetaSigningEmailPage,
+  BetaSigningPreviewPage,
+} from './pages/BetaMiscPages';
+
+function StaffLayout() {
+  return (
+    <BetaStaffProviders>
+      <StaffLayoutInner />
+    </BetaStaffProviders>
+  );
+}
+
+function StaffLayoutInner() {
+  return (
+    <div className="beta-app">
+      <BetaBanner>BETA · sample data · nothing auto-sends</BetaBanner>
+      <Outlet />
+    </div>
+  );
+}
+
+function StaffGate() {
+  const { session } = useBetaAuth();
+  if (!session) return <Navigate to="/beta" replace />;
+  return <Outlet />;
+}
+
+export default function BetaApp() {
+  return (
+    <BetaAuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/beta" element={<BetaSignInPage />} />
+          <Route path="/beta/code" element={<BetaCodePage />} />
+
+          <Route path="/beta/portal/joshua" element={<BetaPortalJoshuaLayout />}>
+            <Route index element={<BetaPortalJoshuaHome />} />
+            <Route path="messages" element={<BetaPortalJoshuaMessages />} />
+          </Route>
+          <Route path="/beta/portal/joshua/request" element={<BetaPortalRequestPage clientKey="joshua" portalHome="/beta/portal/joshua" portalLabel="Seller portal" />} />
+          <Route path="/beta/portal/buyer" element={<BetaPortalBuyerLayout />}>
+            <Route index element={<BetaPortalBuyerHome />} />
+            <Route path="messages" element={<BetaPortalBuyerMessages />} />
+          </Route>
+          <Route path="/beta/portal/buyer/request" element={<BetaPortalRequestPage clientKey="buyer" portalHome="/beta/portal/buyer" portalLabel="Buyer portal" />} />
+          <Route path="/beta/docuseal" element={<BetaDocusealPage />} />
+          <Route path="/beta/signer-email" element={<BetaSignerEmailPage />} />
+          <Route
+            path="/beta/contacts/seller"
+            element={
+              <div className="beta-app">
+                <BetaBanner>Proposed client contact split · sample data</BetaBanner>
+                <BetaContactsPage view="seller" backTo="/beta/portal/joshua" backLabel="Seller portal" showTabBar={false} />
+              </div>
+            }
+          />
+          <Route
+            path="/beta/contacts/buyer"
+            element={
+              <div className="beta-app">
+                <BetaBanner>Proposed client contact split · sample data</BetaBanner>
+                <BetaContactsPage view="buyer" backTo="/beta/portal/buyer" backLabel="Buyer portal" showTabBar={false} />
+              </div>
+            }
+          />
+
+          <Route element={<StaffGate />}>
+            <Route element={<StaffLayout />}>
+              <Route path="/beta/today" element={<BetaTodayPage />} />
+              <Route path="/beta/listings" element={<BetaListingsPage />} />
+              <Route path="/beta/listing" element={<BetaListingPage />} />
+              <Route path="/beta/transaction" element={<BetaTransactionPage />} />
+              <Route path="/beta/transaction/chat" element={<BetaDealChatPage />} />
+              <Route path="/beta/inbox" element={<BetaInboxPage />} />
+              <Route path="/beta/texts" element={<BetaTextsPage />} />
+              <Route path="/beta/buyers" element={<BetaBuyersPage />} />
+              <Route path="/beta/buyer" element={<BetaBuyerPage />} />
+              <Route path="/beta/buyer-transaction" element={<BetaBuyerTransactionPage />} />
+              <Route path="/beta/drafts" element={<BetaDraftsPage />} />
+              <Route path="/beta/signing" element={<BetaSigningPage />} />
+              <Route path="/beta/portals" element={<BetaPortalsListPage />} />
+              <Route path="/beta/timeline" element={<BetaTimelinePage />} />
+              <Route path="/beta/checklist" element={<BetaChecklistPage />} />
+              <Route path="/beta/dates" element={<BetaDatesPage />} />
+              <Route path="/beta/confirm-dates" element={<BetaConfirmDatesPage />} />
+              <Route path="/beta/forms" element={<BetaFormsPage />} />
+              <Route path="/beta/form" element={<BetaFormViewerPage />} />
+              <Route path="/beta/form-send" element={<BetaFormSendPage />} />
+              <Route path="/beta/contacts" element={<BetaContactsPage view="agent" />} />
+              <Route path="/beta/seller-list" element={<BetaSellerListPage />} />
+              <Route path="/beta/client-update" element={<BetaClientUpdatePage />} />
+              <Route path="/beta/dotloop-share" element={<BetaDotloopSharePage />} />
+              <Route path="/beta/inspection-sent" element={<BetaInspectionSentPage />} />
+              <Route path="/beta/signing-email" element={<BetaSigningEmailPage />} />
+              <Route path="/beta/signing-preview" element={<BetaSigningPreviewPage />} />
+              <Route path="/beta/signed-filed" element={<BetaSignedFiledPage />} />
+            </Route>
+          </Route>
+
+          <Route path="/beta/*" element={<Navigate to="/beta" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </BetaAuthProvider>
+  );
+}

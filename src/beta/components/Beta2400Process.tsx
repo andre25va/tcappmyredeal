@@ -1,0 +1,31 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { CURRENT_LISTING_STEP, LISTING_PROCESS_STEPS } from '../data/process2400';
+import { MoreToggle } from './BetaUi';
+
+export function Beta2400Now() {
+  const step = LISTING_PROCESS_STEPS.find((s) => s.n === CURRENT_LISTING_STEP);
+  if (!step) return null;
+  return (
+  <>
+      <div className="beta-sec">
+        2400 process{' '}
+        <MoreToggle
+          detail={LISTING_PROCESS_STEPS.map((s) => `${s.n}. ${s.short} — ${s.detail}`).join(' ')}
+        />
+      </div>
+      <div style={{ margin: '0 16px 10px', background: '#FFF7E6', borderRadius: 14, padding: '12px 14px' }}>
+        <div style={{ fontSize: 12, fontWeight: 700, color: '#8A5A00' }}>
+          Step {step.n} · {step.short}
+        </div>
+        <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.35 }}>{step.detail.split('.')[0]}.</div>
+      </div>
+      <Link className="beta-row" to="/beta/timeline" style={{ margin: '0 16px 8px', padding: '10px 14px' }}>
+        <span className="beta-t" style={{ fontSize: 15, flex: 1 }}>
+          Full timeline
+        </span>
+        <span className="beta-chev">›</span>
+      </Link>
+    </>
+  );
+}
