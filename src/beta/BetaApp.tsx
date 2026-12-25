@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import './beta-mockup.css';
 import { BetaAuthProvider, useBetaAuth } from './auth/BetaAuthContext';
@@ -70,7 +70,21 @@ function StaffGate() {
   return <Outlet />;
 }
 
+const BETA_SHELL_CLASS = 'tc-beta-shell';
+
 export default function BetaApp() {
+  useEffect(() => {
+    const root = document.getElementById('root');
+    document.documentElement.classList.add(BETA_SHELL_CLASS);
+    document.body.classList.add(BETA_SHELL_CLASS);
+    root?.classList.add(BETA_SHELL_CLASS);
+    return () => {
+      document.documentElement.classList.remove(BETA_SHELL_CLASS);
+      document.body.classList.remove(BETA_SHELL_CLASS);
+      root?.classList.remove(BETA_SHELL_CLASS);
+    };
+  }, []);
+
   return (
     <BetaAuthProvider>
       <BrowserRouter>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DEAL_ADDRESS } from '../data/sample2400';
 import { DEAL_FACTS_2400 } from '../data/process2400';
@@ -178,7 +178,21 @@ function MotionSub({ children }: { children: React.ReactNode }) {
   return <div className="beta-sub">{children}</div>;
 }
 
+const DOCUSEAL_SPOTS = ['p1-seller', 'p2-seller', 'p2-agent'] as const;
+type SpotId = (typeof DOCUSEAL_SPOTS)[number];
+
 export function BetaDocusealPage() {
+  const [signed, setSigned] = useState<Set<SpotId>>(new Set());
+  const allSigned = DOCUSEAL_SPOTS.every((id) => signed.has(id));
+
+  const signSpot = (id: SpotId) => {
+    setSigned((prev) => new Set(prev).add(id));
+  };
+
+  const startSigning = () => {
+    setSigned(new Set(DOCUSEAL_SPOTS));
+  };
+
   return (
     <div className="beta-app beta-notab" style={{ background: '#F3F4F6' }}>
       <div className="beta-banner">
@@ -188,10 +202,18 @@ export function BetaDocusealPage() {
       <MotionHeader />
       <MockMark />
       <MotionSignerNote />
-      <FhaPage n={1} src="/beta/img/fha/page-1.png" />
-      <FhaPage n={2} src="/beta/img/fha/page-2.png" agent />
-      <button type="button" className="beta-btn" style={{ background: '#E5484D', marginBottom: 24 }} onClick={() => alert('Beta: signing not recorded.')}>
-        Start signing
+      {allSigned ? (
+        <div className="beta-docuseal-signed-banner">Signed (beta mock) · nothing was sent to DocuSeal</div>
+      ) : null}
+      <FhaPage n={1} src="/beta/img/fha/page-1.png" spotId="p1-seller" signed={signed.has('p1-seller')} onSign={signSpot} />
+      <FhaPage n={2} src="/beta/img/fha/page-2.png" agent spotId="p2-seller" signed={signed.has('p2-seller')} onSign={signSpot} agentSpotId="p2-agent" agentSigned={signed.has('p2-agent')} />
+      <button
+        type="button"
+        className="beta-btn"
+        style={{ background: allSigned ? '#34C759' : '#E5484D', marginBottom: 24 }}
+        onClick={startSigning}
+      >
+        {allSigned ? 'All spots signed' : 'Start signing'}
       </button>
       <p style={{ textAlign: 'center', color: '#8E8E93', fontSize: 11, margin: '-16px 0 20px' }}>sign.myredeal.com</p>
     </div>
@@ -224,24 +246,61 @@ function MotionDiv({ children, style }: { children: React.ReactNode; style?: Rea
   return <div style={style}>{children}</div>;
 }
 
-function FhaPage({ n, src, agent }: { n: number; src: string; agent?: boolean }) {
+function FhaPage({
+  n,
+  src,
+  agent,
+  spotId,
+  signed,
+  onSign,
+  agentSpotId,
+  agentSigned,
+}: {
+  n: number;
+  src: string;
+  agent?: boolean;
+  spotId: SpotId;
+  signed: boolean;
+  onSign: (id: SpotId) => void;
+  agentSpotId?: SpotId;
+  agentSigned?: boolean;
+}) {
   return (
     <MotionDiv style={{ position: 'relative', margin: '0 10px 12px', background: '#fff', boxShadow: '0 1px 6px rgba(0,0,0,.12)', borderRadius: 4, overflow: 'hidden' }}>
       <img src={src} alt={`FHA amendatory page ${n}`} style={{ display: 'block', width: '100%' }} />
       <MotionDiv style={{ position: 'absolute', left: 10, top: 8, background: '#111', color: '#fff', fontSize: 10, padding: '2px 6px', borderRadius: 6, opacity: 0.8 }}>
         Page {n} of 2
       </MotionDiv>
-      <SignHotspot left="19.5%" top={n === 1 ? '68.73%' : '29.46%'} />
-      {agent ? <SignHotspot left="19.5%" top="43.34%" blue /> : null}
+      <SignHotspot left="19.5%" top={n === 1 ? '68.73%' : '29.46%'} spotId={spotId} signed={signed} onSign={onSign} />
+      {agent && agentSpotId != null && agentSigned != null ? (
+        <SignHotspot left="19.5%" top="43.34%" blue spotId={agentSpotId} signed={agentSigned} onSign={onSign} />
+      ) : null}
     </MotionDiv>
   );
 }
 
-function SignHotspot({ left, top, blue }: { left: string; top: string; blue?: boolean }) {
-  const color = blue ? '#1E6FD9' : '#E5484D';
-  const bg = blue ? 'rgba(30,111,217,.14)' : 'rgba(229,72,77,.16)';
+function SignHotspot({
+  left,
+  top,
+  blue,
+  spotId,
+  signed,
+  onSign,
+}: {
+  left: string;
+  top: string;
+  blue?: boolean;
+  spotId: SpotId;
+  signed: boolean;
+  onSign: (id: SpotId) => void;
+}) {
+  const color = signed ? '#1d6b38' : blue ? '#1E6FD9' : '#E5484D';
+  const bg = signed ? 'rgba(52,199,89,.2)' : blue ? 'rgba(30,111,217,.14)' : 'rgba(229,72,77,.16)';
   return (
-    <MotionDiv
+    <button
+      type="button"
+      onClick={() => onSign(spotId)}
+      disabled={signed}
       style={{
         position: 'absolute',
         left,
@@ -249,7 +308,7 @@ function SignHotspot({ left, top, blue }: { left: string; top: string; blue?: bo
         width: '24%',
         height: '4.4%',
         background: bg,
-        border: `1.5px dashed ${color}`,
+        border: `1.5px ${signed ? 'solid' : 'dashed'} ${color}`,
         borderRadius: 4,
         display: 'flex',
         alignItems: 'center',
@@ -258,9 +317,12 @@ function SignHotspot({ left, top, blue }: { left: string; top: string; blue?: bo
         fontSize: 10,
         fontWeight: 700,
         boxSizing: 'border-box',
+        padding: 0,
+        cursor: signed ? 'default' : 'pointer',
+        fontFamily: 'inherit',
       }}
     >
-      ✍ Sign
-    </MotionDiv>
+      {signed ? '✓ Signed' : '✍ Sign'}
+    </button>
   );
 }

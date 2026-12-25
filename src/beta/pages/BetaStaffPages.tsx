@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   DEAL_ADDRESS,
@@ -65,13 +65,20 @@ export function BetaTodayPage() {
   );
 }
 
+type ListingFilter = 'all' | 'active' | 'under_contract';
+
 export function BetaListingsPage() {
+  const [filter, setFilter] = useState<ListingFilter>('all');
+  const showUnderContract = filter === 'all' || filter === 'under_contract';
+  const showActiveListing = filter === 'all' || filter === 'active';
+
   return (
     <>
       <MockMark />
       <div className="beta-large">Listings</div>
       <MotionSub>Your seller clients</MotionSub>
-      <MotionSeg />
+      <ListingsFilterSeg value={filter} onChange={setFilter} />
+      {showUnderContract ? (
       <div className="beta-group">
         <Link className="beta-row" to="/beta/transaction">
           <MotionIcon bg="#FFF3D6">🏠</MotionIcon>
@@ -87,7 +94,9 @@ export function BetaListingsPage() {
           <div className="beta-chev">›</div>
         </Link>
       </div>
+      ) : null}
       <div className="beta-group" style={{ marginTop: 14 }}>
+        {showActiveListing ? (
         <Link className="beta-row" to="/beta/listing" style={{ alignItems: 'center' }}>
           <div style={{ flex: 1 }}>
             <div className="beta-t" style={{ fontSize: 15 }}>
@@ -97,6 +106,7 @@ export function BetaListingsPage() {
           </div>
           <div className="beta-chev">›</div>
         </Link>
+        ) : null}
         <Link className="beta-row" to="/beta/forms" style={{ alignItems: 'center' }}>
           <PdfIcon />
           <div style={{ flex: 1 }}>
@@ -776,12 +786,30 @@ function MotionSec({ children, style }: { children: React.ReactNode; style?: Rea
   );
 }
 
-function MotionSeg() {
+function ListingsFilterSeg({
+  value,
+  onChange,
+}: {
+  value: ListingFilter;
+  onChange: (f: ListingFilter) => void;
+}) {
+  const tabs: { key: ListingFilter; label: string }[] = [
+    { key: 'all', label: 'All' },
+    { key: 'active', label: 'Active' },
+    { key: 'under_contract', label: 'Under contract' },
+  ];
   return (
     <div className="beta-seg">
-      <div className="on">All</div>
-      <div>Active</div>
-      <div>Under contract</div>
+      {tabs.map((t) => (
+        <button
+          key={t.key}
+          type="button"
+          className={value === t.key ? 'on' : ''}
+          onClick={() => onChange(t.key)}
+        >
+          {t.label}
+        </button>
+      ))}
     </div>
   );
 }

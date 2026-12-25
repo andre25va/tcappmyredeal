@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { AIChat } from '../../components/AIChat';
+import { BetaCommandAi } from '../chat/BetaCommandAi';
 import { AuthProvider, useAuth } from '../../contexts/AuthContext';
 import type { TCProfile } from '../../contexts/AuthContext';
 import { sessionPhoneForStaff, useBetaAuth } from '../auth/BetaAuthContext';
@@ -47,19 +46,8 @@ function BetaStaffAuthBridge() {
   return null;
 }
 
-function BetaCommandAi() {
-  const navigate = useNavigate();
-  return (
-    <AIChat
-      onNavigateToDeal={() => navigate('/beta/transaction')}
-      onSetView={(view) => {
-        if (view === 'inbox') navigate('/beta/inbox');
-        else if (view === 'texts') navigate('/beta/texts');
-        else if (view === 'dashboard') navigate('/beta/today');
-        else if (view === 'transactions') navigate('/beta/listings');
-      }}
-    />
-  );
+function BetaStaffCommandAi() {
+  return <BetaCommandAi />;
 }
 
 /** Staff beta shell: real AuthProvider + TC Command AI floating chat. */
@@ -69,7 +57,7 @@ export function BetaStaffProviders({ children }: { children: React.ReactNode }) 
       <BetaStaffAuthBridge />
       <div className="beta-staff-root">
         {children}
-        <BetaCommandAi />
+        <BetaStaffCommandAi />
       </div>
     </AuthProvider>
   );
