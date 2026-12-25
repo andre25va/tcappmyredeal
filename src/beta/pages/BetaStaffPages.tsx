@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { formatStatusAsOf, formatTodayHeading } from '../data/betaDates';
-import { dealStaffPath, DEFAULT_DEAL_ID, getBetaDeal, legacyDealPath } from '../data/deals';
+import { formatRecordDate, formatStatusAsOf, formatTodayHeading } from '../data/betaDates';
+import { dealStaffPath, DEFAULT_DEAL_ID, getBetaDeal, legacyDealPath, tryGetBetaDeal } from '../data/deals';
 import {
   buildContractDatesTimeline,
   checklistForDisplay,
@@ -30,6 +30,23 @@ function staffPath(dealId: string, segment: string): string {
   return dealId === DEFAULT_DEAL_ID ? legacyDealPath(segment) : dealStaffPath(dealId, segment);
 }
 
+function BetaUnknownDealMessage({ dealId }: { dealId: string }) {
+  return (
+    <div className="beta-deal-page">
+      <BackLink to="/beta/listings">Listings</BackLink>
+      <MockMark />
+      <p className="beta-sub" style={{ padding: '16px 20px', lineHeight: 1.45 }}>
+        This beta preview does not have a sample deal for &quot;{dealId}&quot;. Only{' '}
+        <strong>2400-n-38th</strong> (2400 N 38th St) is on file.
+      </p>
+      <Link className="beta-btn" to="/beta/transaction" style={{ margin: '0 16px 16px' }}>
+        Open 2400 N 38th St
+      </Link>
+      <BetaTabBar active="listings" />
+    </div>
+  );
+}
+
 function DealTitle({ children }: { children?: React.ReactNode }) {
   const deal = useBetaDeal();
   return (
@@ -40,7 +57,9 @@ function DealTitle({ children }: { children?: React.ReactNode }) {
 }
 
 export function BetaTodayPage() {
-  const deal = useBetaDeal();
+  const dealId = useDealId();
+  const deal = tryGetBetaDeal(dealId);
+  if (!deal) return <BetaUnknownDealMessage dealId={dealId} />;
   return (
     <>
       <MockMark />
@@ -224,8 +243,11 @@ function BetaDealShortcuts() {
 
 export function BetaTransactionPage() {
   const dealId = useDealId();
-  const deal = useBetaDeal();
+  const deal = tryGetBetaDeal(dealId);
+  if (!deal) return <BetaUnknownDealMessage dealId={dealId} />;
   const timeline = buildContractDatesTimeline(dealId, 'staff');
+  const effectiveIso = deal.keyDates.find((k) => k.id === 'kd-contract')!.dateIso;
+  const closingIso = deal.keyDates.find((k) => k.id === 'kd-closing')!.dateIso;
   return (
     <div className="beta-deal-page">
       <BackLink to="/beta/listings">Listings</BackLink>
@@ -279,6 +301,27 @@ export function BetaTransactionPage() {
       <TimelineList items={timeline} />
       <BetaClientNotesOnDeal />
       <MotionGroupLink to="/beta/forms" />
+      <MotionSec>Please confirm these dates</MotionSec>
+      <div className="beta-group">
+        <Link className="beta-row beta-confirm-date-row" to="/beta/confirm-dates">
+          <span className="beta-t" style={{ fontSize: 15 }}>
+            Effective date · {formatRecordDate(effectiveIso)}
+          </span>
+          <span className="beta-pill amber" style={{ margin: 0 }}>
+            Confirm?
+          </span>
+          <span className="beta-record-chev">›</span>
+        </Link>
+        <Link className="beta-row beta-confirm-date-row" to="/beta/confirm-dates">
+          <span className="beta-t" style={{ fontSize: 15 }}>
+            Closing · on or before {formatRecordDate(closingIso)}
+          </span>
+          <span className="beta-pill amber" style={{ margin: 0 }}>
+            Confirm?
+          </span>
+          <span className="beta-record-chev">›</span>
+        </Link>
+      </div>
       <BetaTabBar active="listings" />
     </div>
   );
@@ -426,7 +469,8 @@ export function BetaPortalsListPage() {
 
 export function BetaTimelinePage() {
   const dealId = useDealId();
-  const deal = useBetaDeal();
+  const deal = tryGetBetaDeal(dealId);
+  if (!deal) return <BetaUnknownDealMessage dealId={dealId} />;
   const timeline = buildContractDatesTimeline(dealId, 'staff');
   return (
     <>
@@ -443,7 +487,8 @@ export function BetaTimelinePage() {
 
 export function BetaRecordPage() {
   const dealId = useDealId();
-  const deal = useBetaDeal();
+  const deal = tryGetBetaDeal(dealId);
+  if (!deal) return <BetaUnknownDealMessage dealId={dealId} />;
   return (
     <>
       <BackLink to={staffPath(dealId, 'transaction')}>{deal.address}</BackLink>
@@ -458,7 +503,8 @@ export function BetaRecordPage() {
 
 export function BetaChecklistPage() {
   const dealId = useDealId();
-  const deal = useBetaDeal();
+  const deal = tryGetBetaDeal(dealId);
+  if (!deal) return <BetaUnknownDealMessage dealId={dealId} />;
   const checklist = checklistForDisplay(dealId);
   return (
     <>
@@ -476,7 +522,8 @@ export function BetaChecklistPage() {
 
 export function BetaDatesPage() {
   const dealId = useDealId();
-  const deal = useBetaDeal();
+  const deal = tryGetBetaDeal(dealId);
+  if (!deal) return <BetaUnknownDealMessage dealId={dealId} />;
   const keyDates = keyDatesForDisplay(dealId);
   const done = keyDates.filter((d) => d.pills.includes('done')).length;
   const now = keyDates.filter((d) => d.pills.includes('now')).length;
@@ -657,7 +704,8 @@ export function BetaContactsPage({
   showTabBar?: boolean;
 }) {
   const dealId = useDealId();
-  const deal = useBetaDeal();
+  const deal = tryGetBetaDeal(dealId);
+  if (!deal) return <BetaUnknownDealMessage dealId={dealId} />;
   const contacts = contactsForView(dealId, view);
   const transactionBack = backTo ?? staffPath(dealId, 'transaction');
   const label = backLabel ?? deal.address;

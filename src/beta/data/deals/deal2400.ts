@@ -310,9 +310,35 @@ export const deal2400: BetaDealFile = {
   ],
 };
 
+function recordRowFingerprint(row: (typeof deal2400.record)[number]) {
+  return {
+    id: row.id,
+    dateIso: row.dateIso,
+    title: row.title,
+    detail: row.detail ?? null,
+    href: row.href ?? null,
+    route: row.route ?? null,
+    contractVersionId: row.contractVersionId ?? null,
+  };
+}
+
+function contractVersionFingerprint(version: (typeof deal2400.contractVersions)[number]) {
+  return {
+    id: version.id,
+    pageCount: version.pageCount,
+    pdf: version.pdf,
+    recordTitle: version.recordTitle,
+    versionLabel: version.versionLabel,
+  };
+}
+
 /** Committed snapshot for integrity tests — do not change without intent. */
 export const DEAL_2400_INTEGRITY = {
   recordIds: deal2400.record.map((r) => r.id),
+  recordRows: deal2400.record.map(recordRowFingerprint),
   contractVersionIds: deal2400.contractVersions.map((v) => v.id),
+  contractVersions: deal2400.contractVersions.map(contractVersionFingerprint),
   keyDateSignatures: deal2400.keyDates.map((k) => `${k.id}:${k.dateIso}:${k.title}`),
+  /** Minimum record rows that must remain (append-only). */
+  minRecordRowCount: 10,
 } as const;

@@ -10,8 +10,12 @@ const DEALS: Record<string, BetaDealFile> = {
   [DEAL_2400_ID]: deal2400,
 };
 
+export function tryGetBetaDeal(dealId: string): BetaDealFile | null {
+  return DEALS[dealId] ?? null;
+}
+
 export function getBetaDeal(dealId: string = DEFAULT_DEAL_ID): BetaDealFile {
-  const deal = DEALS[dealId];
+  const deal = tryGetBetaDeal(dealId);
   if (!deal) throw new Error(`Unknown beta deal: ${dealId}`);
   return deal;
 }

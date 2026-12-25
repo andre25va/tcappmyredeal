@@ -11,7 +11,122 @@
     "rec-termite",
     "rec-seller-list-draft"
   ],
+  "recordRows": [
+    {
+      "id": "rec-contract-original",
+      "dateIso": "2026-12-15",
+      "title": "Sale contract",
+      "detail": "Original offer · Dec 15 · buyers signed Dec 14 · $255,000 · FHA",
+      "href": null,
+      "route": null,
+      "contractVersionId": "original"
+    },
+    {
+      "id": "rec-contract-revised",
+      "dateIso": "2026-12-16",
+      "title": "Sale contract",
+      "detail": "Revised offer · Dec 16 · before seller signed · $255,000 · FHA",
+      "href": null,
+      "route": null,
+      "contractVersionId": "revised"
+    },
+    {
+      "id": "rec-offer-accepted",
+      "dateIso": "2026-12-16",
+      "title": "Executed contract",
+      "detail": "Executed · seller signed Dec 16, 8:20 PM CST · $255,000 · FHA",
+      "href": null,
+      "route": null,
+      "contractVersionId": "executed"
+    },
+    {
+      "id": "rec-em-receipt",
+      "dateIso": "2026-12-18",
+      "title": "Earnest money receipt",
+      "detail": "Prime Title · $2,550",
+      "href": null,
+      "route": null,
+      "contractVersionId": null
+    },
+    {
+      "id": "rec-skyslope-packet",
+      "dateIso": "2026-12-18",
+      "title": "Executed packet filed",
+      "detail": "SkySlope · N38thSt2400@skyslope.com",
+      "href": null,
+      "route": null,
+      "contractVersionId": null
+    },
+    {
+      "id": "rec-fha-sign",
+      "dateIso": "2026-12-23",
+      "title": "FHA Amendatory",
+      "detail": "Signing email to seller",
+      "href": null,
+      "route": "/beta/signing-email",
+      "contractVersionId": null
+    },
+    {
+      "id": "rec-inspection-packet",
+      "dateIso": "2026-12-24",
+      "title": "Inspection package",
+      "detail": "Reports · notice · amendment",
+      "href": null,
+      "route": "/beta/inspection-sent",
+      "contractVersionId": null
+    },
+    {
+      "id": "rec-inspection-notice",
+      "dateIso": "2026-12-24",
+      "title": "Inspection Notice",
+      "detail": null,
+      "href": "/beta/pdfs/forms/Inspection-Notice.pdf",
+      "route": null,
+      "contractVersionId": null
+    },
+    {
+      "id": "rec-termite",
+      "dateIso": "2026-12-24",
+      "title": "Termite report",
+      "detail": "Dotloop share",
+      "href": null,
+      "route": "/beta/dotloop-share",
+      "contractVersionId": null
+    },
+    {
+      "id": "rec-seller-list-draft",
+      "dateIso": "2026-12-25",
+      "title": "Seller response list",
+      "detail": "Draft · not emailed",
+      "href": null,
+      "route": "/beta/seller-list",
+      "contractVersionId": null
+    }
+  ],
   "contractVersionIds": ["original", "revised", "executed"],
+  "contractVersions": [
+    {
+      "id": "original",
+      "pageCount": 16,
+      "pdf": "/beta/pdfs/2400-N-38th-Contract-Original-Offer-Dec15.pdf",
+      "recordTitle": "Sale contract",
+      "versionLabel": "Original offer · Dec 15 · buyers signed Dec 14"
+    },
+    {
+      "id": "revised",
+      "pageCount": 16,
+      "pdf": "/beta/pdfs/2400-N-38th-Contract-Revised-Offer-Dec16.pdf",
+      "recordTitle": "Sale contract",
+      "versionLabel": "Revised offer · Dec 16 · before seller signed"
+    },
+    {
+      "id": "executed",
+      "pageCount": 16,
+      "pdf": "/beta/pdfs/2400-N-38th-Executed-Contract.pdf",
+      "recordTitle": "Executed contract",
+      "versionLabel": "Executed · seller signed Dec 16, 8:20 PM CST"
+    }
+  ],
   "keyDateSignatures": [
     "kd-contract:2026-12-16:Contract date",
     "kd-em-received:2026-12-18:Earnest money received",
@@ -21,5 +136,6 @@
     "kd-appraisal:2026-12-29:Appraisal due",
     "kd-loan:2026-12-31:Loan approval deadline",
     "kd-closing:2027-01-05:Closing on or before"
-  ]
+  ],
+  "minRecordRowCount": 10
 }
