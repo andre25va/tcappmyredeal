@@ -92,19 +92,94 @@
 }
 
 .beta-deal-record {
-  margin-right: 8px;
+  margin-right: 56px;
 }
 
-.beta-record-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
+.beta-app .beta-record-row {
+  display: grid;
+  grid-template-columns: 3.35rem minmax(0, 1fr) 1.25rem;
+  column-gap: 10px;
+  align-items: start;
   padding: 10px 14px;
 }
 
-.beta-record-row .beta-chev {
+.beta-record-date {
+  font-size: 11px;
+  line-height: 1.2;
+  color: #6c6c70;
+  font-weight: 600;
+}
+
+.beta-record-date-md {
+  display: block;
+  white-space: nowrap;
+}
+
+.beta-record-date-y {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  color: #8e8e93;
+  margin-top: 1px;
+}
+
+.beta-record-body {
+  min-width: 0;
+}
+
+.beta-record-title {
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.beta-record-detail {
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.beta-record-chev {
+  color: #c7c7cc;
+  font-size: 20px;
+  line-height: 1;
+  text-align: center;
   align-self: center;
-  flex-shrink: 0;
+}
+
+.beta-record-chev-empty {
+  visibility: hidden;
+}
+
+/* Icon + body + chevron (filing rows, standard list links) */
+.beta-app .beta-row-grid {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) 1.25rem;
+  column-gap: 10px;
+  align-items: center;
+}
+
+.beta-app .beta-row-grid > .beta-filing-stack,
+.beta-app .beta-row-grid > .beta-record-body {
+  align-self: start;
+}
+
+.beta-app .beta-row-grid.beta-row-top {
+  align-items: start;
+}
+
+.beta-app .beta-row-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.25rem;
+  column-gap: 10px;
+  align-items: start;
+}
+
+.beta-app .beta-confirm-date-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 1.25rem;
+  column-gap: 8px;
+  align-items: center;
+  padding: 10px 14px;
 }
 .beta-app .beta-chev {
   margin-left: auto;

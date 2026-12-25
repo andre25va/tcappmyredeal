@@ -183,7 +183,7 @@ export function BetaTransactionPage() {
       <Beta2400Now />
       <MotionSec style={{ paddingTop: 4 }}>Filing</MotionSec>
       <div className="beta-group beta-filing-group">
-        <MotionRow>
+        <MotionRow grid top>
           <MotionIcon bg="#E1F6E8" small>
             SS
           </MotionIcon>
@@ -195,8 +195,9 @@ export function BetaTransactionPage() {
               {SKYSLOPE_EMAIL}
             </div>
           </div>
+          <FilingChevronSpacer />
         </MotionRow>
-        <MotionRow>
+        <MotionRow grid top>
           <MotionIcon bg="#E5F0FF" small>
             DL
           </MotionIcon>
@@ -208,15 +209,16 @@ export function BetaTransactionPage() {
               {DOTLOOP_FOLDER_EMAIL}
             </div>
           </div>
+          <FilingChevronSpacer />
         </MotionRow>
-        <Link className="beta-row" to="/beta/inspection-sent" style={{ alignItems: 'center' }}>
+        <Link className="beta-row beta-row-grid" to="/beta/inspection-sent">
           <MotionIcon bg="#E5F0FF" small>
             ✉
           </MotionIcon>
           <MotionFlex title="Inspection to seller" desc="Sent Dec 24" />
           <MotionChev />
         </Link>
-        <Link className="beta-row" to="/beta/dotloop-share" style={{ alignItems: 'center' }}>
+        <Link className="beta-row beta-row-grid" to="/beta/dotloop-share">
           <MotionIcon bg="#E5F0FF" small>
             DL
           </MotionIcon>
@@ -249,25 +251,23 @@ export function BetaTransactionPage() {
       <MotionGroupLink to="/beta/forms" />
       <MotionSec>Please confirm these dates</MotionSec>
       <div className="beta-group">
-        <Link className="beta-row" to="/beta/confirm-dates" style={{ alignItems: 'center', padding: '10px 14px' }}>
-          <span style={{ flex: 1 }}>
-            <span className="beta-t" style={{ fontSize: 15 }}>
-              Effective date · Dec 16, 2026
-            </span>
+        <Link className="beta-row beta-confirm-date-row" to="/beta/confirm-dates">
+          <span className="beta-t" style={{ fontSize: 15 }}>
+            Effective date · Dec 16, 2026
           </span>
           <span className="beta-pill amber" style={{ margin: 0 }}>
             Confirm?
           </span>
+          <span className="beta-record-chev">›</span>
         </Link>
-        <Link className="beta-row" to="/beta/confirm-dates" style={{ alignItems: 'center', padding: '10px 14px' }}>
-          <span style={{ flex: 1 }}>
-            <span className="beta-t" style={{ fontSize: 15 }}>
-              Closing · on or before Jan 5, 2027
-            </span>
+        <Link className="beta-row beta-confirm-date-row" to="/beta/confirm-dates">
+          <span className="beta-t" style={{ fontSize: 15 }}>
+            Closing · on or before Jan 5, 2027
           </span>
           <span className="beta-pill amber" style={{ margin: 0 }}>
             Confirm?
           </span>
+          <span className="beta-record-chev">›</span>
         </Link>
       </div>
       <BetaTabBar active="listings" />
@@ -811,9 +811,16 @@ function MotionIcon({ children, bg, small }: { children: React.ReactNode; bg: st
   );
 }
 
-function MotionRow({ children }: { children: React.ReactNode }) {
+function FilingChevronSpacer() {
+  return <span className="beta-record-chev beta-record-chev-empty" aria-hidden="true" />;
+}
+
+function MotionRow({ children, grid, top }: { children: React.ReactNode; grid?: boolean; top?: boolean }) {
   return (
-    <MotionDiv className="beta-row" style={{ alignItems: 'center', padding: '9px 14px' }}>
+    <MotionDiv
+      className={`beta-row${grid ? ' beta-row-grid' : ''}${top ? ' beta-row-top' : ''}`}
+      style={{ padding: '9px 14px' }}
+    >
       {children}
     </MotionDiv>
   );
@@ -836,7 +843,7 @@ function MotionFlex({ title, desc, pill, pillClass }: { title: string; desc: str
 }
 
 function MotionChev() {
-  return <MotionDiv className="beta-chev">›</MotionDiv>;
+  return <span className="beta-record-chev">›</span>;
 }
 
 function MotionGroupLink({ to }: { to: string }) {

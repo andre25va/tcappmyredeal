@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { listDealRecord2400 } from '../data/betaDealRecordStore';
+import type { DealRecordItem } from '../data/record2400';
 import { MoreToggle } from './BetaUi';
 
 export function BetaDealRecord() {
@@ -29,34 +30,55 @@ export function BetaDealRecord() {
   );
 }
 
-function DealRecordRow({ item }: { item: import('../data/record2400').DealRecordItem }) {
-  const inner = (
+function RecordDate({ date }: { date: string }) {
+  const m = date.match(/^([A-Za-z]+\s+\d{1,2}),\s*(\d{4})$/);
+  if (!m) {
+    return <div className="beta-record-date">{date}</div>;
+  }
+  return (
+    <div className="beta-record-date">
+      <span className="beta-record-date-md">{m[1]}</span>
+      <span className="beta-record-date-y">{m[2]}</span>
+    </div>
+  );
+}
+
+function RecordBody({ item }: { item: DealRecordItem }) {
+  return (
+    <div className="beta-record-body">
+      <div className="beta-t beta-record-title">{item.title}</div>
+      {item.detail ? <div className="beta-d beta-record-detail">{item.detail}</div> : null}
+    </div>
+  );
+}
+
+function RecordChevron({ show }: { show: boolean }) {
+  return <span className={`beta-record-chev${show ? '' : ' beta-record-chev-empty'}`}>{show ? '›' : ''}</span>;
+}
+
+function DealRecordRow({ item }: { item: DealRecordItem }) {
+  const hasLink = Boolean(item.href || item.route);
+  const content = (
     <>
-      <div className="beta-d" style={{ margin: 0 }}>
-        {item.date}
-      </div>
-      <div className="beta-t" style={{ fontSize: 15 }}>
-        {item.title}
-      </div>
-      {item.detail ? <div className="beta-d">{item.detail}</div> : null}
+      <RecordDate date={item.date} />
+      <RecordBody item={item} />
+      <RecordChevron show={hasLink} />
     </>
   );
 
   if (item.href) {
     return (
       <a className="beta-row beta-record-row" href={item.href} target="_blank" rel="noopener noreferrer">
-        {inner}
-        <span className="beta-chev">›</span>
+        {content}
       </a>
     );
   }
   if (item.route) {
     return (
       <Link className="beta-row beta-record-row" to={item.route}>
-        {inner}
-        <span className="beta-chev">›</span>
+        {content}
       </Link>
     );
   }
-  return <div className="beta-row beta-record-row">{inner}</div>;
+  return <div className="beta-row beta-record-row">{content}</div>;
 }

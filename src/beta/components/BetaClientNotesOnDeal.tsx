@@ -34,8 +34,8 @@ export function BetaClientNotesOnDeal() {
       </div>
       <div className="beta-group">
         {items.slice(0, 6).map((item) => (
-          <div key={item.id} className="beta-row" style={{ padding: '10px 14px' }}>
-            <div style={{ flex: 1, minWidth: 0 }}>
+          <div key={item.id} className="beta-row beta-row-grid-2" style={{ padding: '10px 14px' }}>
+            <div style={{ minWidth: 0 }}>
               <div className="beta-t" style={{ fontSize: 15 }}>
                 {clientTitle(item.clientKey)}
                 {item.kind === 'req' ? ' · request' : ''}
@@ -44,6 +44,7 @@ export function BetaClientNotesOnDeal() {
                 {item.kind === 'msg' ? item.body : item.message}
               </div>
             </div>
+            <span className="beta-record-chev beta-record-chev-empty" aria-hidden="true" />
           </div>
         ))}
       </div>
