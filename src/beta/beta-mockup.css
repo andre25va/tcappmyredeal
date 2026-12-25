@@ -56,6 +56,22 @@
   line-height: 1.35;
   margin-top: 2px;
 }
+
+.beta-filing-stack {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+.beta-deal-shortcuts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 0 16px;
+  margin-top: 12px;
+}
 .beta-app .beta-chev {
   margin-left: auto;
   color: #c7c7cc;

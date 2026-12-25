@@ -185,14 +185,14 @@ export function BetaTransactionPage() {
           <MotionIcon bg="#E1F6E8" small>
             SS
           </MotionIcon>
-          <span style={{ flex: 1 }}>
-            <span className="beta-d" style={{ margin: 0 }}>
+          <div className="beta-filing-stack">
+            <div className="beta-d" style={{ margin: 0 }}>
               SkySlope
-            </span>
-            <span className="beta-t" style={{ fontSize: 15 }}>
+            </div>
+            <div className="beta-t" style={{ fontSize: 15 }}>
               {SKYSLOPE_EMAIL}
-            </span>
-          </span>
+            </div>
+          </div>
         </MotionRow>
         <Link className="beta-row" to="/beta/inspection-sent" style={{ alignItems: 'center' }}>
           <MotionIcon bg="#E5F0FF" small>
@@ -210,7 +210,7 @@ export function BetaTransactionPage() {
         </Link>
       </div>
       <BetaClientNotesOnDeal />
-      <nav style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, padding: '0 16px' }} aria-label="Deal shortcuts">
+      <nav className="beta-deal-shortcuts" aria-label="Deal shortcuts">
         {[
           ['🕒', 'Timeline', 'Contract to closing', '/beta/timeline'],
           ['✅', 'Checklist', 'Who owes what', '/beta/checklist'],
