@@ -198,12 +198,11 @@ function BetaDealShortcuts() {
   return (
     <nav className="beta-deal-shortcuts beta-deal-shortcuts-top" aria-label="Deal shortcuts">
       {DEAL_SHORTCUTS.map(([emoji, title, desc, to]) => (
-        <Link key={to} to={to} style={{ background: '#fff', borderRadius: 14, padding: '8px 12px' }}>
-          <div style={{ fontSize: 18 }}>{emoji}</div>
-          <div className="beta-t" style={{ fontSize: 15, marginTop: 4 }}>
-            {title}
-          </div>
-          <div className="beta-d">{desc}</div>
+        <Link key={to} className="beta-deal-shortcut-btn" to={to} aria-label={`${title}: ${desc}`}>
+          <span className="beta-deal-shortcut-icon" aria-hidden>
+            {emoji}
+          </span>
+          <span className="beta-deal-shortcut-label">{title}</span>
         </Link>
       ))}
     </nav>
