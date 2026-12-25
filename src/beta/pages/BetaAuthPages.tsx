@@ -7,26 +7,49 @@ import { BetaBanner, MockMark, MoreToggle } from '../components/BetaUi';
 export function BetaSignInPage() {
   const { session, requestCode } = useBetaAuth();
   const navigate = useNavigate();
-  const [phone, setPhone] = useState('');
+  const [username, setUsername] = useState('');
   const [error, setError] = useState('');
 
   if (session) return <Navigate to="/beta/today" replace />;
 
-  const digits = phone.replace(/\D/g, '').slice(0, 10);
+  const canContinue = (() => {
+    const t = username.trim();
+    if (!t) return false;
+    if (t.includes('@') || /[a-zA-Z]/.test(t)) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/i.test(t.trim());
+    }
+    return t.replace(/\D/g, '').length === 10;
+  })();
+
+  const onUsernameChange = (value: string) => {
+    if (value.includes('@') || /[a-zA-Z]/.test(value)) {
+      setUsername(value);
+      return;
+    }
+    const digits = value.replace(/\D/g, '').slice(0, 10);
+    setUsername(formatPhone(digits));
+  };
 
   const onContinue = () => {
-    const res = requestCode(digits);
+    const res = requestCode(username);
     if (!res.ok) {
-      setError(res.error ?? 'Invalid phone');
+      setError(res.error ?? 'Invalid username');
       return;
     }
     navigate('/beta/code');
   };
 
+  const fillAdmin = () => {
+    setUsername(ADMIN_EMAIL);
+    setError('');
+  };
+
   return (
     <div className="beta-app beta-notab">
       <div className="beta-signin-bg" aria-hidden />
-      <BetaBanner>Sample login only. No SMS is sent. Use code {BETA_OTP_CODE} on the next screen.</BetaBanner>
+      <BetaBanner>
+        Sample login · no SMS or email sent · code {BETA_OTP_CODE} on next screen
+      </BetaBanner>
       <MockMark />
       <div style={{ position: 'relative', textAlign: 'center', marginTop: 26, fontSize: 13, fontWeight: 600, letterSpacing: '.08em', color: '#6C6C70' }}>
         MyReDeal TC
@@ -42,17 +65,17 @@ export function BetaSignInPage() {
         }}
       >
         <div style={{ textAlign: 'center', fontSize: 28, fontWeight: 700 }}>Sign in</div>
-        <label htmlFor="beta-phone" style={{ display: 'block', marginTop: 22, fontSize: 13, color: '#6C6C70' }}>
+        <label htmlFor="beta-username" style={{ display: 'block', marginTop: 22, fontSize: 13, color: '#6C6C70' }}>
           Username
         </label>
         <input
-          id="beta-phone"
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel"
-          placeholder="Phone number"
-          value={formatPhone(digits)}
-          onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+          id="beta-username"
+          type="text"
+          inputMode="email"
+          autoComplete="username"
+          placeholder="Phone or email"
+          value={username}
+          onChange={(e) => onUsernameChange(e.target.value)}
           style={{
             display: 'block',
             width: '100%',
@@ -68,26 +91,33 @@ export function BetaSignInPage() {
         {error ? <p style={{ color: '#c00', fontSize: 13, marginTop: 8 }}>{error}</p> : null}
       </div>
       <div style={{ position: 'relative', marginTop: 22 }}>
-        <button type="button" className="beta-btn" disabled={digits.length !== 10} onClick={onContinue}>
+        <button type="button" className="beta-btn" disabled={!canContinue} onClick={onContinue}>
           Continue
         </button>
       </div>
       <div className="beta-sub" style={{ textAlign: 'center', marginTop: 8 }}>
-        <MoreToggle detail="The code fills in from the text message, so you don't type it. In beta, open the sample text on the code screen instead." />
+        <MoreToggle detail="Phone or email both work in beta. The next screen shows a sample text or email with the code — nothing is really sent." />
       </div>
-      <div
+      <button
+        type="button"
+        onClick={fillAdmin}
         style={{
           position: 'relative',
+          display: 'block',
+          width: 'calc(100% - 36px)',
           margin: '18px 18px 0',
           background: 'rgba(255,255,255,.82)',
           borderRadius: 14,
           padding: '10px 14px',
           textAlign: 'center',
+          border: 0,
+          cursor: 'pointer',
+          font: 'inherit',
         }}
       >
         <div style={{ fontSize: 12, color: '#6C6C70' }}>Admin account</div>
         <div style={{ fontSize: 16, fontWeight: 600, marginTop: 2 }}>{ADMIN_EMAIL}</div>
-      </div>
+      </button>
     </div>
   );
 }
@@ -98,16 +128,29 @@ function formatPhone(digits: string) {
   return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
 }
 
+function maskPhone() {
+  return '+1 (•••) •••-••••';
+}
+
+function maskEmail(email: string) {
+  const [local, domain] = email.split('@');
+  if (!domain) return email;
+  const show = local.length <= 2 ? '•' : `${local[0]}•••`;
+  return `${show}@${domain}`;
+}
+
 export function BetaCodePage() {
-  const { pendingPhone, verifyCode, session } = useBetaAuth();
+  const { pendingChallenge, verifyCode, session } = useBetaAuth();
   const navigate = useNavigate();
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
 
   if (session) return <Navigate to="/beta/today" replace />;
-  if (!pendingPhone) return <Navigate to="/beta" replace />;
+  if (!pendingChallenge) return <Navigate to="/beta" replace />;
 
-  const masked = '+1 (•••) •••-••••';
+  const isEmail = pendingChallenge.kind === 'email';
+  const destination =
+    isEmail && pendingChallenge.email ? maskEmail(pendingChallenge.email) : maskPhone();
 
   const onVerify = () => {
     const res = verifyCode(code);
@@ -121,17 +164,23 @@ export function BetaCodePage() {
   return (
     <div className="beta-app beta-notab">
       <div className="beta-signin-bg" aria-hidden />
-      <BetaBanner>Sample text only · code {BETA_OTP_CODE}</BetaBanner>
+      <BetaBanner>Sample only · code {BETA_OTP_CODE}</BetaBanner>
       <MockMark />
       <div style={{ margin: '150px 18px 0', background: 'rgba(255,255,255,.82)', borderRadius: 26, padding: '0 0 22px' }}>
         <div style={{ margin: '-34px 14px 0', background: '#fff', borderRadius: 16, boxShadow: '0 6px 20px rgba(0,0,0,.10)', padding: '10px 12px' }}>
           <div style={{ fontSize: 13, color: '#3A3A3C' }}>
-            <b>Messages</b> · now
+            <b>{isEmail ? 'Mail' : 'Messages'}</b> · now
           </div>
-          <div style={{ fontSize: 13, marginTop: 4 }}>Your MyReDeal code is {BETA_OTP_CODE}.</div>
+          <div style={{ fontSize: 13, marginTop: 4 }}>
+            {isEmail
+              ? `Your MyReDeal sign-in code is ${BETA_OTP_CODE}.`
+              : `Your MyReDeal code is ${BETA_OTP_CODE}.`}
+          </div>
         </div>
         <div style={{ textAlign: 'center', fontSize: 28, fontWeight: 700, marginTop: 30 }}>Enter the code</div>
-        <div style={{ textAlign: 'center', color: '#6C6C70', fontSize: 15, marginTop: 6 }}>Sent to {masked}</div>
+        <div style={{ textAlign: 'center', color: '#6C6C70', fontSize: 15, marginTop: 6 }}>
+          {isEmail ? `Code sent to ${destination}` : `Code sent to ${destination} by text`}
+        </div>
         <input
           type="text"
           inputMode="numeric"
@@ -160,7 +209,7 @@ export function BetaCodePage() {
         </div>
         <p style={{ textAlign: 'center', marginTop: 12, fontSize: 14 }}>
           <Link to="/beta" style={{ color: '#007AFF' }}>
-            Change phone number
+            Change username
           </Link>
         </p>
       </div>

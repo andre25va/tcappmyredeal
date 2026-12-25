@@ -58,7 +58,7 @@ function StaffLayout() {
 function StaffLayoutInner() {
   return (
     <div className="beta-app">
-      <BetaBanner>BETA · sample data · nothing auto-sends</BetaBanner>
+      <BetaBanner>sample data · nothing auto-sends</BetaBanner>
       <Outlet />
     </div>
   );

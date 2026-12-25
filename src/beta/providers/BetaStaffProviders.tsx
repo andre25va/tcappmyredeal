@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { AIChat } from '../../components/AIChat';
 import { AuthProvider, useAuth } from '../../contexts/AuthContext';
 import type { TCProfile } from '../../contexts/AuthContext';
-import { useBetaAuth } from '../auth/BetaAuthContext';
+import { sessionPhoneForStaff, useBetaAuth } from '../auth/BetaAuthContext';
 import { ADMIN_EMAIL } from '../data/sample2400';
 
 const BETA_TC_TOKEN = 'tc-beta-staff-preview';
@@ -41,7 +41,7 @@ function BetaStaffAuthBridge() {
   useEffect(() => {
     if (!session || token === BETA_TC_TOKEN) return;
     if (token && token !== BETA_TC_TOKEN) return;
-    login(BETA_TC_TOKEN, betaStaffProfile(session.phoneDigits));
+    login(BETA_TC_TOKEN, betaStaffProfile(sessionPhoneForStaff(session)));
   }, [session, token, login]);
 
   return null;
