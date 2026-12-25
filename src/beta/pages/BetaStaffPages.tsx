@@ -183,6 +183,33 @@ export function BetaListingPage() {
   );
 }
 
+const DEAL_SHORTCUTS: [string, string, string, string][] = [
+  ['🕒', 'Timeline', 'Contract to closing', '/beta/timeline'],
+  ['✅', 'Checklist', 'Who owes what', '/beta/checklist'],
+  ['📅', 'All key dates', 'Summary of every date', '/beta/dates'],
+  ['📝', 'Drafts', 'Emails and texts to review', '/beta/drafts'],
+  ['✍️', 'Signing', 'DocuSeal link and status', '/beta/signing'],
+  ['🔗', 'Client portal', "Joshua's own portal", '/beta/portal/joshua'],
+  ['🤖', 'AI Chat', 'Deal assistant', '/beta/transaction/chat'],
+  ['👥', 'Contacts', 'Everyone on this deal', '/beta/contacts'],
+];
+
+function BetaDealShortcuts() {
+  return (
+    <nav className="beta-deal-shortcuts beta-deal-shortcuts-top" aria-label="Deal shortcuts">
+      {DEAL_SHORTCUTS.map(([emoji, title, desc, to]) => (
+        <Link key={to} to={to} style={{ background: '#fff', borderRadius: 14, padding: '8px 12px' }}>
+          <div style={{ fontSize: 18 }}>{emoji}</div>
+          <div className="beta-t" style={{ fontSize: 15, marginTop: 4 }}>
+            {title}
+          </div>
+          <div className="beta-d">{desc}</div>
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
 export function BetaTransactionPage() {
   return (
     <div className="beta-deal-page">
@@ -190,6 +217,7 @@ export function BetaTransactionPage() {
       <MockMark />
       <DealTitle />
       <MotionSub>Listing · Under contract · inspection response</MotionSub>
+      <BetaDealShortcuts />
       <Beta2400Now />
       <MotionSec style={{ paddingTop: 4 }}>Filing</MotionSec>
       <div className="beta-group beta-filing-group">
@@ -234,26 +262,6 @@ export function BetaTransactionPage() {
       </div>
       <BetaDealRecord />
       <BetaClientNotesOnDeal />
-      <nav className="beta-deal-shortcuts" aria-label="Deal shortcuts">
-        {[
-          ['🕒', 'Timeline', 'Contract to closing', '/beta/timeline'],
-          ['✅', 'Checklist', 'Who owes what', '/beta/checklist'],
-          ['📅', 'All key dates', 'Summary of every date', '/beta/dates'],
-          ['📝', 'Drafts', 'Emails and texts to review', '/beta/drafts'],
-          ['✍️', 'Signing', 'DocuSeal link and status', '/beta/signing'],
-          ['🔗', 'Client portal', "Joshua's own portal", '/beta/portal/joshua'],
-          ['🤖', 'AI Chat', 'Deal assistant', '/beta/transaction/chat'],
-          ['👥', 'Contacts', 'Everyone on this deal', '/beta/contacts'],
-        ].map(([emoji, title, desc, to]) => (
-          <Link key={to} to={to} style={{ background: '#fff', borderRadius: 14, padding: '8px 12px' }}>
-            <div style={{ fontSize: 18 }}>{emoji}</div>
-            <div className="beta-t" style={{ fontSize: 15, marginTop: 4 }}>
-              {title}
-            </div>
-            <div className="beta-d">{desc}</div>
-          </Link>
-        ))}
-      </nav>
       <MotionGroupLink to="/beta/forms" />
       <MotionSec>Please confirm these dates</MotionSec>
       <div className="beta-group">

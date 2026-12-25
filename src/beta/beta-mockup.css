@@ -85,6 +85,11 @@ html.tc-beta-shell #root {
   margin-bottom: 8px;
 }
 
+.beta-deal-shortcuts-top {
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
 /* Deal screen: clear fixed tab bar + TC Command FAB when scrolling to shortcut tiles */
 .beta-deal-page {
   padding-bottom: calc(168px + env(safe-area-inset-bottom, 0px));
