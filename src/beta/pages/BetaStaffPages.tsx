@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   DEAL_ADDRESS,
+  DOTLOOP_FOLDER_EMAIL,
   SKYSLOPE_EMAIL,
   contactsForView,
 } from '../data/sample2400';
@@ -189,8 +190,21 @@ export function BetaTransactionPage() {
             <div className="beta-d" style={{ margin: 0 }}>
               SkySlope
             </div>
-            <div className="beta-t" style={{ fontSize: 15 }}>
+            <div className="beta-t beta-filing-email" style={{ fontSize: 15 }}>
               {SKYSLOPE_EMAIL}
+            </div>
+          </div>
+        </MotionRow>
+        <MotionRow>
+          <MotionIcon bg="#E5F0FF" small>
+            DL
+          </MotionIcon>
+          <div className="beta-filing-stack">
+            <div className="beta-d" style={{ margin: 0 }}>
+              Dotloop · offer folder
+            </div>
+            <div className="beta-t beta-filing-email" style={{ fontSize: 15 }}>
+              {DOTLOOP_FOLDER_EMAIL}
             </div>
           </div>
         </MotionRow>

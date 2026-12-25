@@ -1,5 +1,8 @@
 export const DEAL_ADDRESS = '2400 N 38th St';
 export const SKYSLOPE_EMAIL = 'N38thSt2400@skyslope.com';
+/** Offer loop upload address from Dec 16, 2026 sent mail (info@). */
+export const DOTLOOP_FOLDER_EMAIL =
+  'loop-2400N38thStKansasCit-offer-d3c99846-ceaa-43ce-8ca1-bcfb7f2b127az480292009@upload.dotloop.com';
 export const ADMIN_EMAIL = 'tc@myredeal.com';
 export const BETA_OTP_CODE = '482913';
 
