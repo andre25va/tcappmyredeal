@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation, useOutletContext } from 'react-router-dom';
 import {
   CHECKLIST_PDF,
   DEAL_ADDRESS,
+  JOSHUA_FHA_SIGNING_URL,
   PORTAL_CHECKLIST,
   PORTAL_TIMELINE,
 } from '../data/sample2400';
@@ -184,9 +185,9 @@ export function BetaPortalJoshuaHome() {
             <div className="beta-t">FHA Amendatory</div>
             <div className="beta-d">Waiting on you</div>
           </div>
-          <Link className="beta-signbtn" to="/beta/docuseal?from=portal">
+          <a className="beta-signbtn" href={JOSHUA_FHA_SIGNING_URL}>
             Sign
-          </Link>
+          </a>
         </div>
       </div>
       <PortalQuickLinks messagesPath="/beta/portal/joshua/messages" requestPath={requestPath} />

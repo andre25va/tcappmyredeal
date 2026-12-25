@@ -8,6 +8,9 @@ export const DOTLOOP_FOLDER_EMAIL =
 export const ADMIN_EMAIL = 'tc@myredeal.com';
 export const BETA_OTP_CODE = '482913';
 
+/** Joshua seller FHA Amendatory · from Dec 23 signing email (seller link only). */
+export const JOSHUA_FHA_SIGNING_URL = 'https://sign.myredeal.com/s/Cq1yTMQWQ2x5qa';
+
 export { EXECUTED_CONTRACT_2400_PDF, EXECUTED_CONTRACT_2400_ROUTE } from './contracts2400';
 export type { ContractVersionId } from './contracts2400';
 
