@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { CURRENT_LISTING_STEP, LISTING_PROCESS_STEPS } from '../data/process2400';
 import { MoreToggle } from './BetaUi';
 
-export function Beta2400Now() {
+export function Beta2400Now({ showFullTimelineLink = true }: { showFullTimelineLink?: boolean }) {
   const step = LISTING_PROCESS_STEPS.find((s) => s.n === CURRENT_LISTING_STEP);
   if (!step) return null;
   return (
@@ -20,12 +20,14 @@ export function Beta2400Now() {
         </div>
         <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.35 }}>{step.detail.split('.')[0]}.</div>
       </div>
-      <Link className="beta-row" to="/beta/timeline" style={{ margin: '0 16px 8px', padding: '10px 14px' }}>
-        <span className="beta-t" style={{ fontSize: 15, flex: 1 }}>
-          Full timeline
-        </span>
-        <span className="beta-chev">›</span>
-      </Link>
+      {showFullTimelineLink ? (
+        <Link className="beta-row" to="/beta/timeline" style={{ margin: '0 16px 8px', padding: '10px 14px' }}>
+          <span className="beta-t" style={{ fontSize: 15, flex: 1 }}>
+            Full timeline
+          </span>
+          <span className="beta-chev">›</span>
+        </Link>
+      ) : null}
     </>
   );
 }

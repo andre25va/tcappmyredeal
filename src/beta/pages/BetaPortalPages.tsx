@@ -5,6 +5,7 @@ import {
   DEAL_ADDRESS,
   JOSHUA_FHA_SIGNING_URL,
   PORTAL_CHECKLIST,
+  PORTAL_BUYER_TIMELINE,
   PORTAL_TIMELINE,
 } from '../data/sample2400';
 import { BetaPortalMessages } from '../chat/BetaPortalMessages';
@@ -221,7 +222,7 @@ export function BetaPortalBuyerHome() {
       </div>
       <PortalQuickLinks messagesPath="/beta/portal/buyer/messages" requestPath={requestPath} />
       <div className="beta-sec">Timeline</div>
-      <TimelineList items={PORTAL_TIMELINE.filter((t) => t.title !== 'Your review of the response list')} />
+      <TimelineList items={PORTAL_BUYER_TIMELINE} />
       <Link className="beta-btn2" to="/beta/contacts/buyer" style={{ margin: '16px 16px 24px' }}>
         Contacts for your purchase
       </Link>

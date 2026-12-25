@@ -20,6 +20,7 @@ import {
   BetaListingsPage,
   BetaPortalsListPage,
   BetaSigningPage,
+  BetaRecordPage,
   BetaTimelinePage,
   BetaTodayPage,
   BetaTransactionPage,
@@ -141,6 +142,7 @@ export default function BetaApp() {
               <Route path="/beta/drafts" element={<BetaDraftsPage />} />
               <Route path="/beta/signing" element={<BetaSigningPage />} />
               <Route path="/beta/portals" element={<BetaPortalsListPage />} />
+              <Route path="/beta/record" element={<BetaRecordPage />} />
               <Route path="/beta/timeline" element={<BetaTimelinePage />} />
               <Route path="/beta/checklist" element={<BetaChecklistPage />} />
               <Route path="/beta/dates" element={<BetaDatesPage />} />

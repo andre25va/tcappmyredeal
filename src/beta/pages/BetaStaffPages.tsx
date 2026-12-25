@@ -15,12 +15,11 @@ import {
   MoreToggle,
   TimelineList,
 } from '../components/BetaUi';
-import { PORTAL_CHECKLIST, PORTAL_TIMELINE, KEY_DATES } from '../data/sample2400';
+import { KEY_DATES, PORTAL_CHECKLIST, STAFF_CONTRACT_TIMELINE } from '../data/sample2400';
 import { KCRAR_FORM_SECTIONS } from '../data/kcrarForms';
 import { BetaClientNotesOnDeal } from '../components/BetaClientNotesOnDeal';
 import { BetaDealRecord } from '../components/BetaDealRecord';
 import { Beta2400Now } from '../components/Beta2400Process';
-import { STAFF_TIMELINE } from '../data/process2400';
 
 function DealTitle({ children }: { children?: React.ReactNode }) {
   return (
@@ -184,7 +183,7 @@ export function BetaListingPage() {
 }
 
 const DEAL_SHORTCUTS: [string, string, string, string][] = [
-  ['🕒', 'Timeline', 'Contract to closing', '/beta/timeline'],
+  ['📋', 'Record', 'Every document on this deal', '/beta/record'],
   ['✅', 'Checklist', 'Who owes what', '/beta/checklist'],
   ['📅', 'All key dates', 'Summary of every date', '/beta/dates'],
   ['📝', 'Drafts', 'Emails and texts to review', '/beta/drafts'],
@@ -217,7 +216,7 @@ export function BetaTransactionPage() {
       <DealTitle />
       <MotionSub>Listing · Under contract · inspection response</MotionSub>
       <BetaDealShortcuts />
-      <Beta2400Now />
+      <Beta2400Now showFullTimelineLink={false} />
       <MotionSec style={{ paddingTop: 4 }}>Filing</MotionSec>
       <div className="beta-group beta-filing-group">
         <MotionRow filing top>
@@ -259,7 +258,8 @@ export function BetaTransactionPage() {
           <MotionChev />
         </Link>
       </div>
-      <BetaDealRecord />
+      <MotionSec>Timeline</MotionSec>
+      <TimelineList items={STAFF_CONTRACT_TIMELINE} />
       <BetaClientNotesOnDeal />
       <MotionGroupLink to="/beta/forms" />
       <MotionSec>Please confirm these dates</MotionSec>
@@ -436,7 +436,20 @@ export function BetaTimelinePage() {
       <DealTitle />
       <MotionSub>From 2400 emails · listing side</MotionSub>
       <MotionSec>Timeline</MotionSec>
-      <TimelineList items={STAFF_TIMELINE} />
+      <TimelineList items={STAFF_CONTRACT_TIMELINE} />
+      <BetaTabBar active="listings" />
+    </>
+  );
+}
+
+export function BetaRecordPage() {
+  return (
+    <>
+      <BackLink to="/beta/transaction">{DEAL_ADDRESS}</BackLink>
+      <MockMark />
+      <DealTitle />
+      <MotionSub>Listing · every version kept</MotionSub>
+      <BetaDealRecord />
       <BetaTabBar active="listings" />
     </>
   );

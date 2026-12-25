@@ -101,21 +101,6 @@ export interface TimelineItem {
   route?: string;
 }
 
-export const PORTAL_TIMELINE: TimelineItem[] = [
-  {
-    when: 'Dec 16',
-    title: 'Under contract',
-    detail: '$255,000 · FHA',
-    dot: 'done',
-    route: EXECUTED_CONTRACT_2400_ROUTE,
-  },
-  { when: 'Dec 18', title: 'Earnest money received', detail: '$2,550 · Prime Title', dot: 'done' },
-  { when: 'Dec 23', title: 'FHA signing', detail: 'Email sent · finish signing', dot: 'now' },
-  { when: 'Dec 24', title: 'Inspection packet', detail: 'Reports and notice', dot: 'done' },
-  { when: 'Now', title: 'Your inspection response', detail: 'Review list', dot: 'now' },
-  { when: 'Jan 5, 2027', title: 'Closing', detail: 'On or before', dot: 'future' },
-];
-
 export interface ChecklistItem {
   title: string;
   sub: string;
@@ -160,17 +145,17 @@ export const KEY_DATES: KeyDateRow[] = [
     pills: ['done'],
   },
   {
-    date: 'Dec 19',
-    dow: 'Sat',
-    title: 'Earnest money due',
-    detail: 'Contract deadline',
-    pills: ['done'],
-  },
-  {
     date: 'Dec 18',
     dow: 'Fri',
     title: 'Earnest money received',
     detail: '$2,550 · Prime Title',
+    pills: ['done'],
+  },
+  {
+    date: 'Dec 19',
+    dow: 'Sat',
+    title: 'Earnest money due',
+    detail: 'Contract deadline',
     pills: ['done'],
   },
   {
@@ -209,3 +194,50 @@ export const KEY_DATES: KeyDateRow[] = [
     pills: [],
   },
 ];
+
+const MONTH_SORT: Record<string, number> = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
+
+function contractDateSortKey(date: string): number {
+  if (date === 'Now') return 20261226.5;
+  const m = date.match(/^([A-Za-z]+)\s+(\d{1,2})(?:,\s*(\d{4}))?$/);
+  if (!m) return 9_999_999;
+  const mon = MONTH_SORT[m[1]] ?? 0;
+  const day = Number(m[2]);
+  const year = m[3] ? Number(m[3]) : 2026;
+  return year * 10_000 + mon * 100 + day;
+}
+
+function keyDatePillsToDot(pills: KeyDateRow['pills']): TimelineDot {
+  if (pills.includes('done')) return 'done';
+  if (pills.includes('now') || pills.includes('unconfirmed')) return 'now';
+  return 'future';
+}
+
+function timelineDetailFromKeyDate(row: KeyDateRow): string {
+  const parts = [row.detail];
+  if (row.pills.includes('unconfirmed')) parts.push('Unconfirmed');
+  return parts.join(' · ');
+}
+
+function timelineTitleForView(row: KeyDateRow, view: 'staff' | 'seller' | 'buyer'): string {
+  if (row.title === 'Contract date' && view !== 'staff') return 'Under contract';
+  if (view === 'seller' && row.title === 'Seller inspection response') return 'Your inspection response';
+  return row.title;
+}
+
+/** Contract-date timeline (from KEY_DATES), sorted chronologically. */
+export function buildContractDatesTimeline(view: 'staff' | 'seller' | 'buyer'): TimelineItem[] {
+  return [...KEY_DATES]
+    .sort((a, b) => contractDateSortKey(a.date) - contractDateSortKey(b.date))
+    .map((row) => ({
+      when: row.date,
+      title: timelineTitleForView(row, view),
+      detail: timelineDetailFromKeyDate(row),
+      dot: keyDatePillsToDot(row.pills),
+      route: row.title === 'Contract date' ? EXECUTED_CONTRACT_2400_ROUTE : undefined,
+    }));
+}
+
+export const STAFF_CONTRACT_TIMELINE = buildContractDatesTimeline('staff');
+export const PORTAL_TIMELINE = buildContractDatesTimeline('seller');
+export const PORTAL_BUYER_TIMELINE = buildContractDatesTimeline('buyer');
