@@ -159,10 +159,17 @@ export const KEY_DATES: KeyDateRow[] = [
     pills: ['done'],
   },
   {
-    date: 'Dec 26',
-    dow: 'Sat',
-    title: 'Inspection deadline',
-    detail: 'Buyer-side intro',
+    date: 'Dec 24',
+    dow: 'Thu',
+    title: 'Inspection period ended',
+    detail: 'Notice back Dec 24 · 10-day date Dec 26',
+    pills: ['done'],
+  },
+  {
+    date: 'Dec 29',
+    dow: 'Tue',
+    title: 'Seller inspection response',
+    detail: '5 days from notice · list drafted · not emailed',
     pills: ['now'],
   },
   {
@@ -180,13 +187,6 @@ export const KEY_DATES: KeyDateRow[] = [
     pills: [],
   },
   {
-    date: 'Now',
-    dow: '',
-    title: 'Seller inspection response',
-    detail: 'List drafted · not emailed',
-    pills: ['now'],
-  },
-  {
     date: 'Jan 5, 2027',
     dow: 'Tue',
     title: 'Closing on or before',
@@ -198,7 +198,6 @@ export const KEY_DATES: KeyDateRow[] = [
 const MONTH_SORT: Record<string, number> = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
 
 function contractDateSortKey(date: string): number {
-  if (date === 'Now') return 20261226.5;
   const m = date.match(/^([A-Za-z]+)\s+(\d{1,2})(?:,\s*(\d{4}))?$/);
   if (!m) return 9_999_999;
   const mon = MONTH_SORT[m[1]] ?? 0;
@@ -227,9 +226,12 @@ function timelineTitleForView(row: KeyDateRow, view: 'staff' | 'seller' | 'buyer
 
 /** Contract-date timeline (from KEY_DATES), sorted chronologically. */
 export function buildContractDatesTimeline(view: 'staff' | 'seller' | 'buyer'): TimelineItem[] {
-  return [...KEY_DATES]
-    .sort((a, b) => contractDateSortKey(a.date) - contractDateSortKey(b.date))
-    .map((row) => ({
+  return KEY_DATES.map((row, index) => ({ row, index }))
+    .sort(
+      (a, b) =>
+        contractDateSortKey(a.row.date) - contractDateSortKey(b.row.date) || a.index - b.index,
+    )
+    .map(({ row }) => ({
       when: row.date,
       title: timelineTitleForView(row, view),
       detail: timelineDetailFromKeyDate(row),

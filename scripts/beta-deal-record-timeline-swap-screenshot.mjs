@@ -26,6 +26,9 @@ await page.waitForTimeout(300);
 await page.locator('.beta-timeline-list').screenshot({
   path: path.join(outDir, 'beta-deal-timeline-after-filing-phone.png'),
 });
+await page.locator('.beta-timeline-list').screenshot({
+  path: path.join(outDir, 'beta-deal-contract-timeline-inspection-phone.png'),
+});
 
 await page.goto(`${base}/beta/record`, { waitUntil: 'networkidle' });
 await page.locator('.beta-deal-record').scrollIntoViewIfNeeded();
