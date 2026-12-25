@@ -1,4 +1,5 @@
-import { EXECUTED_CONTRACT_2400_ROUTE, type TimelineItem } from './sample2400';
+import { EXECUTED_CONTRACT_2400_ROUTE } from './contracts2400';
+import type { TimelineItem } from './sample2400';
 
 /** Listing-side flow rebuilt from 2400 N 38th emails. */
 export const LISTING_PROCESS_STEPS: { n: number; short: string; detail: string }[] = [

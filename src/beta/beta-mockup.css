@@ -538,10 +538,23 @@ html.tc-beta-shell #root {
   padding: 0 16px 10px;
 }
 
+.beta-pdf-version-label {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1d6b38;
+  line-height: 1.35;
+}
+
 .beta-pdf-viewer-title {
   font-size: 22px;
   font-weight: 700;
   margin: 0;
+}
+
+.beta-pdf-direct-link {
+  margin: 8px 16px 0;
+  font-size: 13px;
 }
 
 .beta-pdf-frame {

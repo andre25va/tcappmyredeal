@@ -1,3 +1,5 @@
+import { EXECUTED_CONTRACT_2400_ROUTE } from './contracts2400';
+
 export const DEAL_ADDRESS = '2400 N 38th St';
 export const SKYSLOPE_EMAIL = 'N38thSt2400@skyslope.com';
 /** Offer loop upload address from Dec 16, 2026 sent mail (info@). */
@@ -6,9 +8,8 @@ export const DOTLOOP_FOLDER_EMAIL =
 export const ADMIN_EMAIL = 'tc@myredeal.com';
 export const BETA_OTP_CODE = '482913';
 
-/** Executed 2400 N 38th St sale contract (16 pages) — not the blank KCRAR form. */
-export const EXECUTED_CONTRACT_2400_PDF = '/beta/pdfs/2400-N-38th-Executed-Contract.pdf';
-export const EXECUTED_CONTRACT_2400_ROUTE = '/beta/executed-contract';
+export { EXECUTED_CONTRACT_2400_PDF, EXECUTED_CONTRACT_2400_ROUTE } from './contracts2400';
+export type { ContractVersionId } from './contracts2400';
 
 export type ContactSide = 'sell' | 'buy' | 'shared';
 

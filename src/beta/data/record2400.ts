@@ -1,4 +1,4 @@
-import { EXECUTED_CONTRACT_2400_ROUTE } from './sample2400';
+import { CONTRACT_2400_VERSIONS } from './contracts2400';
 
 /** Document / contract history for 2400 — from sample emails & process only. */
 
@@ -14,11 +14,25 @@ export interface DealRecordItem {
 /** Chronological kept record (nothing replaces an earlier row). */
 export const DEAL_RECORD_2400_SEED: DealRecordItem[] = [
   {
+    id: 'rec-contract-original',
+    date: 'Dec 15, 2026',
+    title: CONTRACT_2400_VERSIONS.original.recordTitle,
+    detail: `${CONTRACT_2400_VERSIONS.original.versionLabel} · $255,000 · FHA`,
+    route: CONTRACT_2400_VERSIONS.original.route,
+  },
+  {
+    id: 'rec-contract-revised',
+    date: 'Dec 16, 2026',
+    title: CONTRACT_2400_VERSIONS.revised.recordTitle,
+    detail: `${CONTRACT_2400_VERSIONS.revised.versionLabel} · $255,000 · FHA`,
+    route: CONTRACT_2400_VERSIONS.revised.route,
+  },
+  {
     id: 'rec-offer-accepted',
     date: 'Dec 16, 2026',
-    title: 'Executed contract',
-    detail: '$255,000 · FHA · Dotloop offer folder',
-    route: EXECUTED_CONTRACT_2400_ROUTE,
+    title: CONTRACT_2400_VERSIONS.executed.recordTitle,
+    detail: `${CONTRACT_2400_VERSIONS.executed.versionLabel} · $255,000 · FHA`,
+    route: CONTRACT_2400_VERSIONS.executed.route,
   },
   {
     id: 'rec-em-receipt',
