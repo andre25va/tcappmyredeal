@@ -1,4 +1,4 @@
-/** Print the contract PDF file only — not the stacked images or app chrome. */
+/** Print contract: desktop prints the PDF file; iPhone prints loaded page images via window.print(). */
 
 function isMobileApple(): boolean {
   if (typeof navigator === 'undefined') return false;
@@ -6,9 +6,37 @@ function isMobileApple(): boolean {
   return /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 }
 
-export function printContractPdf(pdfUrl: string) {
+function waitForImage(img: HTMLImageElement): Promise<void> {
+  img.loading = 'eager';
+  if (img.complete && img.naturalWidth > 0) {
+    return Promise.resolve();
+  }
+  return new Promise((resolve) => {
+    const finish = () => {
+      img.removeEventListener('load', finish);
+      img.removeEventListener('error', finish);
+      resolve();
+    };
+    img.addEventListener('load', finish);
+    img.addEventListener('error', finish);
+    if (img.src) {
+      const current = img.src;
+      img.src = '';
+      img.src = current;
+    }
+  });
+}
+
+/** Ensure every stacked page image for the current contract is loaded before print. */
+export async function preloadContractPageImages(): Promise<void> {
+  const imgs = Array.from(document.querySelectorAll<HTMLImageElement>('.beta-contract-page-img'));
+  await Promise.all(imgs.map(waitForImage));
+}
+
+export async function printContractPdf(pdfUrl: string) {
   if (isMobileApple()) {
-    window.open(pdfUrl, '_blank', 'noopener,noreferrer');
+    await preloadContractPageImages();
+    window.print();
     return;
   }
 

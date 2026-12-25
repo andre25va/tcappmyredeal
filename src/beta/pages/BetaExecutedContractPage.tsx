@@ -57,7 +57,13 @@ function ContractPdfActions({ pdfUrl }: { pdfUrl: string }) {
       <a className="beta-btn2 beta-pdf-action-btn" href={pdfUrl} target="_blank" rel="noopener noreferrer">
         Open PDF
       </a>
-      <button type="button" className="beta-btn2 beta-pdf-action-btn" onClick={() => printContractPdf(pdfUrl)}>
+      <button
+        type="button"
+        className="beta-btn2 beta-pdf-action-btn"
+        onClick={() => {
+          void printContractPdf(pdfUrl);
+        }}
+      >
         Print
       </button>
       <Link className="beta-btn2 beta-pdf-action-btn" to="/beta/timeline">

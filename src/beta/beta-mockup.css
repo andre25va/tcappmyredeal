@@ -595,6 +595,54 @@ html.tc-beta-shell #root {
   -webkit-appearance: none;
 }
 
+@media print {
+  html.tc-beta-shell,
+  html.tc-beta-shell body {
+    background: #fff !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .beta-pdf-viewer-page .beta-banner,
+  .beta-pdf-viewer-page .beta-nav,
+  .beta-pdf-viewer-page .beta-mockmark,
+  .beta-pdf-viewer-page .beta-pdf-viewer-head,
+  .beta-pdf-viewer-page .beta-pdf-viewer-actions {
+    display: none !important;
+  }
+
+  .beta-pdf-viewer-page {
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+
+  .beta-contract-pages {
+    margin: 0 !important;
+    gap: 0 !important;
+  }
+
+  .beta-contract-page {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    break-after: page;
+    page-break-after: always;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+  }
+
+  .beta-contract-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .beta-contract-page-img {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+}
+
 .beta-timeline-link {
   display: flex;
   align-items: flex-start;
