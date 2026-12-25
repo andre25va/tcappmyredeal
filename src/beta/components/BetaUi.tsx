@@ -136,64 +136,42 @@ export function BetaToastAction({
   );
 }
 
+function timelineDotClass(dot: import('../data/sample2400').TimelineDot): string {
+  if (dot === 'done') return 'done';
+  if (dot === 'now') return 'now';
+  return 'later';
+}
+
 export function TimelineList({ items }: { items: import('../data/sample2400').TimelineItem[] }) {
   return (
-    <div className="beta-group">
+    <div className="beta-group beta-timeline-list">
       {items.map((item, i) => {
         const isLast = i === items.length - 1;
-        const dotStyle =
-          item.dot === 'done'
-            ? { background: '#34C759' }
-            : item.dot === 'now'
-              ? { background: '#fff', border: '3px solid #FF9F0A', boxSizing: 'border-box' as const }
-              : { background: '#C7C7CC' };
-        const body = (
-          <>
-            <div style={{ fontSize: 12, color: '#6C6C70' }}>{item.when}</div>
-            <div style={{ fontSize: 15, fontWeight: 600 }}>{item.title}</div>
-            {item.detail ? <div className="beta-d">{item.detail}</div> : null}
-          </>
+        const titleClass =
+          item.dot === 'now' ? 'beta-timeline-title beta-timeline-title-now' : 'beta-timeline-title';
+        const textBlock = (
+          <div className="beta-timeline-text">
+            <div className={titleClass}>{item.title}</div>
+            {item.detail ? <div className="beta-d beta-timeline-detail">{item.detail}</div> : null}
+          </div>
         );
         return (
-          <div key={`${item.when}-${item.title}`} style={{ display: 'flex', gap: 12, padding: '0 14px' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: 14 }}>
-              <div
-                style={{
-                  width: 13,
-                  height: 13,
-                  borderRadius: 7,
-                  marginTop: 14,
-                  ...dotStyle,
-                }}
-              />
-              {!isLast && <div style={{ width: 2, flex: 1, background: '#E5E5EA' }} />}
+          <div key={`${item.when}-${item.title}`} className="beta-timeline-row">
+            <div className="beta-timeline-when">{item.when}</div>
+            <div className="beta-timeline-rail" aria-hidden>
+              <span className={`beta-timeline-dot beta-timeline-dot-${timelineDotClass(item.dot)}`} />
+              {!isLast ? <span className="beta-timeline-line" /> : null}
             </div>
-            {item.route ? (
-              <Link
-                to={item.route}
-                className="beta-timeline-link"
-                style={{
-                  flex: 1,
-                  padding: '9px 0',
-                  borderBottom: isLast ? undefined : '0.5px solid #E5E5EA',
-                }}
-              >
-                {body}
-                <span className="beta-timeline-chev" aria-hidden>
-                  ›
-                </span>
-              </Link>
-            ) : (
-              <div
-                style={{
-                  flex: 1,
-                  padding: '9px 0',
-                  borderBottom: isLast ? undefined : '0.5px solid #E5E5EA',
-                }}
-              >
-                {body}
-              </div>
-            )}
+            <div className={`beta-timeline-body${isLast ? ' beta-timeline-body-last' : ''}`}>
+              {item.route ? (
+                <Link to={item.route} className="beta-timeline-body-link">
+                  {textBlock}
+                  <span className="beta-timeline-chev">›</span>
+                </Link>
+              ) : (
+                textBlock
+              )}
+            </div>
           </div>
         );
       })}

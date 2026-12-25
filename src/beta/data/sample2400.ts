@@ -110,8 +110,8 @@ export const PORTAL_TIMELINE: TimelineItem[] = [
     route: EXECUTED_CONTRACT_2400_ROUTE,
   },
   { when: 'Dec 18', title: 'Earnest money received', detail: '$2,550 · Prime Title', dot: 'done' },
-  { when: 'Dec 24', title: 'Inspection packet', detail: 'Reports and notice', dot: 'done' },
   { when: 'Dec 23', title: 'FHA signing', detail: 'Email sent · finish signing', dot: 'now' },
+  { when: 'Dec 24', title: 'Inspection packet', detail: 'Reports and notice', dot: 'done' },
   { when: 'Now', title: 'Your inspection response', detail: 'Review list', dot: 'now' },
   { when: 'Jan 5, 2027', title: 'Closing', detail: 'On or before', dot: 'future' },
 ];
