@@ -147,6 +147,13 @@ export function TimelineList({ items }: { items: import('../data/sample2400').Ti
             : item.dot === 'now'
               ? { background: '#fff', border: '3px solid #FF9F0A', boxSizing: 'border-box' as const }
               : { background: '#C7C7CC' };
+        const body = (
+          <>
+            <div style={{ fontSize: 12, color: '#6C6C70' }}>{item.when}</div>
+            <div style={{ fontSize: 15, fontWeight: 600 }}>{item.title}</div>
+            {item.detail ? <div className="beta-d">{item.detail}</div> : null}
+          </>
+        );
         return (
           <div key={`${item.when}-${item.title}`} style={{ display: 'flex', gap: 12, padding: '0 14px' }}>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: 14 }}>
@@ -161,17 +168,32 @@ export function TimelineList({ items }: { items: import('../data/sample2400').Ti
               />
               {!isLast && <div style={{ width: 2, flex: 1, background: '#E5E5EA' }} />}
             </div>
-            <div
-              style={{
-                flex: 1,
-                padding: '9px 0',
-                borderBottom: isLast ? undefined : '0.5px solid #E5E5EA',
-              }}
-            >
-              <div style={{ fontSize: 12, color: '#6C6C70' }}>{item.when}</div>
-              <div style={{ fontSize: 15, fontWeight: 600 }}>{item.title}</div>
-              {item.detail ? <div className="beta-d">{item.detail}</div> : null}
-            </div>
+            {item.route ? (
+              <Link
+                to={item.route}
+                className="beta-timeline-link"
+                style={{
+                  flex: 1,
+                  padding: '9px 0',
+                  borderBottom: isLast ? undefined : '0.5px solid #E5E5EA',
+                }}
+              >
+                {body}
+                <span className="beta-timeline-chev" aria-hidden>
+                  ›
+                </span>
+              </Link>
+            ) : (
+              <div
+                style={{
+                  flex: 1,
+                  padding: '9px 0',
+                  borderBottom: isLast ? undefined : '0.5px solid #E5E5EA',
+                }}
+              >
+                {body}
+              </div>
+            )}
           </div>
         );
       })}
@@ -214,14 +236,24 @@ export function ChecklistList({ items }: { items: import('../data/sample2400').C
               }}
             />
           );
-        return (
-          <div key={item.title} className="beta-row" style={{ alignItems: 'center', padding: '10px 14px' }}>
+        const rowInner = (
+          <>
             {icon}
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: 14.5, fontWeight: 600 }}>{item.title}</div>
               <div className="beta-d">{item.sub}</div>
             </div>
             <div style={{ fontSize: 12, color: '#6C6C70', textAlign: 'right', maxWidth: 90 }}>{item.when}</div>
+            {item.route ? <span className="beta-chev">›</span> : null}
+          </>
+        );
+        return item.route ? (
+          <Link key={item.title} to={item.route} className="beta-row beta-row-link" style={{ alignItems: 'center', padding: '10px 14px' }}>
+            {rowInner}
+          </Link>
+        ) : (
+          <div key={item.title} className="beta-row" style={{ alignItems: 'center', padding: '10px 14px' }}>
+            {rowInner}
           </div>
         );
       })}

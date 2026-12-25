@@ -6,6 +6,10 @@ export const DOTLOOP_FOLDER_EMAIL =
 export const ADMIN_EMAIL = 'tc@myredeal.com';
 export const BETA_OTP_CODE = '482913';
 
+/** Executed 2400 N 38th St sale contract (16 pages) — not the blank KCRAR form. */
+export const EXECUTED_CONTRACT_2400_PDF = '/beta/pdfs/2400-N-38th-Executed-Contract.pdf';
+export const EXECUTED_CONTRACT_2400_ROUTE = '/beta/executed-contract';
+
 export type ContactSide = 'sell' | 'buy' | 'shared';
 
 export interface DealContact {
@@ -90,10 +94,17 @@ export interface TimelineItem {
   title: string;
   detail?: string;
   dot: TimelineDot;
+  route?: string;
 }
 
 export const PORTAL_TIMELINE: TimelineItem[] = [
-  { when: 'Dec 16', title: 'Under contract', detail: '$255,000 · FHA', dot: 'done' },
+  {
+    when: 'Dec 16',
+    title: 'Under contract',
+    detail: '$255,000 · FHA',
+    dot: 'done',
+    route: EXECUTED_CONTRACT_2400_ROUTE,
+  },
   { when: 'Dec 18', title: 'Earnest money received', detail: '$2,550 · Prime Title', dot: 'done' },
   { when: 'Dec 24', title: 'Inspection packet', detail: 'Reports and notice', dot: 'done' },
   { when: 'Dec 23', title: 'FHA signing', detail: 'Email sent · finish signing', dot: 'now' },
@@ -106,10 +117,17 @@ export interface ChecklistItem {
   sub: string;
   when: string;
   status: 'done' | 'now' | 'pending';
+  route?: string;
 }
 
 export const PORTAL_CHECKLIST: ChecklistItem[] = [
-  { title: 'Contract executed', sub: 'Both sides', when: 'Dec 16', status: 'done' },
+  {
+    title: 'Contract executed',
+    sub: 'Both sides',
+    when: 'Dec 16',
+    status: 'done',
+    route: EXECUTED_CONTRACT_2400_ROUTE,
+  },
   { title: 'Earnest money receipt', sub: 'Prime Title', when: 'Dec 18', status: 'done' },
   { title: 'Inspection packet', sub: 'Sent Dec 24', when: 'Dec 24', status: 'done' },
   { title: 'Inspection response', sub: 'Your review', when: 'Now', status: 'now' },

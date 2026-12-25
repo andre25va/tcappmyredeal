@@ -1,4 +1,4 @@
-import type { TimelineItem } from './sample2400';
+import { EXECUTED_CONTRACT_2400_ROUTE, type TimelineItem } from './sample2400';
 
 /** Listing-side flow rebuilt from 2400 N 38th emails. */
 export const LISTING_PROCESS_STEPS: { n: number; short: string; detail: string }[] = [
@@ -38,7 +38,13 @@ export const DEAL_FACTS_2400 = {
 /** Staff / agent timeline (listing side). */
 export const STAFF_TIMELINE: TimelineItem[] = [
   { when: 'Earlier', title: 'Listing & on market', detail: 'Dotloop listing docs signed', dot: 'done' },
-  { when: 'Dec 16', title: 'Contract accepted', detail: '$255,000 · FHA', dot: 'done' },
+  {
+    when: 'Dec 16',
+    title: 'Contract accepted',
+    detail: '$255,000 · FHA · executed contract PDF',
+    dot: 'done',
+    route: EXECUTED_CONTRACT_2400_ROUTE,
+  },
   { when: 'Dec 17–18', title: 'Title & earnest money', detail: 'Prime Title · $2,550 received Dec 18', dot: 'done' },
   { when: 'Dec 18', title: 'SkySlope packet filed', detail: DEAL_FACTS_2400.skyslopeEmail, dot: 'done' },
   { when: 'Dec 23–24', title: 'Inspection package to seller', detail: 'Reports + notice + termite Dec 24', dot: 'done' },

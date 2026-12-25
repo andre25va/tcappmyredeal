@@ -1,3 +1,5 @@
+import { EXECUTED_CONTRACT_2400_ROUTE } from './sample2400';
+
 /** Document / contract history for 2400 — from sample emails & process only. */
 
 export interface DealRecordItem {
@@ -16,7 +18,7 @@ export const DEAL_RECORD_2400_SEED: DealRecordItem[] = [
     date: 'Dec 16, 2026',
     title: 'Executed contract',
     detail: '$255,000 · FHA · Dotloop offer folder',
-    href: '/beta/pdfs/forms/Residential-Real-Estate-Sale-Contract.pdf',
+    route: EXECUTED_CONTRACT_2400_ROUTE,
   },
   {
     id: 'rec-em-receipt',

@@ -35,6 +35,7 @@ import {
 import { BetaPortalRequestPage } from './chat/BetaPortalRequest';
 import { BetaStaffProviders } from './providers/BetaStaffProviders';
 import { BetaDealChatPage, BetaInboxPage, BetaTextsPage } from './pages/BetaStaffChatPages';
+import { BetaExecutedContractPage } from './pages/BetaExecutedContractPage';
 import {
   BetaClientUpdatePage,
   BetaDocusealPage,
@@ -103,6 +104,7 @@ export default function BetaApp() {
           </Route>
           <Route path="/beta/portal/buyer/request" element={<BetaPortalRequestPage clientKey="buyer" portalHome="/beta/portal/buyer" portalLabel="Buyer portal" />} />
           <Route path="/beta/docuseal" element={<BetaDocusealPage />} />
+          <Route path="/beta/executed-contract" element={<BetaExecutedContractPage />} />
           <Route path="/beta/signer-email" element={<BetaSignerEmailPage />} />
           <Route
             path="/beta/contacts/seller"
