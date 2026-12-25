@@ -2,6 +2,8 @@
 
 Preview-only mockup path. Does **not** replace [app.myredeal.com](https://app.myredeal.com).
 
+**AI maintainers:** read **[AGENTS.md](../AGENTS.md)** at the repo root for update rules, data locations, and go-live boundaries (Real Estate TC).
+
 ## Template deal: 2400 N 38th St
 
 The beta follows the **listing-side process rebuilt from the 2400 emails** (see `src/beta/data/process2400.ts`):
