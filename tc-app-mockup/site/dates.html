@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+
+<html><head><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta charset="utf-8"/><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:390px;height:844px;overflow:hidden}
+body{font-family:Inter,-apple-system,"SF Pro Text",Roboto,sans-serif;background:#F2F2F7;color:#111;position:relative;-webkit-font-smoothing:antialiased}
+.sb{height:54px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-weight:600;font-size:15px}
+.sb .r{display:flex;gap:6px;align-items:center}
+.banner{margin:0 16px 6px;background:#1C1C1E;color:#fff;border-radius:10px;padding:6px 10px;font-size:11px;line-height:1.35}
+.banner b{color:#FFD60A;letter-spacing:.04em}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:4px 16px 0;font-size:17px;color:#007AFF}
+.nav .back{display:flex;align-items:center;gap:2px}
+.large{padding:4px 20px 6px;font-size:34px;font-weight:700;letter-spacing:-.02em}
+.sub{padding:0 20px 10px;color:#6C6C70;font-size:14px}
+.sec{padding:14px 32px 6px;font-size:13px;color:#6C6C70;text-transform:uppercase;letter-spacing:.02em}
+.group{margin:0 16px;background:#fff;border-radius:14px;overflow:hidden}
+.row{display:flex;gap:12px;padding:12px 14px;align-items:flex-start;border-bottom:.5px solid #E5E5EA}
+.row:last-child{border-bottom:0}
+.ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none;font-size:18px}
+.t{font-size:16px;font-weight:600;line-height:1.25}
+.d{font-size:13.5px;color:#6C6C70;line-height:1.35;margin-top:2px}
+.chev{margin-left:auto;color:#C7C7CC;font-size:20px;align-self:center}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:20px;margin-top:6px}
+.amber{background:#FFF3D6;color:#8A5A00}.blue{background:#E5F0FF;color:#0055CC}.green{background:#E1F6E8;color:#1B7A3A}.gray{background:#ECECF0;color:#555}
+.tab{position:absolute;left:0;right:0;bottom:0;height:84px;background:rgba(249,249,249,.96);border-top:.5px solid #D1D1D6;display:flex;justify-content:space-around;padding-top:8px}
+.tab div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:#8E8E93;width:80px}
+.tab div.on{color:#007AFF}
+.tab svg{width:26px;height:26px}
+.home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#111}
+.btn{display:block;margin:0 16px;height:50px;border-radius:14px;background:#007AFF;color:#fff;font-size:17px;font-weight:600;text-align:center;line-height:50px}
+.btn2{display:block;margin:0 16px;height:50px;border-radius:14px;background:#E5E5EA;color:#111;font-size:17px;font-weight:600;text-align:center;line-height:50px}
+.note{font-size:12.5px;color:#6C6C70;text-align:center;margin-top:8px;padding:0 24px}
+
+html,body{height:auto!important;overflow:visible!important}
+
+html,body{width:auto!important;height:auto!important;overflow:visible!important;overflow-x:hidden!important}
+html{-webkit-text-size-adjust:100%}
+body{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;padding-bottom:104px;position:relative}
+body.notab{padding-bottom:28px}
+img{max-width:100%;height:auto}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:rgba(0,122,255,.15)}
+a.row,a.tile,a.btn,a.btn2,.back,a.navlink{cursor:pointer}
+.row{min-height:48px}
+.tab{position:fixed!important;left:50%!important;right:auto!important;transform:translateX(-50%);width:100%;max-width:480px;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+.tab a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:#8E8E93;width:80px;min-height:44px}
+.tab a.on{color:#007AFF}
+.tab svg{width:26px;height:26px}
+.home{position:fixed!important;z-index:21;bottom:8px}
+.back{display:inline-flex;align-items:center;min-height:44px;padding-right:12px}
+.btn,.btn2{min-height:50px}
+.tile{display:block}
+.toast{display:none;margin:10px 16px 0;background:#FFF3D6;color:#8A5A00;border-radius:10px;padding:9px 12px;font-size:13px}
+.toast.show{display:block}
+input.search{width:calc(100% - 32px);margin:0 16px 6px;background:#E3E3E8;border:0;border-radius:10px;padding:11px 12px;font-size:16px;color:#111;outline:none}
+
+.mockmark{font-size:11px;font-weight:700;letter-spacing:.08em;color:#8E8E93;text-align:right;padding:4px 18px 0}
+.more{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;min-width:28px;border-radius:14px;border:1px solid #D1D1D6;background:#fff;color:#007AFF;font-size:20px;font-weight:500;line-height:1;padding:0;margin-left:8px;vertical-align:middle}
+.more[aria-expanded="true"]{background:#007AFF;color:#fff;border-color:#007AFF}
+.morebox{display:none;margin-top:8px;font-size:13.5px;line-height:1.4;color:#3A3A3C}
+.morebox.open{display:block}
+.signrow{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.signbtn{display:inline-flex;align-items:center;justify-content:center;min-width:72px;height:40px;padding:0 16px;border-radius:12px;background:#007AFF;color:#fff;font-size:16px;font-weight:600;margin-left:auto}
+</style><title>All key dates</title></head><body><div class="sb"><div>9:41</div><div class="r"><svg height="12" viewbox="0 0 18 12" width="18"><rect height="4" rx="1" width="3" x="0" y="8"></rect><rect height="6.5" rx="1" width="3" x="5" y="5.5"></rect><rect height="9" rx="1" width="3" x="10" y="3"></rect><rect height="12" rx="1" width="3" x="15" y="0"></rect></svg><svg height="12" viewbox="0 0 16 12" width="16"><path d="M8 10.5 5.6 8a3.4 3.4 0 0 1 4.8 0z"></path><path d="M3.4 5.8a6.5 6.5 0 0 1 9.2 0" fill="none" stroke="#111" stroke-width="1.6"></path><path d="M1 3.3a10 10 0 0 1 14 0" fill="none" stroke="#111" stroke-width="1.6"></path></svg><svg height="12" viewbox="0 0 26 12" width="26"><rect fill="none" height="11" opacity=".4" rx="3" stroke="#111" width="22" x=".5" y=".5"></rect><rect height="8" rx="1.8" width="17" x="2" y="2"></rect><rect height="4" opacity=".4" rx=".7" width="1.5" x="23.5" y="4"></rect></svg></div></div>
+<div class="nav"><a class="back" href="transaction.html">‹ 2400 N 38th St</a><a href="confirm-dates.html">Confirm dates</a></div>
+<div class="mockmark">MOCKUP</div>
+<div style="padding:4px 20px 0;font-size:28px;font-weight:700;letter-spacing:-.02em">All key dates</div>
+<div class="sub">2400 N 38th St · summary · status as of Dec 25, 2026</div>
+<div style="display:flex;gap:8px;padding:0 16px 10px">
+<div style="flex:1;background:#fff;border-radius:12px;padding:8px;text-align:center"><div style="font-size:20px;font-weight:700;color:#1B7A3A">11</div><div style="font-size:12px;color:#6C6C70">Done</div></div>
+<div style="flex:1;background:#fff;border-radius:12px;padding:8px;text-align:center"><div style="font-size:20px;font-weight:700;color:#8A5A00">1</div><div style="font-size:12px;color:#6C6C70">Now</div></div>
+<div style="flex:1;background:#fff;border-radius:12px;padding:8px;text-align:center"><div style="font-size:20px;font-weight:700;color:#555">7</div><div style="font-size:12px;color:#6C6C70">Upcoming</div></div>
+</div>
+<div class="group" style="padding:2px 0">
+<div style="display:flex;gap:10px;padding:0 14px">
+<div style="width:58px;flex:none;text-align:right;padding-top:10px"><div style="font-size:14px;font-weight:700">Dec 16</div><div style="font-size:11px;color:#8E8E93">Wed</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;width:14px"><div style="width:13px;height:13px;border-radius:7px;background:#34C759;margin-top:13px;box-sizing:border-box"></div><div style="width:2px;flex:1;background:#E5E5EA"></div></div>
+<div style="flex:1;padding:9px 0;border-bottom:.5px solid #E5E5EA"><div style="font-size:15px;font-weight:600">Effective date</div><div class="d">Last party signed: seller 12/16/26 8:20 PM CST</div><div style="font-size:11.5px;color:#8E8E93;margin-top:2px">Contract ¶3a; stated on Inspection Notice and amendment</div><div><span class="pill green" style="margin-top:4px">Done</span><span class="pill amber" style="margin:4px 0 0 6px">Unconfirmed</span></div></div></div><div style="display:flex;gap:10px;padding:0 14px">
+<div style="width:58px;flex:none;text-align:right;padding-top:10px"><div style="font-size:14px;font-weight:700">Dec 17</div><div style="font-size:11px;color:#8E8E93">Thu</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;width:14px"><div style="width:13px;height:13px;border-radius:7px;background:#34C759;margin-top:13px;box-sizing:border-box"></div><div style="width:2px;flex:1;background:#E5E5EA"></div></div>
+<div style="flex:1;padding:9px 0;border-bottom:.5px solid #E5E5EA"><div style="font-size:15px;font-weight:600">Contract received by title</div><div class="d">Prime Title file 2026-KS-4018</div><div style="font-size:11.5px;color:#8E8E93;margin-top:2px">Earnest money &amp; contract receipt</div><div><span class="pill green" style="margin-top:4px">Done</span></div></div></div><div style="display:flex;gap:10px;padding:0 14px">
+<div style="width:58px;flex:none;text-align:right;padding-top:10px"><div style="font-size:14px;font-weight:700">Dec 18</div><div style="font-size:11px;color:#8E8E93">Fri</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;width:14px"><div style="width:13px;height:13px;border-radius:7px;background:#34C759;margin-top:13px;box-sizing:border-box"></div><div style="width:2px;flex:1;background:#E5E5EA"></div></div>
+<div style="flex:1;padding:9px 0;border-bottom:.5px solid #E5E5EA"><div style="font-size:15px;font-weight:600">Earnest money received</div><div class="d">$2,550.00 by wire</div><div style="font-size:11.5px;color:#8E8E93;margin-top:2px">Prime Title receipt</div><div><span class="pill green" style="margin-top:4px">Done</span></div></div></div><div style="display:flex;gap:10px;padding:0 14px">
+<div style="width:58px;flex:none;text-align:right;padding-top:10px"><div style="font-size:14px;font-weight:700">Dec 18</div><div style="font-size:11px;color:#8E8E93">Fri</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;width:14px"><div style="width:13px;height:13px;border-radius:7px;background:#34C759;margin-top:13px;box-sizing:border-box"></div><div style="width:2px;flex:1;background:#E5E5EA"></div></div>
+<div style="flex:1;padding:9px 0;border-bottom:.5px solid #E5E5EA"><div style="font-size:15px;font-weight:600">Inspection done</div><div class="d">Whole home, sewer, and mold inspections</div><div style="font-size:11.5px;color:#8E8E93;margin-top:2px">Sewer report dated 12/18/2026; deal check notes</div><div><span class="pill green" style="margin-top:4px">Done</span></div></div></div><div style="display:flex;gap:10px;padding:0 14px">
+<div style="width:58px;flex:none;text-align:right;padding-top:10px"><div style="font-size:14px;font-weight:700">Dec 19</div><div style="font-size:11px;color:#8E8E93">Sat</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;width:14px"><div style="width:13px;height:13px;border-radius:7px;background:#34C759;margin-top:13px;box-sizing:border-box"></div><div style="width:2px;flex:1;background:#E5E5EA"></div></div>
+<div style="flex:1;padding:9px 0;border-bottom:.5px solid #E5E5EA"><div style="font-size:15px;font-weight:600">Earnest money due</div><div class="d">3 calendar days after Effective Date</div><div style="font-size:11.5px;color:#8E8E93;margin-top:2px">Contract ¶4a, blank so 3 days applies</div><div><span class="pill green" style="margin-top:4px">Done</span><span class="pill amber" style="margin:4px 0 0 6px">Unconfirmed</span></div></div></div><div style="display:flex;gap:10px;padding:0 14px">
+<div style="width:58px;flex:none;text-align:right;padding-top:10px"><div style="font-size:14px;font-weight:700">Dec 22</div><div style="font-size:11px;color:#8E8E93">Tue</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;width:14px"><div style="width:13px;height:13px;border-radius:7px;background:#34C759;margin-top:13px;box-sizing:border-box"></div><div style="width:2px;flex:1;background:#E5E5EA"></div></div>
+<div style="flex:1;padding:9px 0;border-bottom:.5px solid #E5E5EA"><div style="font-size:15px;font-weight:600">FHA Amendatory shared</div><div class="d">Buying agent signed 12/22 3:10 PM CST; lender asked for it signed by all</div><div style="font-size:11.5px;color:#8E8E93;margin-top:2px">Dotloop share; FHA Amendatory v3</div><div><span class="pill green" style="margin-top:4px">Done</span></div></div></div><div style="display:flex;gap:10px;padding:0 14px">
+<div style="width:58px;flex:none;text-align:right;padding-top:10px"><div style="font-size:14px;font-weight:700">Dec 23</div><div style="font-size:11px;color:#8E8E93">Wed</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;width:14px"><div style="width:13px;height:13px;border-radius:7px;background:#34C759;margin-top:13px;box-sizing:border-box"></div><div style="width:2px;flex:1;background:#E5E5EA"></div></div>
+<div style="flex:1;padding:9px 0;border-bottom:.5px solid #E5E5EA"><div style="font-size:15px;font-weight:600">Buyer's Inspection Notice</div><div class="d">Offer to renegotiate, delivered to Andre by Email/Dotloop</div><div style="font-size:11.5px;color:#8E8E93;margin-top:2px">Inspection Notice, delivery date 12/23/2026</div><div><span class="pill green" style="margin-top:4px">Done</span></div></div></div><div style="display:flex;gap:10px;padding:0 14px">
+<div style="width:58px;flex:none;text-align:right;padding-top:10px"><div style="font-size:14px;font-weight:700">Dec 23</div><div style="font-size:11px;color:#8E8E93">Wed</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;width:14px"><div style="width:13px;height:13px;border-radius:7px;background:#34C759;margin-top:13px;box-sizing:border-box"></div><div style="width:2px;flex:1;background:#E5E5EA"></div></div>
+<div style="flex:1;padding:9px 0;border-bottom:.5px solid #E5E5EA"><div style="font-size:15px;font-weight:600">Inspection period ended</div><div class="d">Buyer's offer to renegotiate ends the Inspection Period</div><div style="font-size:11.5px;color:#8E8E93;margin-top:2px">Contract ¶13l; Inspection Notice ¶3</div><div><span class="pill green" style="margin-top:4px">Done</span><span class="pill amber" style="margin:4px 0 0 6px">Unconfirmed</span></div></div></div><div style="display:flex;gap:10px;padding:0 14px">
+<div style="width:58px;flex:none;text-align:right;padding-top:10px"><div style="font-size:14px;font-weight:700">Dec 23</div><div style="font-size:11px;color:#8E8E93">Wed</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;width:14px"><div style="width:13px;height:13px;border-radius:7px;background:#34C759;margin-top:13px;box-sizing:border-box"></div><div style="width:2px;flex:1;background:#E5E5EA"></div></div>
+<div style="flex:1;padding:9px 0;border-bottom:.5px solid #E5E5EA"><div style="font-size:15px;font-weight:600">Buyers signed repair amendment</div><div class="d">9:46 PM and 10:38 PM CST; seller lines blank; price to $256,225</div><div style="font-size:11.5px;color:#8E8E93;margin-top:2px">Resolution of Unacceptable Conditions Amendment</div><div><span class="pill green" style="margin-top:4px">Done</span></div></div></div><div style="display:flex;gap:10px;padding:0 14px">
+<div style="width:58px;flex:none;text-align:right;padding-top:10px"><div style="font-size:14px;font-weight:700">Dec 24</div><div style="font-size:11px;color:#8E8E93">Thu</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;width:14px"><div style="width:13px;height:13px;border-radius:7px;background:#34C759;margin-top:13px;box-sizing:border-box"></div><div style="width:2px;flex:1;background:#E5E5EA"></div></div>
+<div style="flex:1;padding:9px 0;border-bottom:.5px solid #E5E5EA"><div style="font-size:15px;font-weight:600">Inspection documents sent to Joshua</div><div class="d">Two emails from info@, sent by you</div><div style="font-size:11.5px;color:#8E8E93;margin-top:2px">info@ Sent, Dec 24</div><div><span class="pill green" style="margin-top:4px">Done</span></div></div></div><div style="display:flex;gap:10px;padding:0 14px">
+<div style="width:58px;flex:none;text-align:right;padding-top:10px"><div style="font-size:14px;font-weight:700">Dec 24</div><div style="font-size:11px;color:#8E8E93">Thu</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;width:14px"><div style="width:13px;height:13px;border-radius:7px;background:#34C759;margin-top:13px;box-sizing:border-box"></div><div style="width:2px;flex:1;background:#E5E5EA"></div></div>
+<div style="flex:1;padding:9px 0;border-bottom:.5px solid #E5E5EA"><div style="font-size:15px;font-weight:600">Termite report shared on Dotloop</div><div class="d">Shared by Ayanna Alvarez</div><div style="font-size:11.5px;color:#8E8E93;margin-top:2px">Afternoon deal check, Dec 24</div><div><span class="pill green" style="margin-top:4px">Done</span></div></div></div><div style="display:flex;gap:10px;padding:0 14px">
+<div style="width:58px;flex:none;text-align:right;padding-top:10px"><div style="font-size:14px;font-weight:700">Now</div><div style="font-size:11px;color:#8E8E93"></div></div>
+<div style="display:flex;flex-direction:column;align-items:center;width:14px"><div style="width:13px;height:13px;border-radius:7px;background:#fff;border:3px solid #FF9F0A;margin-top:13px;box-sizing:border-box"></div><div style="width:2px;flex:1;background:#E5E5EA"></div></div>
+<div style="flex:1;padding:9px 0;border-bottom:.5px solid #E5E5EA"><div style="font-size:15px;font-weight:600">Seller response to inspection</div><div class="d">Informal review list drafted, not sent to Joshua</div><div style="font-size:11.5px;color:#8E8E93;margin-top:2px">Seller review list, Dec 24</div><div><span class="pill amber" style="margin-top:4px">Now</span></div></div></div><div style="display:flex;gap:10px;padding:0 14px">
+<div style="width:58px;flex:none;text-align:right;padding-top:10px"><div style="font-size:14px;font-weight:700">Dec 26</div><div style="font-size:11px;color:#8E8E93">Sat</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;width:14px"><div style="width:13px;height:13px;border-radius:7px;background:#C7C7CC;margin-top:13px;box-sizing:border-box"></div><div style="width:2px;flex:1;background:#E5E5EA"></div></div>
+<div style="flex:1;padding:9px 0;border-bottom:.5px solid #E5E5EA"><div style="font-size:15px;font-weight:600">Inspection period end (scheduled)</div><div class="d">10 calendar days after Effective Date. Ended early on Dec 23 when buyers offered to renegotiate.</div><div style="font-size:11.5px;color:#8E8E93;margin-top:2px">Contract ¶13, blank so 10 days applies</div><div><span class="pill gray" style="margin-top:4px">Upcoming</span><span class="pill amber" style="margin:4px 0 0 6px">Unconfirmed</span></div></div></div><div style="display:flex;gap:10px;padding:0 14px">
+<div style="width:58px;flex:none;text-align:right;padding-top:10px"><div style="font-size:14px;font-weight:700">Dec 26</div><div style="font-size:11px;color:#8E8E93">Sat</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;width:14px"><div style="width:13px;height:13px;border-radius:7px;background:#C7C7CC;margin-top:13px;box-sizing:border-box"></div><div style="width:2px;flex:1;background:#E5E5EA"></div></div>
+<div style="flex:1;padding:9px 0;border-bottom:.5px solid #E5E5EA"><div style="font-size:15px;font-weight:600">Staked survey, if buyer orders one</div><div class="d">No later than 10 days before Closing. Optional.</div><div style="font-size:11.5px;color:#8E8E93;margin-top:2px">Contract ¶12</div><div><span class="pill gray" style="margin-top:4px">Upcoming</span><span class="pill amber" style="margin:4px 0 0 6px">Unconfirmed</span></div></div></div><div style="display:flex;gap:10px;padding:0 14px">
+<div style="width:58px;flex:none;text-align:right;padding-top:10px"><div style="font-size:14px;font-weight:700">Dec 28</div><div style="font-size:11px;color:#8E8E93">Mon</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;width:14px"><div style="width:13px;height:13px;border-radius:7px;background:#C7C7CC;margin-top:13px;box-sizing:border-box"></div><div style="width:2px;flex:1;background:#E5E5EA"></div></div>
+<div style="flex:1;padding:9px 0;border-bottom:.5px solid #E5E5EA"><div style="font-size:15px;font-weight:600">Renegotiation period ends</div><div class="d">5 days after seller's receipt of the notice, counted from the 12/23 delivery to Andre</div><div style="font-size:11.5px;color:#8E8E93;margin-top:2px">Contract ¶13m, blank so 5 days applies</div><div><span class="pill gray" style="margin-top:4px">Upcoming</span><span class="pill amber" style="margin:4px 0 0 6px">Unconfirmed</span></div></div></div><div style="display:flex;gap:10px;padding:0 14px">
+<div style="width:58px;flex:none;text-align:right;padding-top:10px"><div style="font-size:14px;font-weight:700">Dec 31</div><div style="font-size:11px;color:#8E8E93">Thu</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;width:14px"><div style="width:13px;height:13px;border-radius:7px;background:#C7C7CC;margin-top:13px;box-sizing:border-box"></div><div style="width:2px;flex:1;background:#E5E5EA"></div></div>
+<div style="flex:1;padding:9px 0;border-bottom:.5px solid #E5E5EA"><div style="font-size:15px;font-weight:600">Loan approval period ends</div><div class="d">Earlier of 45 days after Effective Date (Jan 30) or 5 days before Closing (Dec 31)</div><div style="font-size:11.5px;color:#8E8E93;margin-top:2px">Contract ¶8e</div><div><span class="pill gray" style="margin-top:4px">Upcoming</span><span class="pill amber" style="margin:4px 0 0 6px">Unconfirmed</span></div></div></div><div style="display:flex;gap:10px;padding:0 14px">
+<div style="width:58px;flex:none;text-align:right;padding-top:10px"><div style="font-size:14px;font-weight:700">Dec 31</div><div style="font-size:11px;color:#8E8E93">Thu</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;width:14px"><div style="width:13px;height:13px;border-radius:7px;background:#C7C7CC;margin-top:13px;box-sizing:border-box"></div><div style="width:2px;flex:1;background:#E5E5EA"></div></div>
+<div style="flex:1;padding:9px 0;border-bottom:.5px solid #E5E5EA"><div style="font-size:15px;font-weight:600">Buyer gives lender requested info</div><div class="d">No later than 5 days after the Inspection Period ends (scheduled end Dec 26)</div><div style="font-size:11.5px;color:#8E8E93;margin-top:2px">Contract ¶8</div><div><span class="pill gray" style="margin-top:4px">Upcoming</span><span class="pill amber" style="margin:4px 0 0 6px">Unconfirmed</span></div></div></div><div style="display:flex;gap:10px;padding:0 14px">
+<div style="width:58px;flex:none;text-align:right;padding-top:10px"><div style="font-size:14px;font-weight:700">Jan 5</div><div style="font-size:11px;color:#8E8E93">Tue, 2027</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;width:14px"><div style="width:13px;height:13px;border-radius:7px;background:#C7C7CC;margin-top:13px;box-sizing:border-box"></div><div style="width:2px;flex:1;background:#E5E5EA"></div></div>
+<div style="flex:1;padding:9px 0;border-bottom:.5px solid #E5E5EA"><div style="font-size:15px;font-weight:600">Closing on or before</div><div style="font-size:11.5px;color:#8E8E93;margin-top:2px">Contract ¶5</div><div><span class="pill gray" style="margin-top:4px">Upcoming</span><span class="pill amber" style="margin:4px 0 0 6px">Unconfirmed</span></div></div></div><div style="display:flex;gap:10px;padding:0 14px">
+<div style="width:58px;flex:none;text-align:right;padding-top:10px"><div style="font-size:14px;font-weight:700">Jan 5</div><div style="font-size:11px;color:#8E8E93">Tue, 2027</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;width:14px"><div style="width:13px;height:13px;border-radius:7px;background:#C7C7CC;margin-top:13px;box-sizing:border-box"></div></div>
+<div style="flex:1;padding:9px 0;"><div style="font-size:15px;font-weight:600">Possession</div><div class="d">At funding</div><div style="font-size:11.5px;color:#8E8E93;margin-top:2px">Contract ¶5</div><div><span class="pill gray" style="margin-top:4px">Upcoming</span><span class="pill amber" style="margin:4px 0 0 6px">Unconfirmed</span></div></div></div>
+</div>
+<div class="note" style="margin:12px 0 20px;text-align:left"><button aria-controls="more105" aria-expanded="false" aria-label="More info" class="more" type="button">+</button></div><div class="morebox" id="more105">"Unconfirmed" means the date was read or counted from the contract and hasn't been confirmed by you or your TC yet. Deadlines counted in days use the team rule: the start day is day 0.</div>
+<div style="height:90px"></div>
+<div class="tab"><a class="" href="today.html"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg><span>Today</span></a><a class="on" href="listings.html"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"></path></svg><span>Listings</span></a><a class="" href="buyers.html"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"></path><circle cx="17" cy="9" r="2.5"></circle><path d="M16 14.6c2.6.2 4.6 1.9 5.3 5"></path></svg><span>Buyers</span></a><a class="" href="drafts.html"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"></path><path d="M8 12h8M8 16h6"></path></svg><span>Drafts</span></a><a class="" href="signing.html"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 20c4-1 5-12 8-12s0 9 3 9 3-4 5-4"></path></svg><span>Signing</span></a></div>
+<script id="morejs">
+document.querySelectorAll('button.more').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var box = document.getElementById(btn.getAttribute('aria-controls'));
+    if(!box) return;
+    var open = box.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? '−' : '+';
+  });
+});
+</script></body></html>

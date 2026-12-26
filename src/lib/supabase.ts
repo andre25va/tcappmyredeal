@@ -12,4 +12,9 @@ if (!supabaseUrl || !supabaseAnonKey) {
   console.info('[TC Command] Supabase connected to:', supabaseUrl);
 }
 
-export const supabase = createClient(supabaseUrl ?? '', supabaseAnonKey ?? '');
+/** Placeholder client when env is missing (local / beta preview) — not used for live writes. */
+const fallbackUrl = 'https://localhost.invalid';
+const fallbackKey =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxvY2FsIn0.placeholder';
+
+export const supabase = createClient(supabaseUrl || fallbackUrl, supabaseAnonKey || fallbackKey);

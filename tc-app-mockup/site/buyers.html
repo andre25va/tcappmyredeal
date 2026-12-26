@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+
+<html><head><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta charset="utf-8"/><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:390px;height:844px;overflow:hidden}
+body{font-family:Inter,-apple-system,"SF Pro Text",Roboto,sans-serif;background:#F2F2F7;color:#111;position:relative;-webkit-font-smoothing:antialiased}
+.sb{height:54px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-weight:600;font-size:15px}
+.sb .r{display:flex;gap:6px;align-items:center}
+.banner{margin:0 16px 6px;background:#1C1C1E;color:#fff;border-radius:10px;padding:6px 10px;font-size:11px;line-height:1.35}
+.banner b{color:#FFD60A;letter-spacing:.04em}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:4px 16px 0;font-size:17px;color:#007AFF}
+.nav .back{display:flex;align-items:center;gap:2px}
+.large{padding:4px 20px 6px;font-size:34px;font-weight:700;letter-spacing:-.02em}
+.sub{padding:0 20px 10px;color:#6C6C70;font-size:14px}
+.sec{padding:14px 32px 6px;font-size:13px;color:#6C6C70;text-transform:uppercase;letter-spacing:.02em}
+.group{margin:0 16px;background:#fff;border-radius:14px;overflow:hidden}
+.row{display:flex;gap:12px;padding:12px 14px;align-items:flex-start;border-bottom:.5px solid #E5E5EA}
+.row:last-child{border-bottom:0}
+.ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none;font-size:18px}
+.t{font-size:16px;font-weight:600;line-height:1.25}
+.d{font-size:13.5px;color:#6C6C70;line-height:1.35;margin-top:2px}
+.chev{margin-left:auto;color:#C7C7CC;font-size:20px;align-self:center}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:20px;margin-top:6px}
+.amber{background:#FFF3D6;color:#8A5A00}.blue{background:#E5F0FF;color:#0055CC}.green{background:#E1F6E8;color:#1B7A3A}.gray{background:#ECECF0;color:#555}
+.tab{position:absolute;left:0;right:0;bottom:0;height:84px;background:rgba(249,249,249,.96);border-top:.5px solid #D1D1D6;display:flex;justify-content:space-around;padding-top:8px}
+.tab div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:#8E8E93;width:80px}
+.tab div.on{color:#007AFF}
+.tab svg{width:26px;height:26px}
+.home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#111}
+.btn{display:block;margin:0 16px;height:50px;border-radius:14px;background:#007AFF;color:#fff;font-size:17px;font-weight:600;text-align:center;line-height:50px}
+.btn2{display:block;margin:0 16px;height:50px;border-radius:14px;background:#E5E5EA;color:#111;font-size:17px;font-weight:600;text-align:center;line-height:50px}
+.note{font-size:12.5px;color:#6C6C70;text-align:center;margin-top:8px;padding:0 24px}
+.seg{display:flex;background:#E3E3E8;border-radius:10px;padding:2px;margin:4px 16px 10px}.seg div{flex:1;text-align:center;font-size:13.5px;font-weight:600;padding:6px 0;border-radius:8px;color:#111}.seg div.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+html,body{width:auto!important;height:auto!important;overflow:visible!important;overflow-x:hidden!important}
+html{-webkit-text-size-adjust:100%}
+body{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;padding-bottom:104px;position:relative}
+body.notab{padding-bottom:28px}
+img{max-width:100%;height:auto}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:rgba(0,122,255,.15)}
+a.row,a.tile,a.btn,a.btn2,.back,a.navlink{cursor:pointer}
+.row{min-height:48px}
+.tab{position:fixed!important;left:50%!important;right:auto!important;transform:translateX(-50%);width:100%;max-width:480px;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+.tab a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:#8E8E93;width:80px;min-height:44px}
+.tab a.on{color:#007AFF}
+.tab svg{width:26px;height:26px}
+.home{position:fixed!important;z-index:21;bottom:8px}
+.back{display:inline-flex;align-items:center;min-height:44px;padding-right:12px}
+.btn,.btn2{min-height:50px}
+.tile{display:block}
+.toast{display:none;margin:10px 16px 0;background:#FFF3D6;color:#8A5A00;border-radius:10px;padding:9px 12px;font-size:13px}
+.toast.show{display:block}
+input.search{width:calc(100% - 32px);margin:0 16px 6px;background:#E3E3E8;border:0;border-radius:10px;padding:11px 12px;font-size:16px;color:#111;outline:none}
+
+.mockmark{font-size:11px;font-weight:700;letter-spacing:.08em;color:#8E8E93;text-align:right;padding:4px 18px 0}
+.more{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;min-width:28px;border-radius:14px;border:1px solid #D1D1D6;background:#fff;color:#007AFF;font-size:20px;font-weight:500;line-height:1;padding:0;margin-left:8px;vertical-align:middle}
+.more[aria-expanded="true"]{background:#007AFF;color:#fff;border-color:#007AFF}
+.morebox{display:none;margin-top:8px;font-size:13.5px;line-height:1.4;color:#3A3A3C}
+.morebox.open{display:block}
+.signrow{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.signbtn{display:inline-flex;align-items:center;justify-content:center;min-width:72px;height:40px;padding:0 16px;border-radius:12px;background:#007AFF;color:#fff;font-size:16px;font-weight:600;margin-left:auto}
+</style><title>Buyers</title></head><body><div class="sb"><div>9:41</div><div class="r"><svg height="12" viewbox="0 0 18 12" width="18"><rect height="4" rx="1" width="3" x="0" y="8"></rect><rect height="6.5" rx="1" width="3" x="5" y="5.5"></rect><rect height="9" rx="1" width="3" x="10" y="3"></rect><rect height="12" rx="1" width="3" x="15" y="0"></rect></svg><svg height="12" viewbox="0 0 16 12" width="16"><path d="M8 10.5 5.6 8a3.4 3.4 0 0 1 4.8 0z"></path><path d="M3.4 5.8a6.5 6.5 0 0 1 9.2 0" fill="none" stroke="#111" stroke-width="1.6"></path><path d="M1 3.3a10 10 0 0 1 14 0" fill="none" stroke="#111" stroke-width="1.6"></path></svg><svg height="12" viewbox="0 0 26 12" width="26"><rect fill="none" height="11" opacity=".4" rx="3" stroke="#111" width="22" x=".5" y=".5"></rect><rect height="8" rx="1.8" width="17" x="2" y="2"></rect><rect height="4" opacity=".4" rx=".7" width="1.5" x="23.5" y="4"></rect></svg></div></div><div class="mockmark">MOCKUP</div>
+<div class="large">Buyers</div>
+<div class="sub">Your buyer clients</div>
+<div class="seg"><div class="on">All</div><div>Searching</div><div>Under contract</div></div>
+<div class="group">
+<a class="row" href="buyer-transaction.html"><div class="ic" style="background:#E5F0FF">🔑</div><div style="flex:1"><div class="t">Sample Buyer A</div><div class="d">Sample buyer client · Sample property<br/>Buyer side</div><span class="pill blue">SAMPLE · Under contract</span></div><div class="chev">›</div></a>
+<a class="row" href="buyer.html"><div class="ic" style="background:#ECECF0">🔑</div><div style="flex:1"><div class="t">Sample Buyer B</div><div class="d">Sample buyer client · still looking</div><span class="pill gray">SAMPLE · Not under contract</span></div><div class="chev">›</div></a>
+</div>
+
+<div class="tab"><a class="" href="today.html"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg><span>Today</span></a><a class="" href="listings.html"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"></path></svg><span>Listings</span></a><a class="on" href="buyers.html"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"></path><circle cx="17" cy="9" r="2.5"></circle><path d="M16 14.6c2.6.2 4.6 1.9 5.3 5"></path></svg><span>Buyers</span></a><a class="" href="drafts.html"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"></path><path d="M8 12h8M8 16h6"></path></svg><span>Drafts</span></a><a class="" href="signing.html"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 20c4-1 5-12 8-12s0 9 3 9 3-4 5-4"></path></svg><span>Signing</span></a></div><script id="morejs">
+document.querySelectorAll('button.more').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var box = document.getElementById(btn.getAttribute('aria-controls'));
+    if(!box) return;
+    var open = box.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? '−' : '+';
+  });
+});
+</script></body></html>
