@@ -42,22 +42,6 @@ export function PortalCurrentStatus({ view }: { view: 'seller' | 'buyer' }) {
   );
 }
 
-export function PortalTitleCompanyBlock() {
-  const titleCo = titleCompanyForPortal(DEFAULT_DEAL_ID);
-  if (!titleCo) return null;
-  return (
-  <>
-    <div className="beta-sec">Your title company</div>
-    <div className="beta-group" style={{ marginTop: 0 }}>
-      <div className="beta-row" style={{ padding: '12px 14px', flexDirection: 'column', alignItems: 'flex-start' }}>
-        <div className="beta-t">{titleCo.name}</div>
-        <div className="beta-d">{titleCo.role}</div>
-      </div>
-    </div>
-  </>
-  );
-}
-
 export function PortalClosingInfoRow({ closingPath }: { closingPath: string }) {
   const titleCo = titleCompanyForPortal(DEFAULT_DEAL_ID);
   if (!titleCo) return null;

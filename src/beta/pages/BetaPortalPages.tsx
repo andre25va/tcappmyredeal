@@ -16,7 +16,6 @@ import {
   PortalClosingInfoPage,
   PortalClosingInfoRow,
   PortalCurrentStatus,
-  PortalTitleCompanyBlock,
 } from '../components/BetaPortalHomeBlocks';
 import { BackLink, ChecklistList, MockMark, TimelineList } from '../components/BetaUi';
 import { BetaPortalTabs } from '../components/BetaPortalLayout';
@@ -170,7 +169,6 @@ export function BetaPortalJoshuaHome() {
   return (
     <>
       <PortalCurrentStatus view="seller" />
-      <PortalTitleCompanyBlock />
       <PortalClosingInfoRow closingPath="/beta/portal/joshua/closing" />
       <div className="beta-sec">To sign</div>
       <div className="beta-group">
@@ -206,7 +204,6 @@ export function BetaPortalBuyerHome() {
   return (
     <>
       <PortalCurrentStatus view="buyer" />
-      <PortalTitleCompanyBlock />
       <PortalClosingInfoRow closingPath="/beta/portal/buyer/closing" />
       <PortalQuickLinks messagesPath="/beta/portal/buyer/messages" requestPath={requestPath} />
       <div className="beta-sec">Timeline</div>
