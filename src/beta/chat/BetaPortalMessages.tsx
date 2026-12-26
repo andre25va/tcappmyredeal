@@ -133,16 +133,24 @@ export function BetaPortalMessages({ clientKey }: { clientKey: BetaClientKey }) 
   );
 }
 
+function formatMsgWhen(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+}
+
 function BetaPortalMessageBubble({ msg }: { msg: BetaPortalMessage }) {
   const isMe = msg.direction === 'inbound';
 
   return (
     <div className={`beta-portal-bubble-row ${isMe ? 'me' : 'tc'}`}>
       <div className={`beta-portal-bubble ${isMe ? 'me' : 'tc'}`}>
+        {!isMe ? <div className="beta-portal-bubble-label">Your TC</div> : null}
         {msg.body ? <p>{msg.body}</p> : null}
         {msg.metadata?.attachments?.map((att, i) => (
           <AttachmentView key={i} att={att} />
         ))}
+        <div className="beta-portal-bubble-time">{formatMsgWhen(msg.sent_at)}</div>
       </div>
     </div>
   );

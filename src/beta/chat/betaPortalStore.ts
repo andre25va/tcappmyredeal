@@ -34,6 +34,74 @@ export interface BetaPortalRequest {
 
 const MSG_KEY = 'tc-beta-portal-messages';
 const REQ_KEY = 'tc-beta-portal-requests';
+const SEED_FLAG_KEY = 'tc-beta-portal-seeds-v1';
+
+const PORTAL_MESSAGE_SEEDS: BetaPortalMessage[] = [
+  {
+    id: 'seed-joshua-out-1',
+    dealId: BETA_DEAL_ID,
+    clientKey: 'joshua',
+    direction: 'outbound',
+    body: 'Inspection reports and notice are in your email. When you have a minute, we can walk through your response list.',
+    sent_at: '2026-12-24T17:10:00.000Z',
+  },
+  {
+    id: 'seed-joshua-out-2',
+    dealId: BETA_DEAL_ID,
+    clientKey: 'joshua',
+    direction: 'outbound',
+    body: 'FHA Amendatory — use the Sign button on your portal home when you are ready. Same link as the Dec 23 email.',
+    sent_at: '2026-12-23T14:05:00.000Z',
+  },
+  {
+    id: 'seed-joshua-in-1',
+    dealId: BETA_DEAL_ID,
+    clientKey: 'joshua',
+    direction: 'inbound',
+    body: 'Got the inspection packet. Working through the list — will message if I have questions.',
+    sent_at: '2026-12-24T20:15:00.000Z',
+  },
+  {
+    id: 'seed-buyer-out-1',
+    dealId: BETA_DEAL_ID,
+    clientKey: 'buyer',
+    direction: 'outbound',
+    body: 'Inspection period ended Dec 24. Sellers have until Dec 29 to respond in writing. I will update you when we hear back.',
+    sent_at: '2026-12-24T18:00:00.000Z',
+  },
+  {
+    id: 'seed-buyer-out-2',
+    dealId: BETA_DEAL_ID,
+    clientKey: 'buyer',
+    direction: 'outbound',
+    body: 'Appraisal is ordered — due Dec 29 per contract. Closing remains Jan 5, 2027.',
+    sent_at: '2026-12-22T16:30:00.000Z',
+  },
+  {
+    id: 'seed-buyer-in-1',
+    dealId: BETA_DEAL_ID,
+    clientKey: 'buyer',
+    direction: 'inbound',
+    body: 'Thanks for the update. We will wait to hear from the seller.',
+    sent_at: '2026-12-24T19:40:00.000Z',
+  },
+];
+
+/** For tests — seed ids must remain stable. */
+export const PORTAL_MESSAGE_SEED_IDS = PORTAL_MESSAGE_SEEDS.map((m) => m.id);
+
+function ensurePortalMessageSeeds() {
+  if (typeof localStorage === 'undefined') return;
+  if (localStorage.getItem(SEED_FLAG_KEY) === '1') return;
+  const all = readJson<BetaPortalMessage[]>(MSG_KEY, []);
+  const ids = new Set(all.map((m) => m.id));
+  const merged = [...all];
+  for (const seed of PORTAL_MESSAGE_SEEDS) {
+    if (!ids.has(seed.id)) merged.push(seed);
+  }
+  writeJson(MSG_KEY, merged);
+  localStorage.setItem(SEED_FLAG_KEY, '1');
+}
 
 function readJson<T>(key: string, fallback: T): T {
   try {
@@ -50,6 +118,7 @@ function writeJson(key: string, value: unknown) {
 }
 
 export function listPortalMessages(dealId: string, clientKey: BetaClientKey): BetaPortalMessage[] {
+  ensurePortalMessageSeeds();
   const all = readJson<BetaPortalMessage[]>(MSG_KEY, []);
   return all
     .filter((m) => m.dealId === dealId && m.clientKey === clientKey)
@@ -57,6 +126,7 @@ export function listPortalMessages(dealId: string, clientKey: BetaClientKey): Be
 }
 
 export function listAllDealMessages(dealId: string): BetaPortalMessage[] {
+  ensurePortalMessageSeeds();
   const all = readJson<BetaPortalMessage[]>(MSG_KEY, []);
   return all.filter((m) => m.dealId === dealId).sort((a, b) => a.sent_at.localeCompare(b.sent_at));
 }

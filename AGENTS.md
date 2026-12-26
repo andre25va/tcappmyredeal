@@ -71,11 +71,18 @@ When adding new deals later, set dates explicitly in `KEY_DATES` (or successor d
 3. **Scroll** works on `/beta` (`tc-beta-shell` in `BetaApp.tsx`).
 4. **PDFs / contracts on iPhone:** stacked full-width page images (`BetaContractPageStack`), not cropped iframes; **Open PDF** and **Print** on contract pages. PDFs must stay **Apple-friendly** (inline PDF, no encryption/JS for the file link path).
 
+## Client portals (seller / buyer)
+
+- Routes: `/beta/portal/joshua`, `/beta/portal/buyer` (+ `/messages`, `/request`). Each client sees **only their thread** in Messages (`listPortalMessages` filters by `clientKey`).
+- Home: contract-date **timeline**, **checklist**, **checklist PDF** (`deal2400.checklistPdf`), seller **Sign** → `deal2400.sellerPortalSignUrl` (no buyer signing link on file).
+- Messages: `src/beta/chat/BetaPortalMessages.tsx` + `betaPortalStore.ts` (localStorage). Sample threads ship as **seeds** (`PORTAL_MESSAGE_SEEDS`); client sends append only. Staff see client **inbound** messages under **From clients** on the deal (`BetaClientNotesOnDeal.tsx`).
+- Contacts: `/beta/contacts/seller` and `/beta/contacts/buyer` — **proposed** split (`contactsForView`); keep easy to change.
+
 ## Key UI files (quick map)
 
 - Routes & shell: `src/beta/BetaApp.tsx`, `src/beta/beta-mockup.css`
 - Deal page: `src/beta/pages/BetaStaffPages.tsx` (`BetaTransactionPage`)
-- Portals: `src/beta/pages/BetaPortalPages.tsx` (seller **Sign** → `JOSHUA_FHA_SIGNING_URL` in `sample2400.ts`)
-- Contracts: `src/beta/pages/BetaContractPages.tsx`, `public/beta/pdfs/`, `public/beta/contract-pages/`
+- Portals: `src/beta/pages/BetaPortalPages.tsx`
+- Contracts: `src/beta/pages/BetaExecutedContractPage.tsx`, `public/beta/pdfs/`, `public/beta/contract-pages/`
 
 When in doubt: beta-only, append-only, no merge to production without Andre.

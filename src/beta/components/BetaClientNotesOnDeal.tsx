@@ -18,7 +18,9 @@ export function BetaClientNotesOnDeal() {
     (a, b) => new Date(b.at).getTime() - new Date(a.at).getTime(),
   );
 
-  if (items.length === 0) {
+  const clientInbound = messages.filter((m) => m.direction === 'inbound');
+
+  if (clientInbound.length === 0 && requests.length === 0) {
     return (
       <div className="beta-sec" id="client-notes">
         From clients{' '}

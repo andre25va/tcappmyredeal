@@ -919,6 +919,24 @@ html.tc-beta-shell #root {
   color: #111;
 }
 
+.beta-portal-bubble-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6c6c70;
+  margin-bottom: 4px;
+}
+
+.beta-portal-bubble-time {
+  font-size: 11px;
+  opacity: 0.65;
+  margin-top: 6px;
+  text-align: right;
+}
+
+.beta-portal-bubble.me .beta-portal-bubble-time {
+  color: rgba(255, 255, 255, 0.85);
+}
+
 .beta-portal-inline-img {
   max-width: 100%;
   border-radius: 12px;

@@ -223,6 +223,11 @@ export function BetaPortalBuyerHome() {
       <PortalQuickLinks messagesPath="/beta/portal/buyer/messages" requestPath={requestPath} />
       <div className="beta-sec">Timeline</div>
       <TimelineList items={PORTAL_BUYER_TIMELINE} />
+      <div className="beta-sec">Checklist</div>
+      <ChecklistList items={PORTAL_CHECKLIST} />
+      <a href={CHECKLIST_PDF} target="_blank" rel="noopener noreferrer" className="beta-portal-pdf-dl">
+        Download my checklist PDF
+      </a>
       <Link className="beta-btn2" to="/beta/contacts/buyer" style={{ margin: '16px 16px 24px' }}>
         Contacts for your purchase
       </Link>
