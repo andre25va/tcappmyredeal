@@ -34,6 +34,7 @@ import {
   BetaPortalJoshuaMessages,
 } from './pages/BetaPortalPages';
 import { BetaPortalUnlockPage } from './pages/BetaPortalUnlockPage';
+import { BetaPortalClientLoginPage } from './pages/BetaPortalClientLoginPage';
 import { BetaStaffPortalReplyPage } from './pages/BetaStaffPortalReply';
 import { PortalClientGate } from './components/PortalClientGate';
 import { BetaPortalRequestPage } from './chat/BetaPortalRequest';
@@ -97,6 +98,7 @@ export default function BetaApp() {
           <Route path="/beta" element={<BetaSignInPage />} />
           <Route path="/beta/code" element={<BetaCodePage />} />
 
+          <Route path="/beta/portal/login" element={<BetaPortalClientLoginPage />} />
           <Route path="/beta/portal/unlock/:side" element={<BetaPortalUnlockPage />} />
           <Route
             path="/beta/portal/joshua"
