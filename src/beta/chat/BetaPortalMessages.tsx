@@ -6,6 +6,7 @@ import {
   type BetaClientKey,
   type BetaPortalAttachment,
   type BetaPortalMessage,
+  isPortalMessageSeed,
   listPortalMessages,
   useBetaPortalRevision,
 } from './betaPortalStore';
@@ -141,10 +142,12 @@ function formatMsgWhen(iso: string): string {
 
 function BetaPortalMessageBubble({ msg }: { msg: BetaPortalMessage }) {
   const isMe = msg.direction === 'inbound';
+  const sample = isPortalMessageSeed(msg);
 
   return (
     <div className={`beta-portal-bubble-row ${isMe ? 'me' : 'tc'}`}>
       <div className={`beta-portal-bubble ${isMe ? 'me' : 'tc'}`}>
+        {sample ? <div className="beta-portal-sample-pill">Sample</div> : null}
         {!isMe ? <div className="beta-portal-bubble-label">Your TC</div> : null}
         {msg.body ? <p>{msg.body}</p> : null}
         {msg.metadata?.attachments?.map((att, i) => (

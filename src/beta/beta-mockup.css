@@ -919,6 +919,29 @@ html.tc-beta-shell #root {
   color: #111;
 }
 
+.beta-portal-sample-pill {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #fff3cd;
+  color: #8a6d00;
+  border: 1px solid #e6c200;
+  border-radius: 6px;
+  padding: 2px 6px;
+  margin-bottom: 6px;
+}
+
+.beta-portal-sample-hint {
+  font-size: 11px;
+  text-align: center;
+  color: #8e8e93;
+  padding: 4px 12px 8px;
+  background: #fff;
+  border-bottom: 0.5px solid #e5e5ea;
+}
+
 .beta-portal-bubble-label {
   font-size: 11px;
   font-weight: 600;

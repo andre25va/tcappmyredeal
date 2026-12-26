@@ -74,9 +74,11 @@ When adding new deals later, set dates explicitly in `KEY_DATES` (or successor d
 ## Client portals (seller / buyer)
 
 - Routes: `/beta/portal/joshua`, `/beta/portal/buyer` (+ `/messages`, `/request`). Each client sees **only their thread** in Messages (`listPortalMessages` filters by `clientKey`).
-- Home: contract-date **timeline**, **checklist**, **checklist PDF** (`deal2400.checklistPdf`), seller **Sign** → `deal2400.sellerPortalSignUrl` (no buyer signing link on file).
-- Messages: `src/beta/chat/BetaPortalMessages.tsx` + `betaPortalStore.ts` (localStorage). Sample threads ship as **seeds** (`PORTAL_MESSAGE_SEEDS`); client sends append only. Staff see client **inbound** messages under **From clients** on the deal (`BetaClientNotesOnDeal.tsx`).
-- Contacts: `/beta/contacts/seller` and `/beta/contacts/buyer` — **proposed** split (`contactsForView`); keep easy to change.
+- **Client view vs staff view:** sellers do not see buyer-only checklist/timeline wording; buyers do not see seller actions (FHA Sign, “your inspection response”) or staff notes on the seller response date. Staff checklist/timeline on the deal page is unchanged.
+- **Beta portal access (not production auth):** `/beta/portal/unlock/seller` or `/unlock/buyer` with the same beta OTP sets `sessionStorage` `tc-beta-portal-client` (`joshua` | `buyer`). Wrong-side portal, messages, request, and contact URLs redirect to unlock unless the user has a **staff** beta session (preview from `/beta/portals`). Still open without a gate: staff routes, contract PDFs, and other `/beta/*` misc pages — do not put other-side private data there.
+- Home: per-side **timeline** (`buildContractDatesTimeline`), **checklist** (`deal.checklist` vs `deal.buyerChecklist`), **checklist PDF** (`checklistPdf` seller · `buyerChecklistPdf` buyer). Seller **Sign** → `deal2400.sellerPortalSignUrl` (no buyer signing link on file).
+- Messages: `BetaPortalMessages.tsx` + `betaPortalStore.ts` (**localStorage only** — not synced across devices). Seeds are marked **Sample** in the UI and excluded from **From clients**. Staff reply: `/beta/portal-reply/joshua` | `buyer` on the staff deal (append outbound to the same store).
+- Contacts: `/beta/contacts/seller` and `/beta/contacts/buyer` — gated like portals (`contactsForView`).
 
 ## Key UI files (quick map)
 

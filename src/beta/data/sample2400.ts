@@ -25,8 +25,14 @@ export type { DealContact, ContactSide } from './deals/types';
 export type { KeyDateRow } from './deals/dealViews';
 
 export const KEY_DATES = keyDatesForDisplay(DEFAULT_DEAL_ID);
-export const PORTAL_CHECKLIST = checklistForDisplay(DEFAULT_DEAL_ID);
-export const CHECKLIST_PDF = deal2400.checklistPdf;
+export const PORTAL_SELLER_CHECKLIST = checklistForDisplay(DEFAULT_DEAL_ID, 'seller');
+export const PORTAL_BUYER_CHECKLIST = checklistForDisplay(DEFAULT_DEAL_ID, 'buyer');
+/** @deprecated use PORTAL_SELLER_CHECKLIST */
+export const PORTAL_CHECKLIST = PORTAL_SELLER_CHECKLIST;
+export const SELLER_CHECKLIST_PDF = deal2400.checklistPdf;
+export const BUYER_CHECKLIST_PDF = deal2400.buyerChecklistPdf;
+/** @deprecated use SELLER_CHECKLIST_PDF */
+export const CHECKLIST_PDF = SELLER_CHECKLIST_PDF;
 export const STAFF_CONTRACT_TIMELINE = buildContractDatesTimeline(DEFAULT_DEAL_ID, 'staff');
 export const PORTAL_TIMELINE = buildContractDatesTimeline(DEFAULT_DEAL_ID, 'seller');
 export const PORTAL_BUYER_TIMELINE = buildContractDatesTimeline(DEFAULT_DEAL_ID, 'buyer');

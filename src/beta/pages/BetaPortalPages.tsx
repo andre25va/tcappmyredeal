@@ -1,13 +1,16 @@
 import React from 'react';
 import { Link, Outlet, useLocation, useOutletContext } from 'react-router-dom';
 import {
-  CHECKLIST_PDF,
+  BUYER_CHECKLIST_PDF,
   DEAL_ADDRESS,
   JOSHUA_FHA_SIGNING_URL,
-  PORTAL_CHECKLIST,
+  PORTAL_BUYER_CHECKLIST,
   PORTAL_BUYER_TIMELINE,
+  PORTAL_SELLER_CHECKLIST,
   PORTAL_TIMELINE,
+  SELLER_CHECKLIST_PDF,
 } from '../data/sample2400';
+import { useBetaAuth } from '../auth/BetaAuthContext';
 import { BetaPortalMessages } from '../chat/BetaPortalMessages';
 import { BackLink, ChecklistList, MockMark, MoreToggle, TimelineList } from '../components/BetaUi';
 import { BetaPortalTabs } from '../components/BetaPortalLayout';
@@ -114,6 +117,7 @@ function BetaPortalShell({
   subtitle: string;
   children: React.ReactNode;
 }) {
+  const { session } = useBetaAuth();
   const { pathname } = useLocation();
   const onMessages = pathname === messagesPath;
 
@@ -127,6 +131,7 @@ function BetaPortalShell({
           <span className="beta-portal-messages-title">Messages</span>
           <span className="beta-portal-messages-beta">BETA</span>
         </header>
+        <div className="beta-portal-sample-hint">Labeled “Sample” on demo messages only</div>
         {children}
       </div>
     );
@@ -137,7 +142,7 @@ function BetaPortalShell({
       <div className="beta-banner">
         <b>BETA</b> · sample portal
       </div>
-      <BackLink to={ctx.backTo}>Portals</BackLink>
+      {session ? <BackLink to={ctx.backTo}>Portals</BackLink> : null}
       <PortalChrome portalLabel={ctx.portalLabel} />
       <BetaPortalTabs homePath={homePath} messagesPath={messagesPath} />
       <MockMark />
@@ -195,8 +200,8 @@ export function BetaPortalJoshuaHome() {
       <div className="beta-sec">Timeline</div>
       <TimelineList items={PORTAL_TIMELINE} />
       <div className="beta-sec">Checklist</div>
-      <ChecklistList items={PORTAL_CHECKLIST} />
-      <a href={CHECKLIST_PDF} target="_blank" rel="noopener noreferrer" className="beta-portal-pdf-dl">
+      <ChecklistList items={PORTAL_SELLER_CHECKLIST} />
+      <a href={SELLER_CHECKLIST_PDF} target="_blank" rel="noopener noreferrer" className="beta-portal-pdf-dl">
         Download my checklist PDF
       </a>
       <div style={{ margin: '14px 16px 24px' }}>
@@ -224,8 +229,8 @@ export function BetaPortalBuyerHome() {
       <div className="beta-sec">Timeline</div>
       <TimelineList items={PORTAL_BUYER_TIMELINE} />
       <div className="beta-sec">Checklist</div>
-      <ChecklistList items={PORTAL_CHECKLIST} />
-      <a href={CHECKLIST_PDF} target="_blank" rel="noopener noreferrer" className="beta-portal-pdf-dl">
+      <ChecklistList items={PORTAL_BUYER_CHECKLIST} />
+      <a href={BUYER_CHECKLIST_PDF} target="_blank" rel="noopener noreferrer" className="beta-portal-pdf-dl">
         Download my checklist PDF
       </a>
       <Link className="beta-btn2" to="/beta/contacts/buyer" style={{ margin: '16px 16px 24px' }}>

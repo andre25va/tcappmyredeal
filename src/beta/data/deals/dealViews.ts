@@ -97,6 +97,19 @@ function timelineDetailFromKeyDate(row: DealKeyDate): string {
   return parts.join(' · ');
 }
 
+function timelineDetailForView(row: DealKeyDate, view: 'staff' | 'seller' | 'buyer'): string {
+  if (view === 'buyer' && row.id === 'kd-seller-response') {
+    return 'Waiting on seller · due Dec 29';
+  }
+  if (view === 'seller' && row.id === 'kd-loan') {
+    return 'Per contract · Dec 31';
+  }
+  if (view === 'buyer' && row.id === 'kd-loan') {
+    return 'Dec 31 deadline';
+  }
+  return timelineDetailFromKeyDate(row);
+}
+
 export function buildContractDatesTimeline(dealId: string, view: 'staff' | 'seller' | 'buyer'): TimelineItem[] {
   const deal = getBetaDeal(dealId);
   const execRoute = executedRoute(deal);
@@ -105,7 +118,7 @@ export function buildContractDatesTimeline(dealId: string, view: 'staff' | 'sell
     .map((row) => ({
       when: formatTimelineWhen(row.dateIso),
       title: timelineTitleForView(row, view),
-      detail: timelineDetailFromKeyDate(row),
+      detail: timelineDetailForView(row, view),
       dot: keyDatePillsToDot(row.pills),
       route: row.linkExecutedContract ? execRoute : undefined,
     }));
@@ -126,9 +139,15 @@ export function keyDatesForDisplay(dealId: string): KeyDateRow[] {
     }));
 }
 
-export function checklistForDisplay(dealId: string): ChecklistItem[] {
+export function checklistForDisplay(dealId: string, view: 'staff' | 'seller' | 'buyer' = 'staff'): ChecklistItem[] {
   const deal = getBetaDeal(dealId);
-  return deal.checklist.map((row) => checklistRowToItem(deal, row));
+  const rows = view === 'buyer' ? deal.buyerChecklist : deal.checklist;
+  return rows.map((row) => checklistRowToItem(deal, row));
+}
+
+export function checklistPdfForView(dealId: string, view: 'seller' | 'buyer'): string {
+  const deal = getBetaDeal(dealId);
+  return view === 'buyer' ? deal.buyerChecklistPdf : deal.checklistPdf;
 }
 
 function checklistRowToItem(deal: BetaDealFile, row: DealChecklistItem): ChecklistItem {

@@ -21,6 +21,8 @@ export interface BetaPortalMessage {
   body: string;
   sent_at: string;
   metadata?: { attachments?: BetaPortalAttachment[] };
+  /** Seeded demo thread — not a real client message */
+  isSample?: boolean;
 }
 
 export interface BetaPortalRequest {
@@ -44,6 +46,7 @@ const PORTAL_MESSAGE_SEEDS: BetaPortalMessage[] = [
     direction: 'outbound',
     body: 'Inspection reports and notice are in your email. When you have a minute, we can walk through your response list.',
     sent_at: '2026-12-24T17:10:00.000Z',
+    isSample: true,
   },
   {
     id: 'seed-joshua-out-2',
@@ -52,6 +55,7 @@ const PORTAL_MESSAGE_SEEDS: BetaPortalMessage[] = [
     direction: 'outbound',
     body: 'FHA Amendatory — use the Sign button on your portal home when you are ready. Same link as the Dec 23 email.',
     sent_at: '2026-12-23T14:05:00.000Z',
+    isSample: true,
   },
   {
     id: 'seed-joshua-in-1',
@@ -60,6 +64,7 @@ const PORTAL_MESSAGE_SEEDS: BetaPortalMessage[] = [
     direction: 'inbound',
     body: 'Got the inspection packet. Working through the list — will message if I have questions.',
     sent_at: '2026-12-24T20:15:00.000Z',
+    isSample: true,
   },
   {
     id: 'seed-buyer-out-1',
@@ -68,6 +73,7 @@ const PORTAL_MESSAGE_SEEDS: BetaPortalMessage[] = [
     direction: 'outbound',
     body: 'Inspection period ended Dec 24. Sellers have until Dec 29 to respond in writing. I will update you when we hear back.',
     sent_at: '2026-12-24T18:00:00.000Z',
+    isSample: true,
   },
   {
     id: 'seed-buyer-out-2',
@@ -76,6 +82,7 @@ const PORTAL_MESSAGE_SEEDS: BetaPortalMessage[] = [
     direction: 'outbound',
     body: 'Appraisal is ordered — due Dec 29 per contract. Closing remains Jan 5, 2027.',
     sent_at: '2026-12-22T16:30:00.000Z',
+    isSample: true,
   },
   {
     id: 'seed-buyer-in-1',
@@ -84,8 +91,17 @@ const PORTAL_MESSAGE_SEEDS: BetaPortalMessage[] = [
     direction: 'inbound',
     body: 'Thanks for the update. We will wait to hear from the seller.',
     sent_at: '2026-12-24T19:40:00.000Z',
+    isSample: true,
   },
 ];
+
+export function isPortalMessageSeed(msg: BetaPortalMessage): boolean {
+  return msg.isSample === true || msg.id.startsWith('seed-');
+}
+
+export function listClientInboundMessages(dealId: string): BetaPortalMessage[] {
+  return listAllDealMessages(dealId).filter((m) => m.direction === 'inbound' && !isPortalMessageSeed(m));
+}
 
 /** For tests — seed ids must remain stable. */
 export const PORTAL_MESSAGE_SEED_IDS = PORTAL_MESSAGE_SEEDS.map((m) => m.id);

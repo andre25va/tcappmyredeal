@@ -72,12 +72,16 @@ export interface BetaDealFile {
   dotloopFolderEmail: string;
   signingFromEmail: string;
   sellerPortalSignUrl: string;
+  /** Seller client checklist PDF */
   checklistPdf: string;
+  buyerChecklistPdf: string;
   currentListingStep: number;
   listingProcessSteps: ListingProcessStep[];
   contractVersions: DealContractVersion[];
   keyDates: DealKeyDate[];
   record: DealRecordRow[];
+  /** Seller portal + staff checklist */
   checklist: DealChecklistItem[];
+  buyerChecklist: DealChecklistItem[];
   contacts: DealContact[];
 }

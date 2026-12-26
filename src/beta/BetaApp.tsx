@@ -33,6 +33,9 @@ import {
   BetaPortalJoshuaLayout,
   BetaPortalJoshuaMessages,
 } from './pages/BetaPortalPages';
+import { BetaPortalUnlockPage } from './pages/BetaPortalUnlockPage';
+import { BetaStaffPortalReplyPage } from './pages/BetaStaffPortalReply';
+import { PortalClientGate } from './components/PortalClientGate';
 import { BetaPortalRequestPage } from './chat/BetaPortalRequest';
 import { BetaStaffProviders } from './providers/BetaStaffProviders';
 import { BetaDealChatPage, BetaInboxPage, BetaTextsPage } from './pages/BetaStaffChatPages';
@@ -94,16 +97,45 @@ export default function BetaApp() {
           <Route path="/beta" element={<BetaSignInPage />} />
           <Route path="/beta/code" element={<BetaCodePage />} />
 
-          <Route path="/beta/portal/joshua" element={<BetaPortalJoshuaLayout />}>
+          <Route path="/beta/portal/unlock/:side" element={<BetaPortalUnlockPage />} />
+          <Route
+            path="/beta/portal/joshua"
+            element={
+              <PortalClientGate required="joshua">
+                <BetaPortalJoshuaLayout />
+              </PortalClientGate>
+            }
+          >
             <Route index element={<BetaPortalJoshuaHome />} />
             <Route path="messages" element={<BetaPortalJoshuaMessages />} />
           </Route>
-          <Route path="/beta/portal/joshua/request" element={<BetaPortalRequestPage clientKey="joshua" portalHome="/beta/portal/joshua" portalLabel="Seller portal" />} />
-          <Route path="/beta/portal/buyer" element={<BetaPortalBuyerLayout />}>
+          <Route
+            path="/beta/portal/joshua/request"
+            element={
+              <PortalClientGate required="joshua">
+                <BetaPortalRequestPage clientKey="joshua" portalHome="/beta/portal/joshua" portalLabel="Seller portal" />
+              </PortalClientGate>
+            }
+          />
+          <Route
+            path="/beta/portal/buyer"
+            element={
+              <PortalClientGate required="buyer">
+                <BetaPortalBuyerLayout />
+              </PortalClientGate>
+            }
+          >
             <Route index element={<BetaPortalBuyerHome />} />
             <Route path="messages" element={<BetaPortalBuyerMessages />} />
           </Route>
-          <Route path="/beta/portal/buyer/request" element={<BetaPortalRequestPage clientKey="buyer" portalHome="/beta/portal/buyer" portalLabel="Buyer portal" />} />
+          <Route
+            path="/beta/portal/buyer/request"
+            element={
+              <PortalClientGate required="buyer">
+                <BetaPortalRequestPage clientKey="buyer" portalHome="/beta/portal/buyer" portalLabel="Buyer portal" />
+              </PortalClientGate>
+            }
+          />
           <Route path="/beta/docuseal" element={<BetaDocusealPage />} />
           <Route path="/beta/contract/:versionId" element={<BetaContractPdfPage />} />
           <Route path="/beta/executed-contract" element={<BetaExecutedContractPage />} />
@@ -111,19 +143,23 @@ export default function BetaApp() {
           <Route
             path="/beta/contacts/seller"
             element={
-              <div className="beta-app">
-                <BetaBanner>Proposed client contact split · sample data</BetaBanner>
-                <BetaContactsPage view="seller" backTo="/beta/portal/joshua" backLabel="Seller portal" showTabBar={false} />
-              </div>
+              <PortalClientGate required="joshua">
+                <div className="beta-app">
+                  <BetaBanner>Proposed client contact split · sample data</BetaBanner>
+                  <BetaContactsPage view="seller" backTo="/beta/portal/joshua" backLabel="Seller portal" showTabBar={false} />
+                </div>
+              </PortalClientGate>
             }
           />
           <Route
             path="/beta/contacts/buyer"
             element={
-              <div className="beta-app">
-                <BetaBanner>Proposed client contact split · sample data</BetaBanner>
-                <BetaContactsPage view="buyer" backTo="/beta/portal/buyer" backLabel="Buyer portal" showTabBar={false} />
-              </div>
+              <PortalClientGate required="buyer">
+                <div className="beta-app">
+                  <BetaBanner>Proposed client contact split · sample data</BetaBanner>
+                  <BetaContactsPage view="buyer" backTo="/beta/portal/buyer" backLabel="Buyer portal" showTabBar={false} />
+                </div>
+              </PortalClientGate>
             }
           />
 
@@ -149,6 +185,7 @@ export default function BetaApp() {
               <Route path="/beta/drafts" element={<BetaDraftsPage />} />
               <Route path="/beta/signing" element={<BetaSigningPage />} />
               <Route path="/beta/portals" element={<BetaPortalsListPage />} />
+              <Route path="/beta/portal-reply/:clientKey" element={<BetaStaffPortalReplyPage />} />
               <Route path="/beta/record" element={<BetaRecordPage />} />
               <Route path="/beta/timeline" element={<BetaTimelinePage />} />
               <Route path="/beta/checklist" element={<BetaChecklistPage />} />
