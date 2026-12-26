@@ -23,13 +23,8 @@ import { BetaDealRecord } from '../components/BetaDealRecord';
 import { Beta2400Now } from '../components/Beta2400Process';
 import { useBetaDeal } from '../hooks/useBetaDeal';
 import { useDealId } from '../hooks/useDealId';
-import {
-  formatSigningDate,
-  getJoshuaFhaSubmission,
-  markJoshuaFhaSigned,
-  resetJoshuaFhaToUnsigned,
-  useBetaSigningRevision,
-} from '../signing/betaSigningStore';
+import { formatSigningDate } from '../signing/betaSigningStore';
+import { useJoshuaFhaSigningStatus } from '../signing/useJoshuaFhaSigningStatus';
 
 const SAMPLE_DEAL_ADDRESS = getBetaDeal(DEFAULT_DEAL_ID).address;
 
@@ -426,18 +421,21 @@ export function BetaDraftsPage() {
 }
 
 export function BetaSigningPage() {
-  useBetaSigningRevision();
-  const sub = getJoshuaFhaSubmission();
+  const { submission: sub, loading, source, refresh } = useJoshuaFhaSigningStatus();
   const signed = sub.status === 'signed' && sub.signed_at;
-  const detail = signed
-    ? `Joshua signed · ${formatSigningDate(sub.signed_at!)}`
-    : 'Email sent Dec 23 · waiting on Joshua';
+  const detail = loading
+    ? 'Checking DocuSeal…'
+    : signed
+      ? `Joshua signed · ${formatSigningDate(sub.signed_at!)}`
+      : 'Email sent Dec 23 · waiting on Joshua';
 
   return (
     <>
       <MockMark />
       <div className="beta-large">Signing</div>
-      <MotionSub>DocuSeal · beta status in this browser only</MotionSub>
+      <MotionSub>
+        Status from DocuSeal {source === 'docuseal' ? '· live read' : source === 'error' ? '· unavailable' : ''}
+      </MotionSub>
       <MotionSec>{SAMPLE_DEAL_ADDRESS}</MotionSec>
       <div className="beta-group">
         <div className="beta-row" style={{ alignItems: 'center' }}>
@@ -450,22 +448,9 @@ export function BetaSigningPage() {
           </Link>
         </div>
       </div>
-      <h3 className="beta-sec">Beta sample controls</h3>
-      <p className="beta-d" style={{ padding: '0 16px 8px', fontSize: 13 }}>
-        Not connected to live DocuSeal on this static preview. Record signature after Joshua signs, or use the signing-return URL as DocuSeal redirect when configured.
-      </p>
-      <div className="beta-group">
-        {signed ? (
-          <button type="button" className="beta-row" style={{ width: '100%', textAlign: 'left', padding: '12px 14px' }} onClick={() => resetJoshuaFhaToUnsigned()}>
-            <div className="beta-t">Reset to unsigned (beta demo)</div>
-          </button>
-        ) : (
-          <button type="button" className="beta-row" style={{ width: '100%', textAlign: 'left', padding: '12px 14px' }} onClick={() => markJoshuaFhaSigned()}>
-            <div className="beta-t">Record Joshua signed (beta)</div>
-            <div className="beta-d">Updates seller portal · mirrors contract_submissions.signed_at</div>
-          </button>
-        )}
-      </div>
+      <button type="button" className="beta-btn2" style={{ margin: '12px 16px' }} onClick={() => void refresh()}>
+        Refresh from DocuSeal
+      </button>
       <BetaTabBar active="signing" />
     </>
   );

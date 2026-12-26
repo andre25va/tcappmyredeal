@@ -1,15 +1,11 @@
 import React from 'react';
 import { JOSHUA_FHA_SIGNING_URL } from '../data/sample2400';
-import {
-  formatSigningDate,
-  getJoshuaFhaSubmission,
-  useBetaSigningRevision,
-} from '../signing/betaSigningStore';
+import { formatSigningDate } from '../signing/betaSigningStore';
+import { useJoshuaFhaSigningStatus } from '../signing/useJoshuaFhaSigningStatus';
 
 /** Seller-only FHA row on portal home. */
 export function BetaPortalFhaSignRow() {
-  useBetaSigningRevision();
-  const sub = getJoshuaFhaSubmission();
+  const { submission: sub, loading } = useJoshuaFhaSigningStatus();
   const signed = sub.status === 'signed' && sub.signed_at;
 
   return (
@@ -18,7 +14,7 @@ export function BetaPortalFhaSignRow() {
         <div style={{ flex: 1 }}>
           <div className="beta-t">FHA Amendatory</div>
           <div className="beta-d" style={signed ? { color: '#1B7D3A', fontWeight: 600 } : undefined}>
-            {signed ? `Signed · ${formatSigningDate(sub.signed_at!)}` : 'Waiting on you'}
+            {loading ? 'Checking signature…' : signed ? `Signed · ${formatSigningDate(sub.signed_at!)}` : 'Waiting on you'}
           </div>
         </div>
         {signed ? (

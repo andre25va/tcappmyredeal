@@ -18,7 +18,7 @@ import {
 import { BetaPortalFhaSignRow } from '../components/BetaPortalFhaSignRow';
 import { sellerPortalChecklistForDisplay } from '../data/deals/dealViews';
 import { DEFAULT_DEAL_ID } from '../data/deals';
-import { getJoshuaFhaSubmission, useBetaSigningRevision } from '../signing/betaSigningStore';
+import { useJoshuaFhaSigningStatus } from '../signing/useJoshuaFhaSigningStatus';
 import { BackLink, ChecklistList, MockMark, TimelineList } from '../components/BetaUi';
 import { BetaPortalTabs } from '../components/BetaPortalLayout';
 
@@ -168,8 +168,7 @@ function usePortalCtx() {
 
 export function BetaPortalJoshuaHome() {
   const { requestPath } = usePortalCtx();
-  useBetaSigningRevision();
-  const fha = getJoshuaFhaSubmission();
+  const { submission: fha } = useJoshuaFhaSigningStatus();
   const checklist = sellerPortalChecklistForDisplay(DEFAULT_DEAL_ID, fha.signed_at);
   const fhaSigned = fha.status === 'signed' && fha.signed_at;
   return (
