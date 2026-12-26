@@ -23,6 +23,13 @@ import { BetaDealRecord } from '../components/BetaDealRecord';
 import { Beta2400Now } from '../components/Beta2400Process';
 import { useBetaDeal } from '../hooks/useBetaDeal';
 import { useDealId } from '../hooks/useDealId';
+import {
+  formatSigningDate,
+  getJoshuaFhaSubmission,
+  markJoshuaFhaSigned,
+  resetJoshuaFhaToUnsigned,
+  useBetaSigningRevision,
+} from '../signing/betaSigningStore';
 
 const SAMPLE_DEAL_ADDRESS = getBetaDeal(DEFAULT_DEAL_ID).address;
 
@@ -419,22 +426,45 @@ export function BetaDraftsPage() {
 }
 
 export function BetaSigningPage() {
+  useBetaSigningRevision();
+  const sub = getJoshuaFhaSubmission();
+  const signed = sub.status === 'signed' && sub.signed_at;
+  const detail = signed
+    ? `Joshua signed · ${formatSigningDate(sub.signed_at!)}`
+    : 'Email sent Dec 23 · waiting on Joshua';
+
   return (
     <>
       <MockMark />
       <div className="beta-large">Signing</div>
-      <MotionSub>DocuSeal · nothing sends in beta</MotionSub>
+      <MotionSub>DocuSeal · beta status in this browser only</MotionSub>
       <MotionSec>{SAMPLE_DEAL_ADDRESS}</MotionSec>
       <div className="beta-group">
         <div className="beta-row" style={{ alignItems: 'center' }}>
           <div style={{ flex: 1 }}>
             <div className="beta-t">FHA Amendatory</div>
-            <div className="beta-d">Email sent Dec 23 · waiting on signatures</div>
+            <div className="beta-d">{detail}</div>
           </div>
           <Link className="beta-signbtn" to="/beta/docuseal">
             Open
           </Link>
         </div>
+      </div>
+      <h3 className="beta-sec">Beta sample controls</h3>
+      <p className="beta-d" style={{ padding: '0 16px 8px', fontSize: 13 }}>
+        Not connected to live DocuSeal on this static preview. Record signature after Joshua signs, or use the signing-return URL as DocuSeal redirect when configured.
+      </p>
+      <div className="beta-group">
+        {signed ? (
+          <button type="button" className="beta-row" style={{ width: '100%', textAlign: 'left', padding: '12px 14px' }} onClick={() => resetJoshuaFhaToUnsigned()}>
+            <div className="beta-t">Reset to unsigned (beta demo)</div>
+          </button>
+        ) : (
+          <button type="button" className="beta-row" style={{ width: '100%', textAlign: 'left', padding: '12px 14px' }} onClick={() => markJoshuaFhaSigned()}>
+            <div className="beta-t">Record Joshua signed (beta)</div>
+            <div className="beta-d">Updates seller portal · mirrors contract_submissions.signed_at</div>
+          </button>
+        )}
       </div>
       <BetaTabBar active="signing" />
     </>

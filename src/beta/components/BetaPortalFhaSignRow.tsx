@@ -1,0 +1,39 @@
+import React from 'react';
+import { JOSHUA_FHA_SIGNING_URL } from '../data/sample2400';
+import {
+  formatSigningDate,
+  getJoshuaFhaSubmission,
+  useBetaSigningRevision,
+} from '../signing/betaSigningStore';
+
+/** Seller-only FHA row on portal home. */
+export function BetaPortalFhaSignRow() {
+  useBetaSigningRevision();
+  const sub = getJoshuaFhaSubmission();
+  const signed = sub.status === 'signed' && sub.signed_at;
+
+  return (
+    <div className="beta-group">
+      <div className="beta-row" style={{ alignItems: 'center', padding: '12px 14px' }}>
+        <div style={{ flex: 1 }}>
+          <div className="beta-t">FHA Amendatory</div>
+          <div className="beta-d" style={signed ? { color: '#1B7D3A', fontWeight: 600 } : undefined}>
+            {signed ? `Signed · ${formatSigningDate(sub.signed_at!)}` : 'Waiting on you'}
+          </div>
+        </div>
+        {signed ? (
+          <span
+            className="beta-signbtn"
+            style={{ background: '#E8F5EC', color: '#1B7D3A', pointerEvents: 'none', fontWeight: 700 }}
+          >
+            Signed
+          </span>
+        ) : (
+          <a className="beta-signbtn" href={JOSHUA_FHA_SIGNING_URL} target="_blank" rel="noopener noreferrer">
+            Sign
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}

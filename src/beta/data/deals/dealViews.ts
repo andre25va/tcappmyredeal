@@ -6,6 +6,7 @@ import {
   formatWeekdayShort,
   isoSortKey,
 } from '../betaDates';
+import { formatSigningDate } from '../../signing/betaSigningStore';
 import { getBetaDeal } from './index';
 import type { BetaDealFile, DealChecklistItem, DealContractVersion, DealKeyDate, DealRecordRow } from './types';
 
@@ -143,6 +144,22 @@ export function checklistForDisplay(dealId: string, view: 'staff' | 'seller' | '
   const deal = getBetaDeal(dealId);
   const rows = view === 'buyer' ? deal.buyerChecklist : deal.checklist;
   return rows.map((row) => checklistRowToItem(deal, row));
+}
+
+/** Seller portal checklist — merges beta FHA signing state when provided. */
+export function sellerPortalChecklistForDisplay(
+  dealId: string,
+  fhaSignedAt: string | null,
+): ChecklistItem[] {
+  return checklistForDisplay(dealId, 'seller').map((item) => {
+    if (item.title !== 'FHA Amendatory' || !fhaSignedAt) return item;
+    return {
+      ...item,
+      sub: `Signed · ${formatSigningDate(fhaSignedAt)}`,
+      when: 'Done',
+      status: 'done' as const,
+    };
+  });
 }
 
 export function checklistPdfForView(dealId: string, view: 'seller' | 'buyer'): string {

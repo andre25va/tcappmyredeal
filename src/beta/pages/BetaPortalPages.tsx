@@ -3,10 +3,8 @@ import { Link, Outlet, useLocation, useOutletContext } from 'react-router-dom';
 import {
   BUYER_CHECKLIST_PDF,
   DEAL_ADDRESS,
-  JOSHUA_FHA_SIGNING_URL,
   PORTAL_BUYER_CHECKLIST,
   PORTAL_BUYER_TIMELINE,
-  PORTAL_SELLER_CHECKLIST,
   PORTAL_TIMELINE,
   SELLER_CHECKLIST_PDF,
 } from '../data/sample2400';
@@ -17,6 +15,10 @@ import {
   PortalClosingInfoRow,
   PortalCurrentStatus,
 } from '../components/BetaPortalHomeBlocks';
+import { BetaPortalFhaSignRow } from '../components/BetaPortalFhaSignRow';
+import { sellerPortalChecklistForDisplay } from '../data/deals/dealViews';
+import { DEFAULT_DEAL_ID } from '../data/deals';
+import { getJoshuaFhaSubmission, useBetaSigningRevision } from '../signing/betaSigningStore';
 import { BackLink, ChecklistList, MockMark, TimelineList } from '../components/BetaUi';
 import { BetaPortalTabs } from '../components/BetaPortalLayout';
 
@@ -166,27 +168,21 @@ function usePortalCtx() {
 
 export function BetaPortalJoshuaHome() {
   const { requestPath } = usePortalCtx();
+  useBetaSigningRevision();
+  const fha = getJoshuaFhaSubmission();
+  const checklist = sellerPortalChecklistForDisplay(DEFAULT_DEAL_ID, fha.signed_at);
+  const fhaSigned = fha.status === 'signed' && fha.signed_at;
   return (
     <>
       <PortalCurrentStatus view="seller" />
       <PortalClosingInfoRow closingPath="/beta/portal/joshua/closing" />
-      <div className="beta-sec">To sign</div>
-      <div className="beta-group">
-        <div className="beta-row" style={{ alignItems: 'center', padding: '12px 14px' }}>
-          <div style={{ flex: 1 }}>
-            <div className="beta-t">FHA Amendatory</div>
-            <div className="beta-d">Waiting on you</div>
-          </div>
-          <a className="beta-signbtn" href={JOSHUA_FHA_SIGNING_URL}>
-            Sign
-          </a>
-        </div>
-      </div>
+      <div className="beta-sec">{fhaSigned ? 'Signed' : 'To sign'}</div>
+      <BetaPortalFhaSignRow />
       <PortalQuickLinks messagesPath="/beta/portal/joshua/messages" requestPath={requestPath} />
       <div className="beta-sec">Timeline</div>
       <TimelineList items={PORTAL_TIMELINE} />
       <div className="beta-sec">Checklist</div>
-      <ChecklistList items={PORTAL_SELLER_CHECKLIST} />
+      <ChecklistList items={checklist} />
       <a href={SELLER_CHECKLIST_PDF} target="_blank" rel="noopener noreferrer" className="beta-portal-pdf-dl">
         Download my checklist PDF
       </a>
