@@ -5,6 +5,7 @@ import { deal2400 } from '../src/beta/data/deals/deal2400.ts';
 import {
   buildContractDatesTimeline,
   checklistForDisplay,
+  titleCompanyForPortal,
 } from '../src/beta/data/deals/dealViews.ts';
 import { DEFAULT_DEAL_ID } from '../src/beta/data/deals/index.ts';
 
@@ -22,6 +23,14 @@ test('buyer timeline hides staff seller-response wording', () => {
   assert.ok(row);
   assert.ok(!row.detail?.includes('list drafted'));
   assert.ok(row.detail?.includes('Waiting on seller'));
+});
+
+test('portal title company comes from deal contacts', () => {
+  const t = titleCompanyForPortal(DEFAULT_DEAL_ID);
+  assert.ok(t);
+  assert.equal(t!.name, 'Prime Title & Escrow LLC');
+  assert.match(t!.addressLine, /7304 W 130th St/);
+  assert.equal(t!.phone, '+19133428183');
 });
 
 test('buyer checklist PDF exists on disk', () => {

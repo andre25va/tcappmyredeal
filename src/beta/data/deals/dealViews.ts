@@ -178,6 +178,27 @@ function recordRowToItem(deal: BetaDealFile, row: DealRecordRow): DealRecordItem
   };
 }
 
+export interface PortalTitleCompany {
+  name: string;
+  role: string;
+  addressLine: string;
+  phone: string;
+}
+
+export function portalClientStatusFor(dealId: string, view: 'seller' | 'buyer') {
+  const deal = getBetaDeal(dealId);
+  return deal.portalClientStatus[view];
+}
+
+export function titleCompanyForPortal(dealId: string): PortalTitleCompany | null {
+  const deal = getBetaDeal(dealId);
+  const row = deal.contacts.find((c) => c.name === 'Prime Title & Escrow LLC');
+  if (!row) return null;
+  const addressLine = row.lines.find((l) => /\d/.test(l) && l.includes(',')) ?? '';
+  const phone = row.lines.find((l) => l.startsWith('+')) ?? '';
+  return { name: row.name, role: row.role, addressLine, phone };
+}
+
 export function contactsForView(dealId: string, view: 'agent' | 'seller' | 'buyer') {
   const deal = getBetaDeal(dealId);
   if (view === 'agent') return deal.contacts;

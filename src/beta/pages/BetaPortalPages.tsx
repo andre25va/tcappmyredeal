@@ -12,7 +12,13 @@ import {
 } from '../data/sample2400';
 import { useBetaAuth } from '../auth/BetaAuthContext';
 import { BetaPortalMessages } from '../chat/BetaPortalMessages';
-import { BackLink, ChecklistList, MockMark, MoreToggle, TimelineList } from '../components/BetaUi';
+import {
+  PortalClosingInfoPage,
+  PortalClosingInfoRow,
+  PortalCurrentStatus,
+  PortalTitleCompanyBlock,
+} from '../components/BetaPortalHomeBlocks';
+import { BackLink, ChecklistList, MockMark, TimelineList } from '../components/BetaUi';
 import { BetaPortalTabs } from '../components/BetaPortalLayout';
 
 type PortalCtx = { portalLabel: string; backTo: string; requestPath: string };
@@ -155,26 +161,6 @@ function BetaPortalShell({
   );
 }
 
-function StatusCard() {
-  return (
-    <div
-      style={{
-        margin: '0 16px',
-        background: '#FFF7E6',
-        border: '1px solid #FFD48A',
-        borderRadius: 14,
-        padding: '12px 14px',
-      }}
-    >
-      <div style={{ fontSize: 18, fontWeight: 700 }}>Inspection response</div>
-      <div style={{ fontSize: 14, lineHeight: 1.4, marginTop: 4 }}>
-        Your review{' '}
-        <MoreToggle detail="Review the response list, then we put the counter in writing. FHA Amendatory signing email went out Dec 23 — finish signing when ready." />
-      </div>
-    </div>
-  );
-}
-
 function usePortalCtx() {
   return useOutletContext<PortalCtx>();
 }
@@ -183,7 +169,9 @@ export function BetaPortalJoshuaHome() {
   const { requestPath } = usePortalCtx();
   return (
     <>
-      <StatusCard />
+      <PortalCurrentStatus view="seller" />
+      <PortalTitleCompanyBlock />
+      <PortalClosingInfoRow closingPath="/beta/portal/joshua/closing" />
       <div className="beta-sec">To sign</div>
       <div className="beta-group">
         <div className="beta-row" style={{ alignItems: 'center', padding: '12px 14px' }}>
@@ -217,14 +205,9 @@ export function BetaPortalBuyerHome() {
   const { requestPath } = usePortalCtx();
   return (
     <>
-      <div className="beta-sec">Where we are</div>
-      <div style={{ margin: '0 16px', background: '#EEF3FB', borderRadius: 14, padding: '12px 14px' }}>
-        <div style={{ fontSize: 18, fontWeight: 700 }}>Inspection negotiation</div>
-        <div style={{ fontSize: 14, marginTop: 4 }}>
-          Waiting on seller{' '}
-          <MoreToggle detail="The sellers are reviewing the inspection response. You will see updates here when they respond." />
-        </div>
-      </div>
+      <PortalCurrentStatus view="buyer" />
+      <PortalTitleCompanyBlock />
+      <PortalClosingInfoRow closingPath="/beta/portal/buyer/closing" />
       <PortalQuickLinks messagesPath="/beta/portal/buyer/messages" requestPath={requestPath} />
       <div className="beta-sec">Timeline</div>
       <TimelineList items={PORTAL_BUYER_TIMELINE} />
@@ -265,4 +248,12 @@ export function BetaPortalJoshuaMessages() {
 
 export function BetaPortalBuyerMessages() {
   return <BetaPortalMessages clientKey="buyer" />;
+}
+
+export function BetaPortalJoshuaClosing() {
+  return <PortalClosingInfoPage view="seller" />;
+}
+
+export function BetaPortalBuyerClosing() {
+  return <PortalClosingInfoPage view="buyer" />;
 }

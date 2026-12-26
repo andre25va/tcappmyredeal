@@ -57,6 +57,14 @@ export interface ListingProcessStep {
   detail: string;
 }
 
+/** Client portal home — per side, not shared across seller/buyer copy */
+export interface PortalClientStatus {
+  statusTitle: string;
+  statusDetail: string;
+  statusMore?: string;
+  tone?: 'warm' | 'cool';
+}
+
 export interface BetaDealFile {
   id: string;
   address: string;
@@ -84,4 +92,5 @@ export interface BetaDealFile {
   checklist: DealChecklistItem[];
   buyerChecklist: DealChecklistItem[];
   contacts: DealContact[];
+  portalClientStatus: { seller: PortalClientStatus; buyer: PortalClientStatus };
 }

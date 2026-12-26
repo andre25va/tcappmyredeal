@@ -29,9 +29,11 @@ import {
   BetaPortalBuyerHome,
   BetaPortalBuyerLayout,
   BetaPortalBuyerMessages,
+  BetaPortalJoshuaClosing,
   BetaPortalJoshuaHome,
   BetaPortalJoshuaLayout,
   BetaPortalJoshuaMessages,
+  BetaPortalBuyerClosing,
 } from './pages/BetaPortalPages';
 import { BetaPortalUnlockPage } from './pages/BetaPortalUnlockPage';
 import { BetaPortalClientLoginPage } from './pages/BetaPortalClientLoginPage';
@@ -110,6 +112,7 @@ export default function BetaApp() {
           >
             <Route index element={<BetaPortalJoshuaHome />} />
             <Route path="messages" element={<BetaPortalJoshuaMessages />} />
+            <Route path="closing" element={<BetaPortalJoshuaClosing />} />
           </Route>
           <Route
             path="/beta/portal/joshua/request"
@@ -129,6 +132,7 @@ export default function BetaApp() {
           >
             <Route index element={<BetaPortalBuyerHome />} />
             <Route path="messages" element={<BetaPortalBuyerMessages />} />
+            <Route path="closing" element={<BetaPortalBuyerClosing />} />
           </Route>
           <Route
             path="/beta/portal/buyer/request"

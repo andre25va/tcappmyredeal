@@ -301,6 +301,21 @@ export const deal2400: BetaDealFile = {
       status: 'pending',
     },
   ],
+  portalClientStatus: {
+    seller: {
+      statusTitle: 'Inspection response',
+      statusDetail: 'Your review',
+      statusMore:
+        'Review the response list, then we put the counter in writing. FHA Amendatory signing email went out Dec 23 — finish signing when ready.',
+      tone: 'warm',
+    },
+    buyer: {
+      statusTitle: 'Inspection negotiation',
+      statusDetail: 'Waiting on seller',
+      statusMore: 'The sellers are reviewing the inspection response. You will see updates here when they respond.',
+      tone: 'cool',
+    },
+  },
   contacts: [
     {
       name: 'Joshua Thomas',
