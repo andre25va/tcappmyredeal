@@ -324,6 +324,12 @@ export const deal2400: BetaDealFile = {
       lines: ['jthomas@propertiesresolute.com', 'Phone: Not on file'],
     },
     {
+      name: 'Marco Bermudez',
+      side: 'sell',
+      role: 'Seller-side · 2400 N 38th St',
+      lines: ['m.m.c.llc913@gmail.com', '+18163327042'],
+    },
+    {
       name: 'Andre Vargas',
       side: 'sell',
       role: 'Listing agent · Realty of America',

@@ -4,7 +4,7 @@ import React from 'react';
 
 export const BETA_DEAL_ID = 'beta-deal-2400-n-38th';
 
-export type BetaClientKey = 'joshua' | 'buyer';
+export type BetaClientKey = 'joshua' | 'marco' | 'buyer';
 
 export interface BetaPortalAttachment {
   name: string;

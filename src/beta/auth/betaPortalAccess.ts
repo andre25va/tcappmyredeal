@@ -5,7 +5,7 @@ const KEY = 'tc-beta-portal-client';
 export function getPortalClientAccess(): BetaClientKey | null {
   if (typeof sessionStorage === 'undefined') return null;
   const v = sessionStorage.getItem(KEY);
-  if (v === 'joshua' || v === 'buyer') return v;
+  if (v === 'joshua' || v === 'marco' || v === 'buyer') return v;
   return null;
 }
 
@@ -18,11 +18,15 @@ export function clearPortalClientAccess() {
 }
 
 export function portalUnlockSegment(client: BetaClientKey): 'seller' | 'buyer' {
-  return client === 'joshua' ? 'seller' : 'buyer';
+  return client === 'buyer' ? 'buyer' : 'seller';
 }
 
 export function clientKeyFromUnlockSegment(segment: string): BetaClientKey | null {
   if (segment === 'seller') return 'joshua';
   if (segment === 'buyer') return 'buyer';
   return null;
+}
+
+export function isSellerPortalClient(client: BetaClientKey): client is 'joshua' | 'marco' {
+  return client === 'joshua' || client === 'marco';
 }

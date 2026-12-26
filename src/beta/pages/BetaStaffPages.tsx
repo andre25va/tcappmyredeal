@@ -471,6 +471,11 @@ export function BetaPortalsListPage() {
           <MotionFlex title="Joshua Thomas · Seller" desc={SAMPLE_DEAL_ADDRESS} />
           <MotionChev />
         </Link>
+        <Link className="beta-row" to="/beta/portal/marco">
+          <MotionIcon bg="#FFF3D6">M</MotionIcon>
+          <MotionFlex title="Marco Bermudez · Seller-side" desc={SAMPLE_DEAL_ADDRESS} />
+          <MotionChev />
+        </Link>
         <Link className="beta-row" to="/beta/portal/buyer">
           <MotionIcon bg="#E5F0FF">B</MotionIcon>
           <MotionFlex title="Buyers · S. Pacheco-Erazo & D. Santos" desc={SAMPLE_DEAL_ADDRESS} />

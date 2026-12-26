@@ -3,11 +3,19 @@ import { JOSHUA_FHA_SIGNING_URL } from '../data/sample2400';
 import { formatSigningDate } from '../signing/betaSigningStore';
 import { useJoshuaFhaSigningStatus } from '../signing/useJoshuaFhaSigningStatus';
 
-/** Seller-only FHA row on portal home. */
-export function BetaPortalFhaSignRow() {
+/** Seller portal FHA row — Joshua can sign; Marco sees status only. */
+export function BetaPortalFhaSignRow({ canSign = true }: { canSign?: boolean }) {
   const { submission: sub, loading } = useJoshuaFhaSigningStatus();
   const signed = sub.status === 'signed' && sub.signed_at;
-  const showAwaiting = !loading && !signed;
+  const showAwaiting = canSign && !loading && !signed;
+
+  const detail = loading
+    ? 'Checking signature…'
+    : signed
+      ? `Signed · ${formatSigningDate(sub.signed_at!)}`
+      : canSign
+        ? 'Waiting on you'
+        : 'Not signed yet';
 
   return (
     <div className="beta-group">
@@ -16,7 +24,7 @@ export function BetaPortalFhaSignRow() {
         <div style={{ flex: 1 }}>
           <div className="beta-t">FHA Amendatory</div>
           <div className="beta-d" style={signed ? { color: '#1B7D3A', fontWeight: 600 } : undefined}>
-            {loading ? 'Checking signature…' : signed ? `Signed · ${formatSigningDate(sub.signed_at!)}` : 'Waiting on you'}
+            {detail}
           </div>
         </div>
         {signed ? (
@@ -26,11 +34,11 @@ export function BetaPortalFhaSignRow() {
           >
             Signed
           </span>
-        ) : (
+        ) : canSign ? (
           <a className="beta-signbtn" href={JOSHUA_FHA_SIGNING_URL} target="_blank" rel="noopener noreferrer">
             Sign
           </a>
-        )}
+        ) : null}
       </div>
     </div>
   );

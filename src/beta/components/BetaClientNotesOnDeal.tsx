@@ -10,7 +10,8 @@ import {
   useBetaPortalRevision,
 } from '../chat/betaPortalStore';
 
-const clientTitle = (key: string) => (key === 'joshua' ? 'Joshua' : 'Buyers');
+const clientTitle = (key: string) =>
+  key === 'joshua' ? 'Joshua' : key === 'marco' ? 'Marco' : 'Buyers';
 
 /** Staff: real client portal notes on this deal (beta localStorage). */
 export function BetaClientNotesOnDeal() {

@@ -23,6 +23,17 @@ test('Joshua beta login opens seller only', () => {
   assert.equal(pathAllowedForClient('/beta/portal/joshua/messages', 'joshua'), true);
 });
 
+test('Marco beta login opens seller portal without Joshua routes', () => {
+  assert.equal(normalizePortalPhoneDigits('(816) 332-7042'), '8163327042');
+  const m = verifyBetaPortalClientLogin('8163327042', '1234');
+  assert.equal(m.ok && m.clientKey, 'marco');
+  assert.equal(portalHomeForClient('marco'), '/beta/portal/marco');
+  assert.equal(pathAllowedForClient('/beta/portal/marco/messages', 'marco'), true);
+  assert.equal(pathAllowedForClient('/beta/contacts/seller', 'marco'), true);
+  assert.equal(pathAllowedForClient('/beta/portal/joshua', 'marco'), false);
+  assert.equal(pathAllowedForClient('/beta/contacts/buyer', 'marco'), false);
+});
+
 test('wrong pin fails without revealing which field', () => {
   const r = verifyBetaPortalClientLogin('8166793665', '9999');
   assert.equal(r.ok, false);

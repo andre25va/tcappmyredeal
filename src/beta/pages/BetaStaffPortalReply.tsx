@@ -13,6 +13,7 @@ import { DEFAULT_DEAL_ID } from '../data/deals';
 
 const clientLabel: Record<BetaClientKey, string> = {
   joshua: 'Joshua (seller)',
+  marco: 'Marco (seller-side)',
   buyer: 'Buyers',
 };
 
@@ -24,7 +25,7 @@ function formatWhen(iso: string): string {
 
 export function BetaStaffPortalReplyPage() {
   const { clientKey: raw } = useParams<{ clientKey: string }>();
-  const clientKey = raw === 'joshua' || raw === 'buyer' ? raw : null;
+  const clientKey = raw === 'joshua' || raw === 'marco' || raw === 'buyer' ? raw : null;
   useBetaPortalRevision();
   const [text, setText] = useState('');
 
@@ -90,7 +91,17 @@ export function BetaStaffPortalReplyPage() {
           <Send size={20} />
         </button>
       </form>
-      <Link className="beta-row" to={clientKey === 'joshua' ? '/beta/portal/joshua/messages' : '/beta/portal/buyer/messages'} style={{ margin: '0 16px 24px' }}>
+      <Link
+        className="beta-row"
+        to={
+          clientKey === 'joshua'
+            ? '/beta/portal/joshua/messages'
+            : clientKey === 'marco'
+              ? '/beta/portal/marco/messages'
+              : '/beta/portal/buyer/messages'
+        }
+        style={{ margin: '0 16px 24px' }}
+      >
         Open client portal messages (preview)
       </Link>
     </>

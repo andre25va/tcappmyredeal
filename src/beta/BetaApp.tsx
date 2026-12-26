@@ -33,13 +33,18 @@ import {
   BetaPortalJoshuaHome,
   BetaPortalJoshuaLayout,
   BetaPortalJoshuaMessages,
+  BetaPortalMarcoClosing,
+  BetaPortalMarcoHome,
+  BetaPortalMarcoLayout,
+  BetaPortalMarcoMessages,
   BetaPortalBuyerClosing,
 } from './pages/BetaPortalPages';
 import { BetaPortalJoshuaSigningReturnPage } from './pages/BetaPortalSigningReturnPage';
 import { BetaPortalUnlockPage } from './pages/BetaPortalUnlockPage';
 import { BetaPortalClientLoginPage } from './pages/BetaPortalClientLoginPage';
 import { BetaStaffPortalReplyPage } from './pages/BetaStaffPortalReply';
-import { PortalClientGate } from './components/PortalClientGate';
+import { PortalClientGate, SellerPortalContactsGate } from './components/PortalClientGate';
+import { getPortalClientAccess } from './auth/betaPortalAccess';
 import { BetaPortalRequestPage } from './chat/BetaPortalRequest';
 import { BetaStaffProviders } from './providers/BetaStaffProviders';
 import { BetaDealChatPage, BetaInboxPage, BetaTextsPage } from './pages/BetaStaffChatPages';
@@ -80,6 +85,17 @@ function StaffGate() {
 }
 
 const BETA_SHELL_CLASS = 'tc-beta-shell';
+
+function BetaSellerPortalContactsPage() {
+  const access = getPortalClientAccess();
+  const backTo = access === 'marco' ? '/beta/portal/marco' : '/beta/portal/joshua';
+  return (
+    <div className="beta-app">
+      <BetaBanner>Proposed client contact split · sample data</BetaBanner>
+      <BetaContactsPage view="seller" backTo={backTo} backLabel="Seller portal" showTabBar={false} />
+    </div>
+  );
+}
 
 export default function BetaApp() {
   useEffect(() => {
@@ -124,10 +140,30 @@ export default function BetaApp() {
             <Route path="closing" element={<BetaPortalJoshuaClosing />} />
           </Route>
           <Route
+            path="/beta/portal/marco"
+            element={
+              <PortalClientGate required="marco">
+                <BetaPortalMarcoLayout />
+              </PortalClientGate>
+            }
+          >
+            <Route index element={<BetaPortalMarcoHome />} />
+            <Route path="messages" element={<BetaPortalMarcoMessages />} />
+            <Route path="closing" element={<BetaPortalMarcoClosing />} />
+          </Route>
+          <Route
             path="/beta/portal/joshua/request"
             element={
               <PortalClientGate required="joshua">
                 <BetaPortalRequestPage clientKey="joshua" portalHome="/beta/portal/joshua" portalLabel="Seller portal" />
+              </PortalClientGate>
+            }
+          />
+          <Route
+            path="/beta/portal/marco/request"
+            element={
+              <PortalClientGate required="marco">
+                <BetaPortalRequestPage clientKey="marco" portalHome="/beta/portal/marco" portalLabel="Seller portal" />
               </PortalClientGate>
             }
           />
@@ -158,12 +194,9 @@ export default function BetaApp() {
           <Route
             path="/beta/contacts/seller"
             element={
-              <PortalClientGate required="joshua">
-                <div className="beta-app">
-                  <BetaBanner>Proposed client contact split · sample data</BetaBanner>
-                  <BetaContactsPage view="seller" backTo="/beta/portal/joshua" backLabel="Seller portal" showTabBar={false} />
-                </div>
-              </PortalClientGate>
+              <SellerPortalContactsGate>
+                <BetaSellerPortalContactsPage />
+              </SellerPortalContactsGate>
             }
           />
           <Route

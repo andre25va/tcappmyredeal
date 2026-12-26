@@ -1,9 +1,10 @@
 import type { BetaClientKey } from '../chat/betaPortalStore';
-import { setPortalClientAccess } from './betaPortalAccess';
+import { isSellerPortalClient, setPortalClientAccess } from './betaPortalAccess';
 
 /** Beta-only mock client credentials — not live DB / not production PINs. */
 const BETA_PORTAL_LOGINS: ReadonlyArray<{ phoneDigits: string; pin: string; clientKey: BetaClientKey }> = [
   { phoneDigits: '8166793665', pin: '1234', clientKey: 'joshua' },
+  { phoneDigits: '8163327042', pin: '1234', clientKey: 'marco' },
 ];
 
 export function normalizePortalPhoneDigits(input: string): string {
@@ -33,16 +34,19 @@ export function verifyBetaPortalClientLogin(
 }
 
 export function portalHomeForClient(clientKey: BetaClientKey): string {
-  return clientKey === 'joshua' ? '/beta/portal/joshua' : '/beta/portal/buyer';
+  if (clientKey === 'joshua') return '/beta/portal/joshua';
+  if (clientKey === 'marco') return '/beta/portal/marco';
+  return '/beta/portal/buyer';
+}
+
+export function sellerPortalCanSign(clientKey: BetaClientKey): boolean {
+  return clientKey === 'joshua';
 }
 
 export function pathAllowedForClient(pathname: string, clientKey: BetaClientKey): boolean {
-  if (clientKey === 'joshua') {
-    return (
-      pathname.startsWith('/beta/portal/joshua') ||
-      pathname === '/beta/contacts/seller' ||
-      pathname.startsWith('/beta/portal/joshua/')
-    );
+  if (isSellerPortalClient(clientKey)) {
+    const base = clientKey === 'joshua' ? '/beta/portal/joshua' : '/beta/portal/marco';
+    return pathname.startsWith(base) || pathname === '/beta/contacts/seller';
   }
   return (
     pathname.startsWith('/beta/portal/buyer') ||

@@ -22,7 +22,15 @@ import { useJoshuaFhaSigningStatus } from '../signing/useJoshuaFhaSigningStatus'
 import { BackLink, ChecklistList, MockMark, TimelineList } from '../components/BetaUi';
 import { BetaPortalTabs } from '../components/BetaPortalLayout';
 
-type PortalCtx = { portalLabel: string; backTo: string; requestPath: string };
+type PortalCtx = {
+  portalLabel: string;
+  backTo: string;
+  requestPath: string;
+  closingPath: string;
+  messagesPath: string;
+  canSignFha: boolean;
+  clientKey: 'joshua' | 'marco' | 'buyer';
+};
 
 function PortalChrome({ portalLabel }: { portalLabel: string }) {
   return (
@@ -80,13 +88,39 @@ export function BetaPortalJoshuaLayout() {
     portalLabel: 'Seller portal',
     backTo: '/beta/portals',
     requestPath: '/beta/portal/joshua/request',
+    closingPath: '/beta/portal/joshua/closing',
+    messagesPath: '/beta/portal/joshua/messages',
+    canSignFha: true,
+    clientKey: 'joshua',
   };
   return (
     <BetaPortalShell
       ctx={ctx}
       homePath="/beta/portal/joshua"
-      messagesPath="/beta/portal/joshua/messages"
+      messagesPath={ctx.messagesPath}
       subtitle="Your sale · Joshua Thomas, Resolute Properties LLC"
+    >
+      <Outlet context={ctx} />
+    </BetaPortalShell>
+  );
+}
+
+export function BetaPortalMarcoLayout() {
+  const ctx: PortalCtx = {
+    portalLabel: 'Seller portal',
+    backTo: '/beta/portals',
+    requestPath: '/beta/portal/marco/request',
+    closingPath: '/beta/portal/marco/closing',
+    messagesPath: '/beta/portal/marco/messages',
+    canSignFha: false,
+    clientKey: 'marco',
+  };
+  return (
+    <BetaPortalShell
+      ctx={ctx}
+      homePath="/beta/portal/marco"
+      messagesPath={ctx.messagesPath}
+      subtitle="Your sale · Marco Bermudez · Joshua Thomas, Resolute Properties LLC"
     >
       <Outlet context={ctx} />
     </BetaPortalShell>
@@ -98,12 +132,16 @@ export function BetaPortalBuyerLayout() {
     portalLabel: 'Buyer portal',
     backTo: '/beta/portals',
     requestPath: '/beta/portal/buyer/request',
+    closingPath: '/beta/portal/buyer/closing',
+    messagesPath: '/beta/portal/buyer/messages',
+    canSignFha: false,
+    clientKey: 'buyer',
   };
   return (
     <BetaPortalShell
       ctx={ctx}
       homePath="/beta/portal/buyer"
-      messagesPath="/beta/portal/buyer/messages"
+      messagesPath={ctx.messagesPath}
       subtitle="Your purchase · Sheyla Pacheco Erazo & Damian Santos"
     >
       <Outlet context={ctx} />
@@ -167,18 +205,27 @@ function usePortalCtx() {
 }
 
 export function BetaPortalJoshuaHome() {
-  const { requestPath } = usePortalCtx();
+  return <BetaPortalSellerHome />;
+}
+
+export function BetaPortalMarcoHome() {
+  return <BetaPortalSellerHome />;
+}
+
+function BetaPortalSellerHome() {
+  const { requestPath, closingPath, messagesPath, canSignFha } = usePortalCtx();
   const { submission: fha, loading: fhaLoading } = useJoshuaFhaSigningStatus();
   const fhaSigned = fha.status === 'signed' && fha.signed_at;
-  const fhaAwaitingSignature = !fhaLoading && !fhaSigned;
+  const fhaAwaitingSignature = canSignFha && !fhaLoading && !fhaSigned;
   const checklist = sellerPortalChecklistForDisplay(DEFAULT_DEAL_ID, fha.signed_at, fhaAwaitingSignature);
+  const docSection = fhaSigned ? 'Signed' : canSignFha ? 'To sign' : 'Documents';
   return (
     <>
       <PortalCurrentStatus view="seller" />
-      <PortalClosingInfoRow closingPath="/beta/portal/joshua/closing" />
-      <div className="beta-sec">{fhaSigned ? 'Signed' : 'To sign'}</div>
-      <BetaPortalFhaSignRow />
-      <PortalQuickLinks messagesPath="/beta/portal/joshua/messages" requestPath={requestPath} />
+      <PortalClosingInfoRow closingPath={closingPath} />
+      <div className="beta-sec">{docSection}</div>
+      <BetaPortalFhaSignRow canSign={canSignFha} />
+      <PortalQuickLinks messagesPath={messagesPath} requestPath={requestPath} />
       <div className="beta-sec">Timeline</div>
       <TimelineList items={PORTAL_TIMELINE} />
       <div className="beta-sec">Checklist</div>
@@ -239,11 +286,19 @@ export function BetaPortalJoshuaMessages() {
   return <BetaPortalMessages clientKey="joshua" />;
 }
 
+export function BetaPortalMarcoMessages() {
+  return <BetaPortalMessages clientKey="marco" />;
+}
+
 export function BetaPortalBuyerMessages() {
   return <BetaPortalMessages clientKey="buyer" />;
 }
 
 export function BetaPortalJoshuaClosing() {
+  return <PortalClosingInfoPage view="seller" />;
+}
+
+export function BetaPortalMarcoClosing() {
   return <PortalClosingInfoPage view="seller" />;
 }
 
