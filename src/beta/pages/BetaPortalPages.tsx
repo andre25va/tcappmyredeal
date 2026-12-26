@@ -168,9 +168,10 @@ function usePortalCtx() {
 
 export function BetaPortalJoshuaHome() {
   const { requestPath } = usePortalCtx();
-  const { submission: fha } = useJoshuaFhaSigningStatus();
-  const checklist = sellerPortalChecklistForDisplay(DEFAULT_DEAL_ID, fha.signed_at);
+  const { submission: fha, loading: fhaLoading } = useJoshuaFhaSigningStatus();
   const fhaSigned = fha.status === 'signed' && fha.signed_at;
+  const fhaAwaitingSignature = !fhaLoading && !fhaSigned;
+  const checklist = sellerPortalChecklistForDisplay(DEFAULT_DEAL_ID, fha.signed_at, fhaAwaitingSignature);
   return (
     <>
       <PortalCurrentStatus view="seller" />

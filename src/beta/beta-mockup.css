@@ -919,6 +919,22 @@ html.tc-beta-shell #root {
   color: #111;
 }
 
+.beta-portal-awaiting-sig {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8e8e93;
+  padding: 8px 14px 4px;
+  background: #fff;
+  border-top: 0.5px solid #e5e5ea;
+}
+
+.beta-group .beta-portal-awaiting-sig:first-child {
+  border-top: none;
+  padding-top: 10px;
+}
+
 .beta-portal-sample-pill {
   display: inline-block;
   font-size: 10px;

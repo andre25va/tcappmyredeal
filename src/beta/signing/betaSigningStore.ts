@@ -27,8 +27,23 @@ export const FHA_JOSHUA_DEFAULT: BetaContractSubmission = {
   signed_at: null,
 };
 
+/** Deal / portal display timezone (Joshua · 2400 N 38th St). */
+export const PORTAL_DISPLAY_TZ = 'America/Cancun';
+
 export function formatSigningDate(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '';
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  return d.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: PORTAL_DISPLAY_TZ,
+  });
+}
+
+/** Store signed calendar day at noon UTC so Cancun display matches DocuSeal date. */
+export function signingDateIsoNoonUtc(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 12, 0, 0)).toISOString();
 }

@@ -225,14 +225,20 @@ export function ChecklistList({ items }: { items: import('../data/sample2400').C
             {item.route ? <span className="beta-chev">›</span> : null}
           </>
         );
-        return item.route ? (
-          <Link key={item.title} to={item.route} className="beta-row beta-row-link" style={{ alignItems: 'center', padding: '10px 14px' }}>
+        const row = item.route ? (
+          <Link to={item.route} className="beta-row beta-row-link" style={{ alignItems: 'center', padding: '10px 14px' }}>
             {rowInner}
           </Link>
         ) : (
-          <div key={item.title} className="beta-row" style={{ alignItems: 'center', padding: '10px 14px' }}>
+          <div className="beta-row" style={{ alignItems: 'center', padding: '10px 14px' }}>
             {rowInner}
           </div>
+        );
+        return (
+          <React.Fragment key={item.title}>
+            {item.awaitingSignature ? <div className="beta-portal-awaiting-sig">Awaiting signature</div> : null}
+            {row}
+          </React.Fragment>
         );
       })}
     </div>

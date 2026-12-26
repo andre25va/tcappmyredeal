@@ -7,13 +7,15 @@ export function isAllowedBetaDocusealSlug(slug: string): boolean {
   return slug === BETA_DOCUSEAL_SLUG_FHA_JOSHUA;
 }
 
+import { signingDateIsoNoonUtc } from './betaSigningStore';
+
 export function parseSignedDateFromDocusealHtml(html: string): string | null {
   const m = html.match(/Signed on\s+([^<\n]+)/i);
   if (!m) return null;
   const raw = m[1].trim();
   const d = new Date(raw);
   if (Number.isNaN(d.getTime())) return null;
-  return d.toISOString();
+  return signingDateIsoNoonUtc(d.toISOString());
 }
 
 export function docusealStatusFromResponse(finalUrl: string, html: string): {

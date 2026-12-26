@@ -7,9 +7,11 @@ import { useJoshuaFhaSigningStatus } from '../signing/useJoshuaFhaSigningStatus'
 export function BetaPortalFhaSignRow() {
   const { submission: sub, loading } = useJoshuaFhaSigningStatus();
   const signed = sub.status === 'signed' && sub.signed_at;
+  const showAwaiting = !loading && !signed;
 
   return (
     <div className="beta-group">
+      {showAwaiting ? <div className="beta-portal-awaiting-sig">Awaiting signature</div> : null}
       <div className="beta-row" style={{ alignItems: 'center', padding: '12px 14px' }}>
         <div style={{ flex: 1 }}>
           <div className="beta-t">FHA Amendatory</div>

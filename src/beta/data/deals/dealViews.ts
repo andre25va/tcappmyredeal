@@ -26,6 +26,8 @@ export interface ChecklistItem {
   when: string;
   status: 'done' | 'now' | 'pending';
   route?: string;
+  /** Seller signature document still unsigned — show micro-header on this row only */
+  awaitingSignature?: boolean;
 }
 
 export interface KeyDateRow {
@@ -150,15 +152,22 @@ export function checklistForDisplay(dealId: string, view: 'staff' | 'seller' | '
 export function sellerPortalChecklistForDisplay(
   dealId: string,
   fhaSignedAt: string | null,
+  fhaAwaitingSignature: boolean,
 ): ChecklistItem[] {
   return checklistForDisplay(dealId, 'seller').map((item) => {
-    if (item.title !== 'FHA Amendatory' || !fhaSignedAt) return item;
-    return {
-      ...item,
-      sub: `Signed · ${formatSigningDate(fhaSignedAt)}`,
-      when: 'Done',
-      status: 'done' as const,
-    };
+    if (item.title !== 'FHA Amendatory') return item;
+    if (fhaSignedAt) {
+      return {
+        ...item,
+        sub: `Signed · ${formatSigningDate(fhaSignedAt)}`,
+        when: 'Done',
+        status: 'done' as const,
+      };
+    }
+    if (fhaAwaitingSignature) {
+      return { ...item, awaitingSignature: true };
+    }
+    return item;
   });
 }
 

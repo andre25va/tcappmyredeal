@@ -5,12 +5,20 @@ import {
   fetchDocusealSubmitterStatus,
   parseSignedDateFromDocusealHtml,
 } from '../src/beta/signing/docusealSigningParse.ts';
+import { formatSigningDate, signingDateIsoNoonUtc } from '../src/beta/signing/betaSigningStore.ts';
 
 test('parses DocuSeal completed HTML date', () => {
   const html = '<div>Signed on 26 December 2026</div>';
   const iso = parseSignedDateFromDocusealHtml(html);
   assert.ok(iso);
   assert.equal(iso!.slice(0, 10), '2026-12-26');
+  assert.equal(iso, '2026-12-26T12:00:00.000Z');
+});
+
+test('formatSigningDate shows Dec 26 in America/Cancun for noon UTC anchor', () => {
+  const iso = signingDateIsoNoonUtc('2026-12-26T00:00:00.000Z');
+  assert.equal(formatSigningDate(iso), 'Dec 26, 2026');
+  assert.equal(formatSigningDate('2026-12-26T12:00:00.000Z'), 'Dec 26, 2026');
 });
 
 test('docusealStatusFromResponse detects completed redirect', () => {
